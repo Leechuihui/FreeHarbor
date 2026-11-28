@@ -56,9 +56,9 @@ https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/best.txt
 
 - 已验证出网：**94**
 - 未验证（协议不支持 / 连不通 / 超出验证名额）：**106**
-- 最快延迟：**75 ms**
-- 协议分布：vless 80 · vmess 14 · ss 103 · hysteria2 3
-- 更新时间：2026-11-28 20:50:50 UTC
+- 最快延迟：**121 ms**
+- 协议分布：vless 77 · vmess 17 · ss 105 · hysteria2 1
+- 更新时间：2026-11-28 23:28:35 UTC
 
 ## 工具
 
