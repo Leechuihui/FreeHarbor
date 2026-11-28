@@ -26,6 +26,10 @@ jobs:
       - name: Parse regression test
         run: node tools/test-parse.mjs
 
+      # Clash 订阅格式校验：yaml 结构、策略组、规则都必须合法
+      - name: Clash config test
+        run: node tools/test-clash.mjs
+
       # 用 fixture 跑一遍 export，确保产物生成链路没断
       - name: Export smoke test
         run: node tools/test-export.mjs

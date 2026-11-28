@@ -99,12 +99,6 @@ jobs:
           echo "产物节点数: $n"
           [ "$n" -ge 10 ] || { echo "::error::产物仅 $n 条，过少"; exit 1; }
 
-      # 基线随同一个提交上线：只有真推上去，它才成为下一轮的参照。
-      # 退化模式不记，免得把「正常水位」拉低。
-      - name: Record baseline
-        if: steps.verify.outputs.mode == 'verified'
-        run: node tools/quality-gate.mjs --save
-
       - name: Commit and push
         run: |
           git config user.name  'github-actions[bot]'
@@ -116,10 +110,12 @@ jobs:
           fi
           git commit -m "chore: refresh nodes $(date -u '+%Y-%m-%d %H:%M UTC')"
           # 机器人自己也可能刚推过一轮：冲突时 rebase 重来，最多 3 次
+          pushed=0
           for i in 1 2 3; do
             if git push origin HEAD:main; then
               echo "pushed (attempt $i)"
-              exit 0
+              pushed=1
+              break
             fi
             echo "::warning::push 失败，第 $i 次，rebase 后重试"
             # 产物每轮全量重新生成，冲突一律以本轮为准。
@@ -131,8 +127,37 @@ jobs:
             fi
             sleep $((i * 10))
           done
-          echo "::error::push 连续 3 次失败"
-          exit 1
+          [ "$pushed" -eq 1 ] || { echo "::error::push 连续 3 次失败"; exit 1; }
+
+      # 基线必须等数据真上线之后再写。以前它和产物混在同一个提交里、
+      # 由推送前的步骤写入，推送失败时基线已经记下一批没上线过的数字，
+      # 下一轮拿它当参照就会误判成「暴跌」。这里单独提交，失败只告警——
+      # 产物已经在线上，不值得为基线回滚整轮。
+      # 退化模式不记，免得把「正常水位」拉低。
+      - name: Record baseline
+        if: steps.verify.outputs.mode == 'verified'
+        run: |
+          node tools/quality-gate.mjs --save
+          git add data/baseline.json
+          # 水位没变（或产物本来就没变化）时没有可提交内容，别让 git commit 报错
+          if git diff --cached --quiet; then
+            echo 'baseline unchanged'
+            exit 0
+          fi
+          git commit -m "chore: record verified baseline $(date -u '+%Y-%m-%d %H:%M UTC')"
+          for i in 1 2 3; do
+            if git push origin HEAD:main; then
+              echo "baseline pushed (attempt $i)"
+              exit 0
+            fi
+            echo "::warning::baseline push 失败，第 $i 次，rebase 后重试"
+            if ! git pull --rebase --autostash -X theirs origin main; then
+              echo "::warning::rebase 冲突，放弃基线推送"
+              git rebase --abort 2>/dev/null || true
+            fi
+            sleep $((i * 10))
+          done
+          echo "::warning::baseline 连续 3 次未推送，本轮不更新基线（数据已上线）"
 
       # 失败时自动开 issue；已有未关闭的就在原 issue 里追加，不刷屏
       - name: Report failure

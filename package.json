@@ -1,19 +1,27 @@
 {
-  "name": "vpn-repo",
+  "name": "freeharbor",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "private": true,
+  "description": "永久免费、自动更新的 VPN 节点订阅站：抓取公开节点、真实出网验证、按延迟排序后发布订阅与二维码",
+  "type": "module",
   "scripts": {
     "fetch": "node tools/fetch.mjs",
     "parse": "node tools/parse.mjs",
     "probe": "node tools/probe.mjs",
     "verify": "node tools/verify.mjs",
     "export": "node tools/export.mjs",
-    "build": "node tools/fetch.mjs && node tools/parse.mjs && node tools/probe.mjs && node tools/verify.mjs && node tools/export.mjs"
+    "build": "node tools/fetch.mjs && node tools/parse.mjs && node tools/probe.mjs && node tools/verify.mjs && node tools/export.mjs",
+    "test": "node tools/test-parse.mjs && node tools/test-clash.mjs && node tools/test-export.mjs"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "keywords": [
+    "vpn",
+    "free",
+    "subscription",
+    "clash",
+    "sing-box",
+    "v2ray"
+  ],
+  "license": "MIT",
   "dependencies": {
     "js-yaml": "^5.5.0",
     "qrcode": "^1.5.4"

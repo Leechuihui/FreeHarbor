@@ -11,7 +11,8 @@
  *   clients/clash.yaml   Clash / Mihomo 配置
  *   clients/singbox.json Sing-box 配置
  *   index.html           静态落地页（GitHub Pages）
- *   README.md            仓库首页说明
+ *   README.md            仓库首页说明（中英双语）
+ *   README.zh-CN.md      纯中文说明
  *
  * 节点名统一重排成「协议-延迟-序号」，去上游广告，同 host 去重。
  */
@@ -118,6 +119,38 @@ for (let i = 0; i < Math.min(QR_N, nodes.length); i++) {
 }
 
 // ---------- Clash / Mihomo ----------
+/** URI 查询串里的传输层参数；ws / grpc 的字段各家写法不同，这里各给一份 */
+const transportParams = (q) => ({
+  net: q.get('type') || 'tcp',
+  path: q.get('path') || '/',
+  host: q.get('host') || '',
+  serviceName: q.get('serviceName') || q.get('path') || '',
+});
+
+/** ssr:// 的 body 是 base64(host:port:proto:method:obfs:pass_b64/?params) */
+function ssrParts(raw) {
+  const decoded = Buffer.from(raw.slice(6).split('#')[0].split('?')[0], 'base64').toString('utf8');
+  const p = decoded.split(':');
+  if (p.length < 6) return null;
+  const b64 = (s) => Buffer.from(s.replace(/-/g, '+').replace(/_/g, '/'), 'base64').toString('utf8');
+  return {
+    protocol: p[2] || 'origin',
+    method: p[3],
+    obfs: p[4] || 'plain',
+    password: b64(p[5]),
+  };
+}
+
+/** tuic://uuid:password@host:port?... —— 凭证在 userinfo 里，可能带冒号 */
+function tuicParts(raw) {
+  const body = raw.slice(7).split('#')[0];
+  const at = body.lastIndexOf('@');
+  if (at < 0) return null;
+  const [uuid, ...rest] = body.slice(0, at).split(':');
+  if (!uuid) return null;
+  return { uuid, password: rest.join(':') };
+}
+
 const clashProxies = nodes.map((n) => {
   const base = { name: n.name, server: n.host, port: Number(n.port) };
   const sni = n.sni && n.sni !== n.host ? n.sni : undefined;
@@ -145,6 +178,7 @@ const clashProxies = nodes.map((n) => {
     }
     case 'vless': {
       const q = new URL(n.raw).searchParams;
+      const t = transportParams(q);
       return {
         ...base,
         type: 'vless',
@@ -156,7 +190,12 @@ const clashProxies = nodes.map((n) => {
           ? { 'public-key': q.get('pbk'), 'short-id': q.get('sid') || '' }
           : undefined,
         'client-fingerprint': q.get('fp') || 'chrome',
-        network: q.get('type') || 'tcp',
+        network: t.net,
+        // 声明了 ws 却没有 path/Host 的配置客户端会直接拒；传输层参数必须跟着 network 走
+        'ws-opts': t.net === 'ws'
+          ? { path: t.path, headers: { Host: t.host || sni || n.host } }
+          : undefined,
+        'grpc-opts': t.net === 'grpc' ? { 'grpc-service-name': t.serviceName } : undefined,
         udp: true,
       };
     }
@@ -171,6 +210,32 @@ const clashProxies = nodes.map((n) => {
       };
     case 'hysteria2':
       return { ...base, type: 'hysteria2', password: usernameOf(n.raw), sni: sni || n.host, skipCertVerify: true };
+    case 'ssr': {
+      const s = ssrParts(n.raw);
+      if (!s) return null;
+      return {
+        ...base,
+        type: 'ssr',
+        cipher: s.method,
+        password: s.password,
+        protocol: s.protocol,
+        obfs: s.obfs,
+        udp: true,
+      };
+    }
+    case 'tuic': {
+      const t = tuicParts(n.raw);
+      if (!t) return null;
+      return {
+        ...base,
+        type: 'tuic',
+        uuid: t.uuid,
+        password: t.password,
+        sni: sni || n.host,
+        skipCertVerify: true,
+        udp: true,
+      };
+    }
     default:
       return null;
   }
@@ -236,10 +301,20 @@ const singbox = {
       switch (n.proto) {
         case 'vless': {
           const q = new URL(n.raw).searchParams;
+          const t = transportParams(q);
+          const transport =
+            t.net === 'ws'
+              ? { type: 'ws', path: t.path, headers: { Host: t.host || sni || n.host } }
+              : t.net === 'grpc'
+                ? { type: 'grpc', service_name: t.serviceName }
+                : t.net === 'httpupgrade'
+                  ? { type: 'httpupgrade', path: t.path, host: t.host || sni || n.host }
+                  : undefined;
           return {
             type: 'vless', tag: n.name, server: n.host, server_port: Number(n.port),
             uuid: q.get('id') || new URL(n.raw).username, flow: q.get('flow') || undefined,
-            tls: {
+            // 非 TLS 的 vless 不能被强行开 TLS，否则握手必失败
+            tls: n.tls ? {
               enabled: true,
               server_name: sni || n.host,
               insecure: true,
@@ -247,7 +322,8 @@ const singbox = {
               reality: q.get('security') === 'reality'
                 ? { enabled: true, public_key: q.get('pbk'), short_id: q.get('sid') || '' }
                 : undefined,
-            },
+            } : undefined,
+            transport,
           };
         }
         case 'vmess': {
@@ -271,20 +347,46 @@ const singbox = {
             password: usernameOf(n.raw),
             tls: { enabled: true, server_name: sni || n.host, insecure: true },
           };
-        case 'ss':
+        case 'ss': {
+          // SIP002 允许明文 cipher:pass，只有不带冒号时才是 base64
+          const body = n.raw.slice(5).split('#')[0].split('@')[0];
+          const ui = body.includes(':') ? body : Buffer.from(body, 'base64').toString('utf8');
+          const idx = ui.indexOf(':');
           return {
             type: 'shadowsocks', tag: n.name, server: n.host, server_port: Number(n.port),
-            method: Buffer.from(n.raw.slice(5).split('@')[0], 'base64').toString('utf8').split(':')[0],
-            password: Buffer.from(n.raw.slice(5).split('@')[0], 'base64').toString('utf8').split(':').slice(1).join(':'),
+            method: ui.slice(0, idx), password: ui.slice(idx + 1),
           };
+        }
+        case 'ssr': {
+          const s = ssrParts(n.raw);
+          if (!s) return null;
+          return {
+            type: 'shadowsocksr', tag: n.name, server: n.host, server_port: Number(n.port),
+            method: s.method, password: s.password,
+            protocol: s.protocol, obfs: s.obfs,
+          };
+        }
+        case 'tuic': {
+          const t = tuicParts(n.raw);
+          if (!t) return null;
+          return {
+            type: 'tuic', tag: n.name, server: n.host, server_port: Number(n.port),
+            uuid: t.uuid, password: t.password,
+            tls: { enabled: true, server_name: sni || n.host, insecure: true },
+          };
+        }
         default:
           return null;
       }
     }).filter(Boolean),
     { type: 'direct', tag: 'direct' },
   ],
-  route: { final: nodes[0].name, auto_detect_interface: true },
+  // final 必须指向真实存在的 outbound：首节点若是构造失败的协议，
+  // 直接拿 nodes[0].name 会让 sing-box 起不来
+  route: { final: '', auto_detect_interface: true },
 };
+// 首选第一个构造成功的节点；全都失败时退回 direct，保证配置可启动
+singbox.route.final = singbox.outbounds.find((o) => o.tag !== 'direct')?.tag || 'direct';
 await writeFile(join(ROOT, 'clients', 'singbox.json'), JSON.stringify(singbox, null, 2));
 
 // ---------- 页面 ----------
@@ -299,10 +401,11 @@ const rows = nodes.slice(0, QR_N).map(
         </tr>`
 ).join('\n');
 
-// ---------- 页面 / README（模板在 tools/_page.part.html 与 tools/_readme.part.md）----------
+// ---------- 页面 / README（模板在 tools/_page.part.html 与 tools/_readme*.part.md）----------
 // 部件文件是纯文本 + %%占位符%%，改双语文案直接编辑部件，不用碰本文件。
 const htmlTpl = await readFile(join(ROOT, 'tools', '_page.part.html'), 'utf8');
 const readmeTpl = await readFile(join(ROOT, 'tools', '_readme.part.md'), 'utf8');
+const readmeZhTpl = await readFile(join(ROOT, 'tools', '_readme-zh.part.md'), 'utf8');
 
 const rowsQ = new Map();
 for (const n of nodes) rowsQ.set(n.raw.split('#')[0], n);
@@ -340,14 +443,18 @@ const html = fill(htmlTpl).replaceAll('%%ROWS%%', rows);
 await writeFile(join(ROOT, 'index.html'), html);
 
 // ---------- README ----------
-const readme = fill(readmeTpl)
+// 中英两份走同一套替换；此前 README.zh-CN.md 是没人维护的死文件，
+// 数据永远停在某个旧时间点，这里一起生成、一起发布。
+const readmeSubs = (tpl) => fill(tpl)
   .replaceAll('%%OK_LINE%%', hasVerify
     ? '- 已验证出网：**' + okCount + '**\n- 未验证（协议不支持 / 连不通 / 超出验证名额）：**' + skipCount + '**'
     : '- 节点数：**' + okCount + '**')
   .replaceAll('%%FASTEST%%', fastest.latency)
   .replaceAll('%%PROTO_LINE%%', protos.map((p) => p + ' ' + nodes.filter((n) => n.proto === p).length).join(' · '))
   .replaceAll('%%NOW%%', new Date().toISOString().replace('T', ' ').slice(0, 19));
-await writeFile(join(ROOT, 'README.md'), readme);
+
+await writeFile(join(ROOT, 'README.md'), readmeSubs(readmeTpl));
+await writeFile(join(ROOT, 'README.zh-CN.md'), readmeSubs(readmeZhTpl));
 
 console.log(`exported ${nodes.length} nodes (source: ${source}), ${protos.length} protocols, QR ${Math.min(QR_N, nodes.length)}`);
-console.log('files: sub/* qr/* clients/* index.html README.md');
+console.log('files: sub/* qr/* clients/* index.html README.md README.zh-CN.md');

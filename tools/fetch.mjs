@@ -12,6 +12,7 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { clashToUris } from './clash.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const RAW = join(ROOT, 'data', 'raw');
@@ -31,58 +32,6 @@ function tryB64(s) {
   } catch {
     return null;
   }
-}
-
-/** Clash YAML → 协议 URI。只做够用的字段映射，不求覆盖全部。 */
-function clashToUris(yamlText) {
-  const out = [];
-  const lines = yamlText.split(/\r?\n/);
-  let cur = null;
-
-  const flush = () => {
-    if (!cur) return;
-    const { type, name, server, port } = cur;
-    const ps = encodeURIComponent(name || `${server}:${port}`);
-    try {
-      if (type === 'ss' && cur.cipher && cur.password) {
-        const userinfo = Buffer.from(`${cur.cipher}:${cur.password}`).toString('base64url');
-        out.push(`ss://${userinfo}@${server}:${port}#${ps}`);
-      } else if (type === 'trojan' && cur.password) {
-        const q = new URLSearchParams({ security: 'tls', sni: cur.sni || server, allowInsecure: '1' });
-        out.push(`trojan://${encodeURIComponent(cur.password)}@${server}:${port}?${q}#${ps}`);
-      } else if (type === 'vless' && cur.uuid) {
-        const q = new URLSearchParams({ encryption: 'none', security: 'tls', sni: cur.sni || server, allowInsecure: '1' });
-        out.push(`vless://${cur.uuid}@${server}:${port}?${q}#${ps}`);
-      } else if (type === 'vmess' && cur.uuid) {
-        const o = { v: '2', ps: name || '', add: server, port: String(port), id: cur.uuid, aid: '0', net: 'ws', type: 'none', host: cur.sni || server, path: '/', tls: 'tls' };
-        out.push(`vmess://${Buffer.from(JSON.stringify(o)).toString('base64')}`);
-      }
-    } catch { /* 单条坏掉不影响 */ }
-    cur = null;
-  };
-
-  for (const line of lines) {
-    const m = line.match(/^\s*-\s+\{?\s*(?:name|ps)\s*:\s*["']?([^"',}]+)/);
-    const t = line.match(/^\s*-\s+\{?.*\btype\s*:\s*["']?([a-z0-9-]+)/i);
-    if (line.match(/^\s*-\s/) && (m || t)) {
-      flush();
-      cur = { type: (t?.[1] || '').toLowerCase(), name: m?.[1]?.trim() };
-      if (!cur.type) { cur = null; continue; }
-      continue;
-    }
-    if (!cur) continue;
-    const kv = (key, dst = key) => {
-      const r = line.match(new RegExp(`\\b${key}\\s*:\\s*["']?([^"'#,}]+)`, 'i'));
-      if (r) cur[dst] = r[1].trim();
-    };
-    kv('server', 'server'); kv('port', 'port'); kv('cipher');
-    kv('password'); kv('uuid'); kv('sni');
-    kv('servername', 'sni');
-    const p = line.match(/\bport\s*:\s*(\d+)/i);
-    if (p) cur.port = p[1];
-  }
-  flush();
-  return out;
 }
 
 async function fetchOne(url) {

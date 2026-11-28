@@ -2,8 +2,8 @@
 
 # 🌊 FreeHarbor 自由港 · 永久免费 VPN 节点订阅
 
-[![Live Site](https://img.shields.io/badge/🌐_Live_Site-leechuihui.github.io%2Fvpn-3fb950?style=for-the-badge)](https://leechuihui.github.io/FreeHarbor/)
-[![Auto Update](https://img.shields.io/badge/🔄_Auto_Update-every_5h-58a6ff?style=for-the-badge)](https://github.com/Leechuihui/FreeHarbor/actions)
+[![Live Site](https://img.shields.io/badge/🌐_Live_Site-leechuihui.github.io%2FFreeHarbor-3fb950?style=for-the-badge)](https://leechuihui.github.io/FreeHarbor/)
+[![Auto Update](https://img.shields.io/badge/🔄_Auto_Update-every_3h-58a6ff?style=for-the-badge)](https://github.com/Leechuihui/FreeHarbor/actions)
 [![Verified Nodes](https://img.shields.io/badge/✅_Egress_Verified-xray_core-8b5cf6?style=for-the-badge)](#工具)
 [![License](https://img.shields.io/badge/📄_Use_at_your_own_risk-MIT-yellow?style=for-the-badge)](#说明)
 
@@ -12,6 +12,8 @@
 **在线页面：** https://leechuihui.github.io/FreeHarbor/
 
 > 首次使用需在仓库 Settings → Pages 里把 Source 设为 **GitHub Actions**，之后每次刷新会自动发布。
+
+---
 
 ## 一键订阅
 
@@ -52,15 +54,15 @@ https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/best.txt
 
 ## 当前节点
 
-- 已验证出网：**50**
-- 未验证（协议不支持 / 连不通 / 超出验证名额）：**150**
-- 最快延迟：**44 ms**
-- 协议分布：trojan 24 · vless 103 · vmess 7 · ss 61 · hysteria2 5
-- 更新时间：2026-11-21 01:59:42 UTC
+- 已验证出网：**109**
+- 未验证（协议不支持 / 连不通 / 超出验证名额）：**91**
+- 最快延迟：**46 ms**
+- 协议分布：vmess 12 · vless 97 · ss 90 · hysteria2 1
+- 更新时间：2026-11-28 20:43:24 UTC
 
 ## 工具
 
-五个脚本，纯 Node 标准库 + `qrcode`；教程图由 `tools/guides.py`（Pillow）生成：
+五个 Node 脚本，纯标准库 + `qrcode`；教程图由 `tools/guides.py`（Pillow）生成：
 
 ```bash
 npm install

@@ -1,13 +1,13 @@
 # 🌊 FreeHarbor 自由港 · 永久免费 VPN 节点订阅
 
-[![Live Site](https://img.shields.io/badge/🌐_Live_Site-leechuihui.github.io%2Fvpn-3fb950?style=for-the-badge)](%%PAGES%%)
-[![Auto Update](https://img.shields.io/badge/🔄_Auto_Update-every_5h-58a6ff?style=for-the-badge)](https://github.com/Leechuihui/FreeHarbor/actions)
-[![Verified Nodes](https://img.shields.io/badge/✅_Egress_Verified-xray_core-8b5cf6?style=for-the-badge)](#-tooling)
-[![License](https://img.shields.io/badge/📄_Use_at_your_own_risk-MIT-yellow?style=for-the-badge)](#中文--notes)
+[![Live Site](https://img.shields.io/badge/🌐_Live_Site-leechuihui.github.io%2FFreeHarbor-3fb950?style=for-the-badge)](%%PAGES%%)
+[![Auto Update](https://img.shields.io/badge/🔄_Auto_Update-every_3h-58a6ff?style=for-the-badge)](https://github.com/Leechuihui/FreeHarbor/actions)
+[![Verified Nodes](https://img.shields.io/badge/✅_Egress_Verified-xray_core-8b5cf6?style=for-the-badge)](#tooling)
+[![License](https://img.shields.io/badge/📄_Use_at_your_own_risk-MIT-yellow?style=for-the-badge)](#notes)
 
 **FreeHarbor / The Free Port** — 永久免费、自动更新的 VPN 节点订阅站。抓取公开免费节点，经真实出网验证后按延迟排序，生成订阅与二维码；每 3 小时由 GitHub Actions 自动刷新，零服务器成本。
 
-> **English below** ↓ | **英文说明在下方**
+> **English below** ↓ | **英文说明在下方** | [简体中文](README.zh-CN.md)
 
 **在线页面 / Live page：** %%PAGES%%
 
@@ -63,7 +63,7 @@ base64 格式（v2rayN / Shadowrocket 兼容更好）：
 
 ### 工具
 
-五个脚本，纯 Node 标准库 + `qrcode`；教程图由 `tools/guides.py`（Pillow）生成：
+五个 Node 脚本，纯标准库 + `qrcode`；教程图由 `tools/guides.py`（Pillow）生成：
 
 ```bash
 npm install
@@ -139,7 +139,7 @@ Fastest 20 only:
 
 ### Tooling
 
-Five scripts on the Node standard library plus `qrcode`; guide images come from `tools/guides.py` (Pillow):
+Five Node scripts on the standard library plus `qrcode`; guide images come from `tools/guides.py` (Pillow):
 
 ```bash
 npm install
