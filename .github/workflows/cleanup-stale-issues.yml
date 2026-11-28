@@ -1,0 +1,43 @@
+name: cleanup-stale-issues
+
+# 每日 UTC 06:00 跑一次（北京时间 14:00），作为 self-heal 的兜底：
+# self-heal 用 gh issue close 关 issue，万一 API 失败或权限变动会漏掉。
+# 这个巡检不靠 rerun 触发，独立于刷新流程。
+on:
+  schedule:
+    - cron: '0 6 * * *'
+
+permissions:
+  issues: write # 关闭陈旧 issue
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    if: github.repository == 'Leechuihui/FreeHarbor'
+    steps:
+      - name: Close stale refresh-failure issues
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          echo "=== 巡检 refresh-failure 遗留 issue ==="
+          cutoff=$(date -u -d '-12 hours' '+%Y-%m-%dT%H:%M:%SZ' 2>/dev/null || date -u -v-12H '+%Y-%m-%dT%H:%M:%SZ')
+          echo "截止日期: $cutoff"
+          
+          num=$(gh issue list --label refresh-failure --state open \
+                --json number,title,updatedAt \
+                --jq '.[] | select(.updatedAt < "'"$cutoff"'") | [.number,.title] | @tsv')
+          
+          if [ -z "$num" ]; then
+            echo "无滞留 issue，正常结束"
+            exit 0
+          fi
+          
+          while IFS=$'\t' read -r n title; do
+            echo "发现滞留: #$n $title"
+            gh issue comment "$n" --body "此问题已过 ${cutoff}，系统自动清理。如果仍在发生请重开。" --repo "$REPO"
+            gh issue close "$n" --repo "$REPO"
+            echo "已关闭 #$n"
+          done <<< "$num"
+          
+          echo "=== 巡检完成 ==="
