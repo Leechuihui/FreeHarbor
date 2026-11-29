@@ -56,11 +56,11 @@ https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/best.txt
 
 ### 当前节点
 
-- 已验证出网：**106**
-- 未验证（协议不支持 / 连不通 / 超出验证名额）：**94**
-- 最快延迟：**110 ms**
-- 协议分布：vless 88 · vmess 18 · ss 93 · hysteria2 1
-- 更新时间：2026-11-29 15:13:29 UTC
+- 已验证出网：**115**
+- 未验证（协议不支持 / 连不通 / 超出验证名额）：**85**
+- 最快延迟：**82 ms**
+- 协议分布：vmess 19 · vless 96 · ss 84 · ssr 1
+- 更新时间：2026-11-29 23:47:18 UTC
 
 ### 工具
 
@@ -133,11 +133,11 @@ https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/best.txt
 
 ### Current nodes
 
-- Verified online: **106**
-- Unverified (unsupported protocol / unreachable / over the quota): **94**
-- Fastest latency: **110 ms**
-- By protocol: vless 88 · vmess 18 · ss 93 · hysteria2 1
-- Updated: 2026-11-29 15:13:29 UTC
+- Verified online: **115**
+- Unverified (unsupported protocol / unreachable / over the quota): **85**
+- Fastest latency: **82 ms**
+- By protocol: vmess 19 · vless 96 · ss 84 · ssr 1
+- Updated: 2026-11-29 23:47:18 UTC
 
 ### Tooling
 
