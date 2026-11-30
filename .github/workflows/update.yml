@@ -61,7 +61,7 @@ jobs:
       - name: Probe
         run: |
           source tools/retry.sh
-          retry 3 15 node tools/probe.mjs --limit=1800
+          retry 3 15 node tools/probe.mjs --limit=3600
 
       # 先删旧结果：xray 装不上时不能让上一轮的陈旧数据冒充本轮验证。
       # 验证失败不直接判死——退化模式仍可发布 TCP 存活节点，但闸门更严。

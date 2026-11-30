@@ -91,6 +91,10 @@ await writeFile(
 );
 await writeFile(join(ROOT, 'sub', 'best.txt'), nodes.slice(0, 20).map((n) => n.uri).join('\n') + '\n');
 
+// 只含真实验证出网的节点：客户端导入这个，不会拿到「未验证」的垫底填充
+const okUris = nodes.filter((n) => n.verified === 'ok').map((n) => n.uri);
+await writeFile(join(ROOT, 'sub', 'verified.txt'), okUris.length ? okUris.join('\n') + '\n' : '');
+
 const protos = [...new Set(nodes.map((n) => n.proto))];
 const hasVerify = source === 'verified';
 // 没有验证结果时，全部节点都是「节点」；有验证结果时只数真正出网的

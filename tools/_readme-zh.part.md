@@ -33,6 +33,12 @@ base64 格式（v2rayN / Shadowrocket 兼容更好）：
 %%RAW%%sub/best.txt
 ```
 
+只要真实验证出网的（推荐，不会有导入即失效的节点）：
+
+```
+%%RAW%%sub/verified.txt
+```
+
 ## 使用教程（图文）
 
 | 平台 | 教程 |
