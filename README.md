@@ -13,6 +13,8 @@
 
 > 首次使用需在仓库 Settings → Pages 里把 Source 设为 **GitHub Actions**，之后每次刷新会自动发布。
 
+> 页面顶部有一条新鲜度指示，按最近一次成功发布的时刻计算。绿色=新鲜，黄色=开始变旧，红色=偏旧该换客户端配置了。数据超过 8 小时没更新，看门狗会自动补跑并升级成 issue。
+
 ---
 
 ## 中文
@@ -66,7 +68,7 @@ https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/verified.txt
 - 未验证（协议不支持 / 连不通 / 超出验证名额）：**0**
 - 最快延迟：**32 ms**
 - 协议分布：vmess 58 · vless 160 · trojan 1
-- 更新时间：2026-11-30 21:04:20 UTC
+- 更新时间：2026-11-30 21:05:51 UTC
 
 ### 工具
 
@@ -143,7 +145,7 @@ https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/best.txt
 - Unverified (unsupported protocol / unreachable / over the quota): **0**
 - Fastest latency: **32 ms**
 - By protocol: vmess 58 · vless 160 · trojan 1
-- Updated: 2026-11-30 21:04:20 UTC
+- Updated: 2026-11-30 21:05:51 UTC
 
 ### Tooling
 

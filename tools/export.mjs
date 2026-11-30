@@ -32,6 +32,15 @@ const RAW = `https://raw.githubusercontent.com/${OWNER}/${REPO}/main/`;
 const TOP_N = 200;
 const QR_N = 60;
 
+// 发布戳：本文件由 stamp.mjs 在发布路径上写，跟着产物进同一个提交，
+// 所以它等于「这批节点真正上线的时刻」。缺失时退回 0，页面显示「未知」。
+let PUB_EPOCH = 0;
+try {
+  PUB_EPOCH = Number(JSON.parse(await readFile(join(ROOT, 'data', 'published.json'), 'utf8')).epoch) || 0;
+} catch {
+  PUB_EPOCH = 0;
+}
+
 // 优先用真实验证过的节点（能出网），没有再退回 TCP 探测结果
 let source = 'checked';
 let checked;
@@ -116,6 +125,7 @@ async function qr(file, text) {
 await qr('subscribe-all.png', RAW + 'sub/all.txt');
 await qr('subscribe-base64.png', RAW + 'sub/all.base64.txt');
 await qr('subscribe-best.png', RAW + 'sub/best.txt');
+await qr('subscribe-verified.png', RAW + 'sub/verified.txt');
 await qr('pages.png', PAGES);
 
 for (let i = 0; i < Math.min(QR_N, nodes.length); i++) {
@@ -426,6 +436,10 @@ const subs = {
   HIDE_WHEN_VERIFY: hasVerify ? 'hidden' : '',
   PROTO_COUNT: protos.length,
   NOW_UTC: new Date().toISOString().slice(0, 16).replace('T', ' '),
+  // 页面上的新鲜度条由浏览器按这个纪元自己算年龄，静态页也能保持「活的」
+  PUB_EPOCH: PUB_EPOCH || '',
+  // 发布戳缺失（历史仓库 / 首次运行）时整条隐藏，不显示一个假的「未知」
+  FRESH_HIDDEN: PUB_EPOCH ? '' : 'hidden',
   QR_N: Math.min(QR_N, nodes.length),
   RAW,
   OWNER,

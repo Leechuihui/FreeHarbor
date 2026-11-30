@@ -1,5 +1,5 @@
 # 由 tools/export.mjs 自动生成，勿手改
-# 节点数：219　更新：2026-11-30T21:04:20.690Z
+# 节点数：219　更新：2026-11-30T21:05:51.037Z
 # 订阅地址：https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/all.txt
 
 mixed-port: 7890
@@ -880,15 +880,15 @@ proxies:
     server: 86.54.28.75
     port: 443
     type: vless
-    uuid: 364D2D52-E61E-4E52-80EC-2BC6BDF15349
+    uuid: 44ae52b9-76fc-444d-8e43-186b4384b80a
     tls: true
-    servername: fr-free.fastestrelay.com
+    servername: www.apple.com
+    flow: xtls-rprx-vision
+    reality-opts:
+      public-key: PryGoq51ilG0eLUPl9i0xCvmk1xpwkyFSr_tG4GNLlU
+      short-id: 1d86d17709852910
     client-fingerprint: chrome
-    network: ws
-    ws-opts:
-      path: /700gvl
-      headers:
-        Host: fr-free.fastestrelay.com
+    network: tcp
     udp: true
   - name: VLESS-429ms-071
     server: 152.53.182.222
@@ -1903,16 +1903,15 @@ proxies:
     server: 39.108.113.127
     port: 10086
     type: vmess
-    uuid: ebb4ecd5-4838-4c80-8064-68a084cc46dd
+    uuid: a625d148-e988-4008-b957-e9051a6371d2
     alterId: 0
     cipher: auto
     tls: false
-    servername: gw.alicdn.com
     network: ws
     ws-opts:
       path: /
       headers:
-        Host: gw.alicdn.com
+        Host: 39.108.113.127
     udp: true
   - name: VLESS-1076ms-152
     server: 143.246.211.240
@@ -2040,7 +2039,7 @@ proxies:
     client-fingerprint: chrome
     network: ws
     ws-opts:
-      path: /free-server.techsonic.dev
+      path: /
       headers:
         Host: ifi1.modemjibi.com
     udp: true
@@ -2703,7 +2702,7 @@ proxies:
     client-fingerprint: chrome
     network: ws
     ws-opts:
-      path: /tyxyws
+      path: /
       headers:
         Host: matrix.learnpodedu.com
     udp: true

@@ -105,6 +105,10 @@ jobs:
           v=$(grep -c . sub/verified.txt || true)
           echo "已出网节点数: $v"
           [ "$v" -ge 30 ] || { echo "::error::仅 $v 条已出网节点，不足 30"; exit 1; }
+          # 发布戳必须在校验之后、提交之前写：它跟着产物进同一个提交，
+          # 推送失败则提交作废，不会留下假的「刚刚发布」时间
+          node tools/stamp.mjs
+          test -s data/published.json || { echo "::error::data/published.json 缺失"; exit 1; }
 
       - name: Commit and push
         run: |

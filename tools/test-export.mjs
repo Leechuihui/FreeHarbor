@@ -8,7 +8,8 @@
  *
  * 重点守两件事：
  *   1. 畸形百分号转义的用户名（trojan 密码 pa%Vss）不再炸，且原样保留；
- *   2. 产物齐全、YAML/JSON 可解析、模板占位符全部被替换。
+ *   2. 产物齐全、YAML/JSON 可解析、模板占位符全部被替换；
+ *   3. 新鲜度条在有/无 data/published.json 两种情况下的显隐正确。
  */
 import { mkdtemp, mkdir, cp, writeFile, readFile, readdir, rm, symlink } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -59,6 +60,10 @@ try {
     },
   ];
   await writeFile(join(work, 'data', 'verified.json'), JSON.stringify(fixture));
+  await writeFile(
+    join(work, 'data', 'published.json'),
+    JSON.stringify({ at: new Date().toISOString(), epoch: Math.floor(Date.now() / 1000) })
+  );
 
   let stdout = '';
   try {
@@ -97,6 +102,17 @@ try {
 
   const qrs = (await readdir(join(work, 'qr'))).filter((f) => f.endsWith('.png'));
   check(qrs.length >= fixture.length, `二维码数量不对：${qrs.length}`);
+  check(qrs.includes('subscribe-verified.png'), '缺少 verified 订阅二维码');
+
+  // 新鲜度条：有发布戳时必须渲染出纪元且不隐藏
+  check(/id="fresh"[^>]*data-epoch="\d{10,}"/.test(html), '新鲜度条未带上发布戳纪元');
+  check(!/id="fresh"[^>]*hidden/.test(html), '有发布戳时新鲜度条不该隐藏');
+
+  // 发布戳缺失（历史仓库 / 首次运行）时必须隐藏，而不是显示「未知」
+  await rm(join(work, 'data', 'published.json'));
+  ({ stdout } = await run(process.execPath, [join(work, 'tools', 'export.mjs')], { cwd: work }));
+  const htmlNoStamp = await readFile(join(work, 'index.html'), 'utf8');
+  check(/id="fresh"[^>]*hidden/.test(htmlNoStamp), '无发布戳时新鲜度条应隐藏');
 
   if (fail.length) {
     console.error('失败：');

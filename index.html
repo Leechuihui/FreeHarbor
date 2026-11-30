@@ -32,6 +32,13 @@
   .qrcard img { width:100%; height:auto; image-rendering:pixelated; }
   .qrcard p { color:#111; font-size:12px; margin:8px 0 0; font-weight:600; }
   .qrcard small { color:#555; font-size:11px; display:block; }
+  .fresh { display:flex; align-items:center; gap:8px; margin:0 0 20px; padding:8px 12px;
+           border:1px solid var(--line); border-radius:8px; background:#11161d; font-size:13px; color:var(--dim); }
+  .fresh .dot { width:8px; height:8px; border-radius:50%; background:var(--acc); flex:none; }
+  .fresh.warn { border-color:#d29922; }
+  .fresh.warn .dot { background:#d29922; }
+  .fresh.bad { border-color:#f85149; }
+  .fresh.bad .dot { background:#f85149; }
   .url { background:#11161d; border:1px solid var(--line); border-radius:6px; padding:10px 12px;
          font-family:ui-monospace,Menlo,monospace; font-size:12px; word-break:break-all; color:var(--acc2); }
   a { color:var(--acc2); }
@@ -85,12 +92,20 @@
     <div><b>32 ms</b><span data-i18n="statFast">最快延迟</span></div>
     <div data-skip-card ><b>0</b><span data-i18n="statSkip">未验证</span></div>
     <div><b>3</b><span data-i18n="statProto">协议类型</span></div>
-    <div><b>2026-11-30 21:04</b><span data-i18n="statTime">更新时间</span></div>
+    <div><b>2026-11-30 21:05</b><span data-i18n="statTime">更新时间</span></div>
+  </div>
+
+  <div class="fresh" id="fresh" data-epoch="1796072750" >
+    <span class="dot"></span><span id="fresh-text">正在读取…</span>
   </div>
 
   <h2 data-i18n="h1sub">① 一键订阅（推荐）</h2>
   <p class="sub" data-i18n="subHint">在客户端里「添加订阅」后填下面地址，节点自动同步，不用手动换。</p>
   <div class="qrgrid">
+    <div class="qrcard">
+      <img src="qr/subscribe-verified.png" alt="verified-only subscription QR">
+      <p data-i18n="qrVerified">只含已验证出网</p><small data-i18n="qrVerifiedHint">推荐：导入即用，不会有死节点</small>
+    </div>
     <div class="qrcard">
       <img src="qr/subscribe-all.png" alt="subscription QR">
       <p data-i18n="qrAll">扫码导入订阅</p><small data-i18n="qrAllHint">v2rayN / v2rayNG / Shadowrocket</small>
@@ -645,6 +660,9 @@
       tagline: 'GitHub 自动抓取 · 每 3 小时刷新 · 扫码即连，无需注册',
       statOk: '已验证出网', statNodes: '节点', statFast: '最快延迟', statSkip: '未验证', statProto: '协议类型', statTime: '更新时间',
       h1sub: '① 一键订阅（推荐）', subHint: '在客户端里「添加订阅」后填下面地址，节点自动同步，不用手动换。',
+      qrVerified: '只含已验证出网', qrVerifiedHint: '推荐：导入即用，不会有死节点',
+      freshOk: '最近一次刷新', freshWarn: '数据开始变旧', freshBad: '数据偏旧，建议改用下面的客户端配置',
+      freshNever: '尚未记录发布时刻', freshMin: ' 分钟前', freshHour: ' 小时前',
       qrAll: '扫码导入订阅', qrAllHint: 'v2rayN / v2rayNG / Shadowrocket',
       qrB64: 'Base64 订阅', qrB64Hint: '兼容性更好的导入格式',
       qrBest: '只取前 20 条', qrBestHint: '延迟最低的一批，列表更短',
@@ -672,6 +690,9 @@
       tagline: 'Auto-scraped on GitHub · refreshed every 3 hours · scan and connect, no signup',
       statOk: 'Verified online', statNodes: 'Nodes', statFast: 'Fastest latency', statSkip: 'Unverified', statProto: 'Protocols', statTime: 'Updated',
       h1sub: '1. One-tap subscription (recommended)', subHint: 'Add a subscription in your client and paste the URL below. Nodes sync automatically.',
+      qrVerified: 'Verified online only', qrVerifiedHint: 'Recommended: import and go, no dead nodes',
+      freshOk: 'Last refresh', freshWarn: 'Data is going stale', freshBad: 'Data is old, prefer the client configs below',
+      freshNever: 'No publish time recorded', freshMin: ' min ago', freshHour: ' h ago',
       qrAll: 'Scan to import', qrAllHint: 'v2rayN / v2rayNG / Shadowrocket',
       qrB64: 'Base64 subscription', qrB64Hint: 'Better import compatibility',
       qrBest: 'Fastest 20 only', qrBestHint: 'Lowest latency, shorter list',
@@ -715,6 +736,7 @@
       b.classList.toggle('on', b.dataset.lang === lang);
     });
     try { localStorage.setItem('fh-lang', lang); } catch (e) {}
+    if (typeof tickFresh === 'function') tickFresh();
   }
 
   document.querySelectorAll('.lang button').forEach(function (b) {
@@ -725,6 +747,32 @@
   try { saved = localStorage.getItem('fh-lang'); } catch (e) {}
   var initial = saved || ((navigator.language || 'zh').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en');
   applyLang(initial);
+
+  // 新鲜度条：按发布戳算年龄，静态页也能随真实时间变旧，不是渲染时定死的一句话
+  var FRESH = { ok: 4 * 3600, warn: 8 * 3600 };
+  function humanAge(s) {
+    if (s < 3600) return Math.max(1, Math.floor(s / 60)) + dict('freshMin');
+    if (s < 86400) return Math.floor(s / 3600) + dict('freshHour');
+    return Math.floor(s / 86400) + 'd';
+  }
+  function dict(key) {
+    var lang = document.documentElement.lang === 'en' ? 'en' : 'zh';
+    return (I18N[lang] || I18N.zh)[key] || '';
+  }
+  function tickFresh() {
+    var box = document.getElementById('fresh');
+    if (!box || box.hidden) return;
+    var epoch = Number(box.dataset.epoch);
+    var txt = document.getElementById('fresh-text');
+    if (!epoch) { txt.textContent = dict('freshNever'); return; }
+    var s = Math.max(0, Math.floor(Date.now() / 1000) - epoch);
+    box.classList.toggle('warn', s >= FRESH.ok && s < FRESH.warn);
+    box.classList.toggle('bad', s >= FRESH.warn);
+    var lead = s >= FRESH.warn ? dict('freshBad') : s >= FRESH.ok ? dict('freshWarn') : dict('freshOk');
+    txt.textContent = lead + ' · ' + humanAge(s);
+  }
+  tickFresh();
+  setInterval(tickFresh, 30000);
 
   var modal = document.getElementById('modal');
   var img = document.getElementById('modal-img');

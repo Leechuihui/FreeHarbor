@@ -5,6 +5,13 @@ name: stale-watchdog
 # update.yml 已经把 cron 挪到冷门分钟降低丢火率，这个看门狗负责兜底：
 # 每小时检查一次线上数据的年龄，超过阈值就用 workflow_dispatch 立刻补一轮。
 # workflow_dispatch 不受 cron 丢火影响，所以这是"每 3 小时一定有新数据"的最后保障。
+#
+# 三级处置（按 data/published.json 的年龄）：
+#   < MAX_AGE     什么都不做
+#   >= MAX_AGE    派发一轮 update（补数据）
+#   >= ESCALATE   补了还在坏 → 开 issue 叫人；恢复后自动关闭
+# 判据用 published.json 而不是 baseline.json：前者是「产物上线的时刻」，
+# 后者是「已验证节点数的水位」，退化模式不记，语义不同。
 on:
   schedule:
     # 每小时 :07，和 update.yml 的 :23 错开，避免同时抢 runner
@@ -19,6 +26,7 @@ on:
 permissions:
   actions: write # 派发 update
   contents: read
+  issues: write # 停摆时开 issue、恢复时关闭
 
 concurrency:
   group: stale-watchdog
@@ -30,59 +38,61 @@ jobs:
     timeout-minutes: 5
     if: github.repository == 'Leechuihui/FreeHarbor'
     steps:
-      - name: Dispatch update when published data is stale
+      # 要读 data/published.json 才能算年龄；它随产物一起提交，所以拉 main 即可
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            data/published.json
+            tools/status.mjs
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Check freshness and react
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           # 超过这个秒数就补一轮。默认 3.5 小时：留出 update 自己约 8 分钟的耗时，
           # 正常 3 小时节奏下不会误触发，只有真的漏火了才补
           MAX_AGE: ${{ vars.STALE_MAX_AGE_SECONDS || '12600' }}
+          # 到这个年龄说明补跑也没救回来，升级成 issue
+          ESCALATE_AGE: ${{ vars.STALE_ESCALATE_SECONDS || '28800' }}
           FORCE: ${{ inputs.force || false }}
         run: |
           set -u
 
-          # 已经有 update 在跑/排队就别插队，否则会互相 rebase 打架
-          inflight=$(gh run list --repo "$REPO" --workflow update.yml --limit 10 \
-            --json status --jq '[.[] | select(.status=="in_progress" or .status=="queued")] | length')
-          echo "进行中的 update: $inflight"
-          if [ "${inflight:-0}" -gt 0 ]; then
-            echo "已有 update 在跑，本轮跳过"
-            exit 0
-          fi
-
-          raw="https://raw.githubusercontent.com/${REPO}/main/data/baseline.json"
-          body=$(curl -fsSL --max-time 20 "$raw" 2>/dev/null) || body=''
-          at=$(printf '%s' "$body" | jq -r '.at // empty' 2>/dev/null)
-
-          if [ -z "$at" ]; then
-            echo "读不到 data/baseline.json 的时间戳，直接补一轮"
-            age=999999
-          else
-            # 'at' 是 ISO8601 UTC；GNU date 在 ubuntu-latest 上可用
-            if epoch=$(date -u -d "$at" +%s 2>/dev/null); then
-              now=$(date -u +%s)
-              age=$((now - epoch))
-              echo "线上数据时间: $at（$((age / 60)) 分钟前）"
-            else
-              echo "时间戳解析失败: $at，按陈旧处理"
-              age=999999
-            fi
-          fi
+          age=$(node tools/status.mjs --age)
+          echo "数据年龄: ${age}s（MAX_AGE=${MAX_AGE}s, ESCALATE=${ESCALATE_AGE}s）"
 
           forced=0
           if [ "${FORCE:-false}" = "true" ]; then
-            echo "force=true，忽略新鲜度直接派发"
+            echo "force=true，忽略新鲜度"
             forced=1
+            age=999999
           fi
 
+          # 新鲜且没有遗留告警：什么都不用做（顺手关掉历史 issue）
           if [ "$forced" -eq 0 ] && [ "$age" -lt "$MAX_AGE" ]; then
             echo "数据仍然新鲜（阈值 $((MAX_AGE / 60)) 分钟），无需补跑"
+            node tools/status.mjs --issue close
             exit 0
           fi
 
-          if [ "$forced" -eq 1 ]; then
-            echo "::warning::force=true，派发 update"
+          # 已经有 update 在跑/排队就别插队，否则会互相 rebase 打架
+          inflight=$(gh run list --repo "$REPO" --workflow update.yml --limit 10 \
+            --json status --jq '[.[] | select(.status=="in_progress" or .status=="queued")] | length')
+          if [ "${inflight:-0}" -gt 0 ]; then
+            echo "已有 $inflight 个 update 在跑/排队，本轮不插队"
           else
-            echo "::warning::线上数据已 $((age / 60)) 分钟未更新，派发 update"
+            echo "::warning::数据已 $((age / 60)) 分钟未更新，派发 update"
+            gh workflow run update.yml --repo "$REPO" --ref main
           fi
-          gh workflow run update.yml --repo "$REPO" --ref main
+
+          # 到了升级线就叫人：说明连续补跑都没能把数据换掉
+          if [ "$age" -ge "$ESCALATE_AGE" ]; then
+            echo "::warning::数据已 $((age / 60)) 分钟未更新，超过升级线，开 issue"
+            REASON="数据 $((age / 60)) 分钟未更新（升级线 $((ESCALATE_AGE / 60)) 分钟）" \
+              node tools/status.mjs --issue open
+          fi
