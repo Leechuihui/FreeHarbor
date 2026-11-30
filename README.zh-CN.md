@@ -33,6 +33,12 @@ https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/all.base64.txt
 https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/best.txt
 ```
 
+只要真实验证出网的（推荐，不会有导入即失效的节点）：
+
+```
+https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/verified.txt
+```
+
 ## 使用教程（图文）
 
 | 平台 | 教程 |
@@ -54,11 +60,11 @@ https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/best.txt
 
 ## 当前节点
 
-- 已验证出网：**70**
-- 未验证（协议不支持 / 连不通 / 超出验证名额）：**130**
-- 最快延迟：**154 ms**
-- 协议分布：vmess 20 · vless 127 · ss 47 · hysteria2 4 · trojan 2
-- 更新时间：2026-11-30 19:53:41 UTC
+- 已验证出网：**120**
+- 未验证（协议不支持 / 连不通 / 超出验证名额）：**80**
+- 最快延迟：**90 ms**
+- 协议分布：vmess 32 · vless 88 · ss 79 · hysteria2 1
+- 更新时间：2026-11-30 20:02:54 UTC
 
 ## 工具
 
