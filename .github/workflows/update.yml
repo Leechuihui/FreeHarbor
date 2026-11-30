@@ -61,7 +61,7 @@ jobs:
       - name: Probe
         run: |
           source tools/retry.sh
-          retry 3 15 node tools/probe.mjs --limit=3600
+          retry 3 20 node tools/probe.mjs --limit=6000
 
       # 先删旧结果：xray 装不上时不能让上一轮的陈旧数据冒充本轮验证。
       # 验证失败不直接判死——退化模式仍可发布 TCP 存活节点，但闸门更严。
@@ -98,6 +98,11 @@ jobs:
           n=$(grep -c . sub/all.txt || true)
           echo "产物节点数: $n"
           [ "$n" -ge 10 ] || { echo "::error::产物仅 $n 条，过少"; exit 1; }
+          # verified.txt 是「只含已出网节点」的订阅，导入即用，必须存在且有量
+          test -s sub/verified.txt || { echo "::error::sub/verified.txt 为空或缺失"; exit 1; }
+          v=$(grep -c . sub/verified.txt || true)
+          echo "已出网节点数: $v"
+          [ "$v" -ge 30 ] || { echo "::error::仅 $v 条已出网节点，不足 30"; exit 1; }
 
       - name: Commit and push
         run: |
