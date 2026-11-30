@@ -69,15 +69,20 @@ jobs:
             fi
           fi
 
+          forced=0
           if [ "${FORCE:-false}" = "true" ]; then
             echo "force=true，忽略新鲜度直接派发"
-            age=999999
+            forced=1
           fi
 
-          if [ "$age" -lt "$MAX_AGE" ]; then
+          if [ "$forced" -eq 0 ] && [ "$age" -lt "$MAX_AGE" ]; then
             echo "数据仍然新鲜（阈值 $((MAX_AGE / 60)) 分钟），无需补跑"
             exit 0
           fi
 
-          echo "::warning::线上数据已 $((age / 60)) 分钟未更新，派发 update"
+          if [ "$forced" -eq 1 ]; then
+            echo "::warning::force=true，派发 update"
+          else
+            echo "::warning::线上数据已 $((age / 60)) 分钟未更新，派发 update"
+          fi
           gh workflow run update.yml --repo "$REPO" --ref main
