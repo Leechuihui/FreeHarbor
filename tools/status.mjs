@@ -6,7 +6,7 @@
  * 阈值判定放在工作流里，这里只负责取数与 issue 的开合。
  *
  * 用法：
- *   node tools/status.mjs --json        机器可读：{at, ageSeconds, ok, state}
+ *   node tools/status.mjs --json        机器可读：{at, ageSeconds, state}（state 为 never 表示从未发布）
  *   node tools/status.mjs --age         只输出年龄秒数（读不到时间戳时给 -1）
  *   node tools/status.mjs --issue open  开 issue；已有未关闭的则追加评论
  *   node tools/status.mjs --issue close 关闭未关闭的 issue（没有则静默）
