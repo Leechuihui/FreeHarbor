@@ -66,15 +66,35 @@ jobs:
           age=$(node tools/status.mjs --age)
           echo "数据年龄: ${age}s（MAX_AGE=${MAX_AGE}s, ESCALATE=${ESCALATE_AGE}s）"
 
+          # age 为 -1 表示从来没有过成功发布（新仓库 / 发布戳丢失）。
+          # 它天然小于任何阈值，若直接参与比较会误判成「新鲜」而走进关闭分支，
+          # 所以归一成无穷大参与比较；never=1 让文案说人话，而不是
+          # 把哨兵值换算成「16666 分钟未更新」。
+          never=0
+          if [ "$age" -lt 0 ]; then
+            echo "没有发布记录，按最陈旧处理"
+            never=1
+            age=999999
+          fi
+
+          # 年龄文案：从不发布与具体分钟数分开说
+          age_text() {
+            if [ "$never" -eq 1 ]; then echo "从未成功发布过"; else echo "$((age / 60)) 分钟未更新"; fi
+          }
+
+          # eff 只用于分支判断，age 保留真实值用于文案：
+          # force 时若直接把 age 覆盖成哨兵值，告警会写成「16666 分钟未更新」，
+          # 同一段正文里却又有「最近一次发布 4 分钟前」，自相矛盾。
+          eff=$age
           forced=0
           if [ "${FORCE:-false}" = "true" ]; then
             echo "force=true，忽略新鲜度"
             forced=1
-            age=999999
+            eff=999999
           fi
 
           # 新鲜且没有遗留告警：什么都不用做（顺手关掉历史 issue）
-          if [ "$forced" -eq 0 ] && [ "$age" -lt "$MAX_AGE" ]; then
+          if [ "$forced" -eq 0 ] && [ "$eff" -lt "$MAX_AGE" ]; then
             echo "数据仍然新鲜（阈值 $((MAX_AGE / 60)) 分钟），无需补跑"
             node tools/status.mjs --issue close
             exit 0
@@ -86,13 +106,19 @@ jobs:
           if [ "${inflight:-0}" -gt 0 ]; then
             echo "已有 $inflight 个 update 在跑/排队，本轮不插队"
           else
-            echo "::warning::数据已 $((age / 60)) 分钟未更新，派发 update"
+            echo "::warning::数据 $(age_text)，派发 update"
             gh workflow run update.yml --repo "$REPO" --ref main
           fi
 
           # 到了升级线就叫人：说明连续补跑都没能把数据换掉
-          if [ "$age" -ge "$ESCALATE_AGE" ]; then
-            echo "::warning::数据已 $((age / 60)) 分钟未更新，超过升级线，开 issue"
-            REASON="数据 $((age / 60)) 分钟未更新（升级线 $((ESCALATE_AGE / 60)) 分钟）" \
-              node tools/status.mjs --issue open
+          if [ "$eff" -ge "$ESCALATE_AGE" ]; then
+            echo "::warning::数据 $(age_text)，超过升级线，开 issue"
+            if [ "$never" -eq 1 ]; then
+              REASON="从未成功发布过数据，看门狗一直补跑仍无产出"
+            elif [ "$forced" -eq 1 ]; then
+              REASON="手动 force 触发（实际 $(age_text)）"
+            else
+              REASON="数据 $(age_text)（升级线 $((ESCALATE_AGE / 60)) 分钟）"
+            fi
+            REASON="$REASON" node tools/status.mjs --issue open
           fi
