@@ -219,6 +219,8 @@ for (const file of files) {
     const hash = dec(fragmentOf(raw));
     node.name = cleanName(hash, `${node.host}:${node.port}`);
     node.raw = raw;
+    // 记下来路，probe 据此按源公平抽样，避免大源把名额吃光
+    node.src = file.replace(/\.txt$/, '');
     seen.set(node.id, node);
     stats.ok++;
   }

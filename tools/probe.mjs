@@ -24,12 +24,38 @@ const LIMIT = limitArg ? Number(limitArg.split('=')[1]) : 1200;
 
 const nodes = JSON.parse(await readFile(IN, 'utf8'));
 
-// 打散后截断，避免上游靠前的源垄断全部名额
-for (let i = nodes.length - 1; i > 0; i--) {
-  const j = Math.floor(Math.random() * (i + 1));
-  [nodes[i], nodes[j]] = [nodes[j], nodes[i]];
+/**
+ * 按源轮转抽样。
+ *
+ * 原来的做法是全表打散后截断：名额按体积分配，一个有 1.7 万条垃圾的源能吃掉
+ * 八成名额，而只有 71 条但真实可用率 44% 的源几乎抽不到 —— 结果就是「大源劣质，
+ * 好源陪着饿死」。改成每个源轮流取一条，各源先均分名额；名额没用完（源太小）
+ * 再回头补一轮，直到凑够 LIMIT。这样每个源都有代表，小源不再被淹没。
+ */
+const bySrc = new Map();
+for (const n of nodes) {
+  const k = n.src || 'unknown';
+  if (!bySrc.has(k)) bySrc.set(k, []);
+  bySrc.get(k).push(n);
 }
-const sample = nodes.slice(0, LIMIT);
+// 每个源内部先打散，保证每轮抽到的不是固定那几条
+for (const arr of bySrc.values()) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+}
+const queues = [...bySrc.values()].filter((a) => a.length);
+const sample = [];
+while (sample.length < LIMIT) {
+  let took = false;
+  for (const q of queues) {
+    if (!q.length || sample.length >= LIMIT) continue;
+    sample.push(q.pop());
+    took = true;
+  }
+  if (!took) break;
+}
 
 function probe(host, port) {
   return new Promise((resolve) => {
