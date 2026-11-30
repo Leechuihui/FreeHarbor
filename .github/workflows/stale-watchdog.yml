@@ -1,0 +1,83 @@
+name: stale-watchdog
+
+# GitHub Actions 的 schedule 是"尽力而为"：整点拥挤时会直接丢火，
+# 实测 '0 */3 * * *' 一天只落下 3 次，间隔 7~12 小时。
+# update.yml 已经把 cron 挪到冷门分钟降低丢火率，这个看门狗负责兜底：
+# 每小时检查一次线上数据的年龄，超过阈值就用 workflow_dispatch 立刻补一轮。
+# workflow_dispatch 不受 cron 丢火影响，所以这是"每 3 小时一定有新数据"的最后保障。
+on:
+  schedule:
+    # 每小时 :07，和 update.yml 的 :23 错开，避免同时抢 runner
+    - cron: '7 * * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: '强制派发一轮（仅用于验证看门狗本身）'
+        type: boolean
+        default: false
+
+permissions:
+  actions: write # 派发 update
+  contents: read
+
+concurrency:
+  group: stale-watchdog
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    if: github.repository == 'Leechuihui/FreeHarbor'
+    steps:
+      - name: Dispatch update when published data is stale
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          # 超过这个秒数就补一轮。默认 3.5 小时：留出 update 自己约 8 分钟的耗时，
+          # 正常 3 小时节奏下不会误触发，只有真的漏火了才补
+          MAX_AGE: ${{ vars.STALE_MAX_AGE_SECONDS || '12600' }}
+          FORCE: ${{ inputs.force || false }}
+        run: |
+          set -u
+
+          # 已经有 update 在跑/排队就别插队，否则会互相 rebase 打架
+          inflight=$(gh run list --repo "$REPO" --workflow update.yml --limit 10 \
+            --json status --jq '[.[] | select(.status=="in_progress" or .status=="queued")] | length')
+          echo "进行中的 update: $inflight"
+          if [ "${inflight:-0}" -gt 0 ]; then
+            echo "已有 update 在跑，本轮跳过"
+            exit 0
+          fi
+
+          raw="https://raw.githubusercontent.com/${REPO}/main/data/baseline.json"
+          body=$(curl -fsSL --max-time 20 "$raw" 2>/dev/null) || body=''
+          at=$(printf '%s' "$body" | jq -r '.at // empty' 2>/dev/null)
+
+          if [ -z "$at" ]; then
+            echo "读不到 data/baseline.json 的时间戳，直接补一轮"
+            age=999999
+          else
+            # 'at' 是 ISO8601 UTC；GNU date 在 ubuntu-latest 上可用
+            if epoch=$(date -u -d "$at" +%s 2>/dev/null); then
+              now=$(date -u +%s)
+              age=$((now - epoch))
+              echo "线上数据时间: $at（$((age / 60)) 分钟前）"
+            else
+              echo "时间戳解析失败: $at，按陈旧处理"
+              age=999999
+            fi
+          fi
+
+          if [ "${FORCE:-false}" = "true" ]; then
+            echo "force=true，忽略新鲜度直接派发"
+            age=999999
+          fi
+
+          if [ "$age" -lt "$MAX_AGE" ]; then
+            echo "数据仍然新鲜（阈值 $((MAX_AGE / 60)) 分钟），无需补跑"
+            exit 0
+          fi
+
+          echo "::warning::线上数据已 $((age / 60)) 分钟未更新，派发 update"
+          gh workflow run update.yml --repo "$REPO" --ref main

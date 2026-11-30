@@ -5,3 +5,8 @@ _site/
 # tools/guides.py 的字节码缓存
 __pycache__/
 *.pyc
+
+# 中间产物：每轮重新生成，只在运行时从磁盘读取，不需要进版本库
+# （nodes.json 单轮 2MB+，每 3 小时提交一次会白白撑大仓库）
+data/nodes.json
+data/checked.json
