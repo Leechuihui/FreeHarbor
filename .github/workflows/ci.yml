@@ -33,3 +33,7 @@ jobs:
       # 用 fixture 跑一遍 export，确保产物生成链路没断
       - name: Export smoke test
         run: node tools/test-export.mjs
+
+      # 步骤顺序错了不会报错，只会静默出错（发布戳写晚 → 页面永远落后一轮）
+      - name: Workflow step order test
+        run: node tools/test-workflow-order.mjs

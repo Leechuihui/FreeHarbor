@@ -68,7 +68,7 @@ https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/verified.txt
 - 未验证（协议不支持 / 连不通 / 超出验证名额）：**0**
 - 最快延迟：**53 ms**
 - 协议分布：vmess 62 · vless 147 · trojan 1
-- 更新时间：2026-11-30 21:17:08 UTC
+- 更新时间：2026-11-30 21:19:22 UTC
 
 ### 工具
 
@@ -145,7 +145,7 @@ https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/best.txt
 - Unverified (unsupported protocol / unreachable / over the quota): **0**
 - Fastest latency: **53 ms**
 - By protocol: vmess 62 · vless 147 · trojan 1
-- Updated: 2026-11-30 21:17:08 UTC
+- Updated: 2026-11-30 21:19:22 UTC
 
 ### Tooling
 
