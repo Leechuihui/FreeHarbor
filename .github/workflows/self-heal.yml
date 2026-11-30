@@ -66,7 +66,7 @@ jobs:
             echo "重跑未成功 (${conclusion:-unknown})，跳过关闭 issue"
             exit 0
           fi
-          num=$(gh issue list --label refresh-failure --state open --json number --jq '.[0].number // empty')
+          num=$(gh issue list --repo "$REPO" --label refresh-failure --state open --json number --jq '.[0].number // empty')
           if [ -n "$num" ]; then
             echo "✅ 已自愈，关闭 #${num}"
             gh issue close "$num" --repo "$REPO"

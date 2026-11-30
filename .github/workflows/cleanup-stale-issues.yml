@@ -6,6 +6,7 @@ name: cleanup-stale-issues
 on:
   schedule:
     - cron: '0 6 * * *'
+  workflow_dispatch: # 支持手动触发，便于验证与临时清理
 
 permissions:
   issues: write # 关闭陈旧 issue
@@ -24,7 +25,7 @@ jobs:
           cutoff=$(date -u -d '-12 hours' '+%Y-%m-%dT%H:%M:%SZ' 2>/dev/null || date -u -v-12H '+%Y-%m-%dT%H:%M:%SZ')
           echo "截止日期: $cutoff"
           
-          num=$(gh issue list --label refresh-failure --state open \
+          num=$(gh issue list --repo "$REPO" --label refresh-failure --state open \
                 --json number,title,updatedAt \
                 --jq '.[] | select(.updatedAt < "'"$cutoff"'") | [.number,.title] | @tsv')
           

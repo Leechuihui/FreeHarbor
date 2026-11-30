@@ -166,15 +166,16 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           MODE: ${{ steps.verify.outputs.mode }}
+          REPO: ${{ github.repository }}
         run: |
-          gh label create refresh-failure --force \
+          gh label create refresh-failure --repo "$REPO" --force \
             --description '自动刷新失败' --color B60205 >/dev/null 2>&1 || true
           body=$(printf '自动刷新失败。\n\n- 运行: %s\n- 验证模式: %s\n- 时间: %s\n\n线上数据保持上一轮未动（闸门未通过则不提交）。' \
             "$RUN_URL" "${MODE:-unknown}" "$(date -u '+%Y-%m-%d %H:%M UTC')")
-          num=$(gh issue list --label refresh-failure --state open --json number --jq '.[0].number // empty')
+          num=$(gh issue list --repo "$REPO" --label refresh-failure --state open --json number --jq '.[0].number // empty')
           if [ -n "$num" ]; then
-            gh issue comment "$num" --body "$body"
+            gh issue comment "$num" --repo "$REPO" --body "$body"
           else
-            gh issue create --title "自动刷新失败 $(date -u '+%Y-%m-%d')" \
+            gh issue create --repo "$REPO" --title "自动刷新失败 $(date -u '+%Y-%m-%d')" \
               --label refresh-failure --body "$body"
           fi
