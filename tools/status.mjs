@@ -44,12 +44,19 @@ async function published() {
   }
 }
 
-/** 当前未关闭的 refresh-failure issue 编号 */
+/** 当前未关闭的 refresh-failure issue；带 createdAt 以便判断是否真被修好 */
 function openIssue() {
-  return ghQuiet([
+  const raw = ghQuiet([
     'issue', 'list', '--label', LABEL, '--state', 'open',
-    '--json', 'number', '--jq', '.[0].number // empty',
+    '--json', 'number,createdAt', '--jq', '.[0] // empty',
   ]);
+  if (!raw) return null;
+  try {
+    const j = JSON.parse(raw);
+    return j.number ? { number: j.number, createdAt: j.createdAt } : null;
+  } catch {
+    return null;
+  }
 }
 
 const p = await published();
@@ -73,14 +80,25 @@ if (args.includes('--issue')) {
   const action = args[args.indexOf('--issue') + 1];
 
   if (action === 'close') {
-    const num = openIssue();
-    if (!num) {
+    const issue = openIssue();
+    if (!issue) {
       console.log('没有未关闭的告警 issue');
       process.exit(0);
     }
-    ghQuiet(['issue', 'comment', String(num), '--body', '数据已恢复刷新，自动关闭。']);
-    gh(['issue', 'close', String(num)]);
-    console.log(`已关闭 #${num}`);
+
+    // 关键：只看「数据是否新鲜」不够。update 刚失败时，数据还是上一轮的、
+    // 往往仍在 3.5 小时内，按新鲜度会立刻把故障单关掉；若 self-heal 重跑
+    // 也失败，之后 8 小时内就没有任何未关闭的告警了。
+    // 正确判据是「这张单开出之后，有没有过一次成功发布」。
+    const openedAt = Math.floor(new Date(issue.createdAt).getTime() / 1000);
+    if (!p || p.epoch <= openedAt) {
+      console.log(`#${issue.number} 开出后还没有成功发布，暂不关闭`);
+      process.exit(0);
+    }
+
+    ghQuiet(['issue', 'comment', String(issue.number), '--body', '数据已恢复刷新，自动关闭。']);
+    gh(['issue', 'close', String(issue.number)]);
+    console.log(`已关闭 #${issue.number}`);
     process.exit(0);
   }
 
@@ -99,10 +117,10 @@ if (args.includes('--issue')) {
     ].join('\n');
 
     ghQuiet(['label', 'create', LABEL, '--force', '--description', '自动刷新失败', '--color', 'B60205']);
-    const num = openIssue();
-    if (num) {
-      ghQuiet(['issue', 'comment', String(num), '--body', body]);
-      console.log(`已在 #${num} 追加告警`);
+    const existing = openIssue();
+    if (existing) {
+      ghQuiet(['issue', 'comment', String(existing.number), '--body', body]);
+      console.log(`已在 #${existing.number} 追加告警`);
     } else {
       gh(['issue', 'create', '--title', `自动刷新停摆 ${new Date().toISOString().slice(0, 10)}`, '--label', LABEL, '--body', body]);
       console.log('已开新告警 issue');
