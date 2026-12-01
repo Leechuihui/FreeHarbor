@@ -41,3 +41,7 @@ jobs:
       # 告警单被过早关闭 → 真故障时没人看得见
       - name: Alert close guard test
         run: node tools/test-status-close.mjs
+
+      # 调度闸门判错 → 要么数据继续变旧，要么每小时白跑一轮
+      - name: Schedule guard test
+        run: node tools/test-should-run.mjs

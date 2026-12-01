@@ -2,9 +2,12 @@ name: stale-watchdog
 
 # GitHub Actions 的 schedule 是"尽力而为"：整点拥挤时会直接丢火，
 # 实测 '0 */3 * * *' 一天只落下 3 次，间隔 7~12 小时。
-# update.yml 已经把 cron 挪到冷门分钟降低丢火率，这个看门狗负责兜底：
+# 这一层是兜底，但要说清它的局限：看门狗自己也是 cron，走的是同一条
+# 尽力而为的通道，cron 整体不投递时它会和 update 一起哑（实测空窗 8 小时，
+# 看门狗一次都没被触发）。真正扛住的是 update 每小时敲两次 + 闸门。
+# 这里补的是「update 跑了但连续失败」那一类，和 :07/:37 错开。
 # 每小时检查一次线上数据的年龄，超过阈值就用 workflow_dispatch 立刻补一轮。
-# workflow_dispatch 不受 cron 丢火影响，所以这是"每 3 小时一定有新数据"的最后保障。
+# workflow_dispatch 不受 cron 丢火影响，所以这是「每 3 小时一定有新数据」的最后保障。
 #
 # 三级处置（按 data/published.json 的年龄）：
 #   < MAX_AGE     什么都不做
@@ -14,8 +17,8 @@ name: stale-watchdog
 # 后者是「已验证节点数的水位」，退化模式不记，语义不同。
 on:
   schedule:
-    # 每小时 :07，和 update.yml 的 :23 错开，避免同时抢 runner
-    - cron: '7 * * * *'
+    # 每小时 :47，和 update.yml 的 :07/:37 错开，避免同时抢 runner
+    - cron: '47 * * * *'
   workflow_dispatch:
     inputs:
       force:

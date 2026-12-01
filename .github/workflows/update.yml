@@ -2,10 +2,14 @@ name: update
 
 on:
   schedule:
-    # 每 3 小时一轮。**不要用 :00** —— 整点是 GitHub Actions 全局最挤的时刻，
-    # 实测 '0 */3 * * *' 只落下约 3 次/天（间隔 7~12 小时，远不是 3 小时）。
-    # 挪到 :23 这种冷门分钟能显著提高按点触发的概率；仍然漏掉由 stale-watchdog 兜底。
-    - cron: '23 */3 * * *'
+    # 目标节奏是 3 小时一轮，但 GitHub 的 cron 是尽力而为：实测 '23 */3 * * *'
+    # 每天只落下 1~4 次，最长空窗 8 小时以上——「3 小时自动更新」这个承诺
+    # 靠单条 cron 根本兑现不了。
+    #
+    # 所以改成每小时敲两次（:07 / :37）拿 48 次机会，再用 should-run 闸门
+    # 保证数据还新时几秒钟就退出，不会真的每小时跑一轮完整验证。
+    # 避开 :00 整点这个全局最挤的时刻。
+    - cron: '7,37 * * * *'
   workflow_dispatch:
   # 只在工具链/工作流本身变动时跑；机器人提交的产物不触发，避免自激
   push:
@@ -24,7 +28,37 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # 廉价闸门：只判断「现在该不该真跑」，数据还新就整个 job 跳过。
+  # 单独成 job 而不是首步判断，是为了连 runner 起停和 checkout 都省掉。
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      run: ${{ steps.decide.outputs.run }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - id: decide
+        env:
+          # 少于这个年龄就跳过。定时触发下 2.5 小时是下限：配合半小时一次的
+          # 敲门，实际间隔约 3 小时，最坏 3.5 小时——和看门狗的补跑线对齐。
+          # 手动/推送触发不受它限制。
+          MIN_AGE: ${{ vars.UPDATE_MIN_AGE_SECONDS || '9000' }}
+        run: |
+          out=$(node tools/status.mjs --should-run --event "${{ github.event_name }}" --min-age "$MIN_AGE")
+          echo "$out"
+          case "$out" in
+            run*) echo "run=true" >> "$GITHUB_OUTPUT" ;;
+            *)    echo "run=false" >> "$GITHUB_OUTPUT" ;;
+          esac
+
   update:
+    needs: gate
+    if: needs.gate.outputs.run == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:

@@ -8,6 +8,8 @@
  * 用法：
  *   node tools/status.mjs --json        机器可读：{at, ageSeconds, state}（state 为 never 表示从未发布）
  *   node tools/status.mjs --age         只输出年龄秒数（读不到时间戳时给 -1）
+ *   node tools/status.mjs --should-run  该不该真跑一轮；输出 run/skip 及理由
+ *                                       --event <事件名> --min-age <秒>
  *   node tools/status.mjs --issue open  开 issue；已有未关闭的则追加评论
  *   node tools/status.mjs --issue close 关闭未关闭的 issue（没有则静默）
  *
@@ -73,6 +75,35 @@ if (args.includes('--json')) {
     ageSeconds,
     state: !p ? 'never' : 'ok',
   }));
+  process.exit(0);
+}
+
+// 调度闸门：GitHub 的 cron 是尽力而为，实测每天只落 1~4 次。
+// 靠「每小时多敲几次」提高命中率，再用这个闸门保证数据还新时立刻退出，
+// 不会真的每小时跑一轮完整验证。
+if (args.includes('--should-run')) {
+  const flag = (name) => {
+    const i = args.indexOf(name);
+    return i >= 0 ? args[i + 1] : undefined;
+  };
+  const event = flag('--event') || '';
+  const minAge = Number(flag('--min-age')) || 9000;
+
+  // 手动触发永远跑：人按下去就是想立刻要新数据
+  if (event !== 'schedule') {
+    console.log(`run 事件为 ${event || '未知'}，非定时，直接跑`);
+    process.exit(0);
+  }
+  // 从未发布过就别等，立刻跑
+  if (!p) {
+    console.log('run 从未成功发布过');
+    process.exit(0);
+  }
+  if (ageSeconds < minAge) {
+    console.log(`skip 数据仍新鲜（${ageSeconds}s < ${minAge}s）`);
+    process.exit(0);
+  }
+  console.log(`run 数据已 ${ageSeconds}s，超过 ${minAge}s`);
   process.exit(0);
 }
 

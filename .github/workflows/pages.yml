@@ -20,9 +20,41 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # update 现在每小时敲两次，数据还新时整轮跳过；被跳过时 run 的结论仍是
+  # success，这里就会白部署一遍。先确认那一轮真的跑过 update job。
+  ready:
+    if: github.event_name == 'workflow_run'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      go: ${{ steps.check.outputs.go }}
+    steps:
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          REPO: ${{ github.repository }}
+        run: |
+          # 结论已经是 success 才会走到这里；再看 update job 是否真的执行了。
+          # 全被跳过说明数据本来就新，没有新产物要部署。
+          ok=$(gh api "repos/$REPO/actions/runs/$RUN_ID/jobs" \
+            --jq '[.jobs[] | select(.name == "update" and .conclusion == "success")] | length')
+          if [ "${ok:-0}" -gt 0 ]; then
+            echo "update job 已成功执行，部署"
+            echo "go=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "update job 被跳过（数据仍新鲜），不部署"
+            echo "go=false" >> "$GITHUB_OUTPUT"
+          fi
+
   deploy:
-    # update 跑挂了就别把半成品推上线
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    needs: ready
+    # 手动派发直接部署；workflow_run 要结论成功且那一轮真的跑过
+    if: |
+      always() && (
+        github.event_name != 'workflow_run' ||
+        (github.event.workflow_run.conclusion == 'success' && needs.ready.outputs.go == 'true')
+      )
     runs-on: ubuntu-latest
     environment:
       name: github-pages
