@@ -5,7 +5,7 @@
 [![Verified Nodes](https://img.shields.io/badge/✅_Egress_Verified-xray_core-8b5cf6?style=for-the-badge)](#tooling)
 [![License](https://img.shields.io/badge/📄_Use_at_your_own_risk-MIT-yellow?style=for-the-badge)](#notes)
 
-**FreeHarbor / The Free Port** — 永久免费、自动更新的 VPN 节点订阅站。抓取公开免费节点，经真实出网验证后按延迟排序，生成订阅与二维码；由 GitHub Actions 定时自动刷新，零服务器成本。
+**FreeHarbor / The Free Port** — 永久免费、自动更新的 VPN 节点订阅站。抓取公开免费节点，经真实出网验证后按延迟排序，生成订阅与二维码；每 3 小时由 GitHub Actions 自动刷新，零服务器成本。
 
 > **English below** ↓ | **英文说明在下方** | [简体中文](README.zh-CN.md)
 
@@ -64,11 +64,11 @@ https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/verified.txt
 
 ### 当前节点
 
-- 已验证出网：**349**
+- 已验证出网：**354**
 - 未验证（协议不支持 / 连不通 / 超出验证名额）：**0**
-- 最快延迟：**49 ms**
-- 协议分布：vmess 65 · vless 281 · trojan 3
-- 更新时间：2026-12-01 06:20:06 UTC
+- 最快延迟：**52 ms**
+- 协议分布：vmess 62 · vless 290 · trojan 2
+- 更新时间：2026-12-01 06:33:16 UTC
 
 ### 工具
 
@@ -141,11 +141,11 @@ https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/best.txt
 
 ### Current nodes
 
-- Verified online: **349**
+- Verified online: **354**
 - Unverified (unsupported protocol / unreachable / over the quota): **0**
-- Fastest latency: **49 ms**
-- By protocol: vmess 65 · vless 281 · trojan 3
-- Updated: 2026-12-01 06:20:06 UTC
+- Fastest latency: **52 ms**
+- By protocol: vmess 62 · vless 290 · trojan 2
+- Updated: 2026-12-01 06:33:16 UTC
 
 ### Tooling
 
