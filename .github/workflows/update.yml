@@ -28,8 +28,9 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # 廉价闸门：只判断「现在该不该真跑」，数据还新就整个 job 跳过。
-  # 单独成 job 而不是首步判断，是为了连 runner 起停和 checkout 都省掉。
+  # 廉价闸门：只判断「现在该不该真跑」，数据还新就整个 update job 跳过。
+  # 注意它自己也起 runner、也 checkout，省掉的是 update 那 40 分钟的抓取
+  # 和逐节点出网验证；被跳过时整轮几十秒结束。
   gate:
     runs-on: ubuntu-latest
     timeout-minutes: 5
