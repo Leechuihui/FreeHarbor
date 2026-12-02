@@ -1,0 +1,106 @@
+name: chain
+
+# 这个仓库的 cron 投递是坏的，实测（2026-12-02 核对）：
+#   '0 6 * * *'     每天一条   → 3 次，最近 01:45      ✅ 能落
+#   '47 * * * *'    每小时一条 → 0 次，从未            ❌ 完全没投递
+#   '7,37 * * * *'  每半小时   → 22 次，停在 11-30     ❌ 已断
+# 结论：cron 频率越高越容易被丢，靠它保证「每 3 小时刷新」不现实。
+#
+# 改用 update 的完成事件接力，完全不依赖 cron：
+#   update 跑完 → 本 workflow 睡到「距上次发布满 3 小时」→ 派发下一轮 update → 循环
+# workflow_run 实测可靠（pages / self-heal 每次都触发）。
+# 万一接力断了，update.yml 里那条低频 cron 负责把链条重新拉起来。
+#
+# 成本：本仓库是 public，标准 runner 分钟数免费且不限量，睡 3 小时不花钱。
+on:
+  workflow_run:
+    workflows: [update]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      target_age_seconds:
+        description: '距上次发布多久后派发下一轮（填 0 立即派发，用于测试）'
+        type: number
+        default: 10800
+
+permissions:
+  actions: write
+  contents: read
+
+# 每轮 update 完成都会开一个新的 chain。让新计时器顶掉还在睡的那个，
+# 否则睡着的旧 job 醒来后会重复派发。
+concurrency:
+  group: chain
+  cancel-in-progress: true
+
+jobs:
+  next:
+    runs-on: ubuntu-latest
+    # GitHub 单 job 上限 6 小时（360 分钟）；350 留足余量
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            data/published.json
+            tools/status.mjs
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Wait for the next slot, then dispatch update
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          # workflow_run 触发时 inputs 为 null，|| 兜底成 dispatch
+          CONCLUSION: ${{ github.event.workflow_run.conclusion || 'dispatch' }}
+          TARGET_INPUT: ${{ github.event.inputs.target_age_seconds }}
+        run: |
+          set -u
+
+          age=$(node tools/status.mjs --age)
+
+          # 失败重试必须睡固定退避，不能用「目标间隔 - 年龄」算：
+          # update 失败时数据必然偏旧，age 一定大于 target，算出来是负数，
+          # 于是变成「立即重派 → 再失败 → 再立即重派」的无限快循环。
+          if [ "${CONCLUSION}" = "failure" ]; then
+            echo "上一轮失败，固定退避 15 分钟后重试（数据年龄 ${age}s）"
+            sleep 900
+            wait=0
+          else
+            if [ -n "${TARGET_INPUT:-}" ]; then
+              target="${TARGET_INPUT}"
+            else
+              target=10800
+            fi
+            echo "数据年龄 ${age}s，目标间隔 ${target}s"
+
+            # age<0 表示从未成功发布过：别睡，立刻跑
+            if [ "${age}" -lt 0 ]; then
+              echo "从未发布过数据，立即派发"
+              wait=0
+            else
+              wait=$(( target - age ))
+            fi
+          fi
+
+          if [ "${wait}" -gt 0 ]; then
+            cap=$(( 350 * 60 ))
+            if [ "${wait}" -gt "${cap}" ]; then wait="${cap}"; fi
+            echo "睡 ${wait}s 后再派发"
+            sleep "${wait}"
+          else
+            echo "已到目标间隔，立即派发"
+          fi
+
+          # 别和正在跑/排队的 update 抢，否则会互相 rebase 打架
+          inflight=$(gh run list --repo "${REPO}" --workflow update.yml --limit 10 \
+            --json status --jq '[.[] | select(.status=="in_progress" or .status=="queued")] | length')
+          if [ "${inflight:-0}" -gt 0 ]; then
+            echo "已有 ${inflight} 个 update 在跑/排队，本轮不派发"
+            exit 0
+          fi
+
+          echo "派发 update"
+          gh workflow run update.yml --repo "${REPO}" --ref main

@@ -17,8 +17,11 @@ name: stale-watchdog
 # 后者是「已验证节点数的水位」，退化模式不记，语义不同。
 on:
   schedule:
-    # 每小时 :47，和 update.yml 的 :07/:37 错开，避免同时抢 runner
-    - cron: '47 * * * *'
+    # 只做低频兜底：高频 cron 在本仓库实测会被大面积丢弃
+    # （'47 * * * *' 投递 0 次，'7,37 * * * *' 在 11-30 后断掉），
+    # 而低频固定整点反而稳。3 小时节奏由 chain.yml 接力保证，
+    # 这里只在接力断了时把链条拉回来。和 update 的 :23 错开。
+    - cron: '41 */6 * * *'
   workflow_dispatch:
     inputs:
       force:
