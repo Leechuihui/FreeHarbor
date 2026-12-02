@@ -1,25 +1,27 @@
 name: chain
 
-# 这个仓库的 cron 投递是坏的，实测（2026-12-02 核对）：
-#   '0 6 * * *'     每天一条   → 3 次，最近 01:45      ✅ 能落
-#   '47 * * * *'    每小时一条 → 0 次，从未            ❌ 完全没投递
-#   '7,37 * * * *'  每半小时   → 22 次，停在 11-30     ❌ 已断
-# 结论：cron 频率越高越容易被丢，靠它保证「每 3 小时刷新」不现实。
+# 本仓库实测（2026-12-02）：
+#   cron '0 6 * * *' 能落；'47 * * * *' 投递 0 次；'7,37 * * * *' 11-30 后断掉
+#   → cron 频率越高越容易被丢，不能靠它保证 3 小时节奏。
 #
-# 改用 update 的完成事件接力，完全不依赖 cron：
-#   update 跑完 → 本 workflow 睡到「距上次发布满 3 小时」→ 派发下一轮 update → 循环
-# workflow_run 实测可靠（pages / self-heal 每次都触发）。
-# 万一接力断了，update.yml 里那条低频 cron 负责把链条重新拉起来。
+# 另一个坑（本轮踩到）：用 GITHUB_TOKEN 派发的运行，其完成不会触发下游
+# workflow_run 事件（GitHub 防递归的既定行为）。证据：05:18 由 bot 派发的
+# update 成功跑完，pages / chain / self-heal 一个都没被唤醒；而 01:33 由 PAT
+# 派发的同一条 update 正常引出了 pages。
+# 所以「update 完成 → 自动触发下一个」在 bot 派发时根本不成立。
 #
-# 成本：本仓库是 public，标准 runner 分钟数免费且不限量，睡 3 小时不花钱。
+# 现在的做法：chain 自己当驱动器，不依赖任何完成事件。
+#   派发 update → 轮询等它结束 → 显式派发 pages → 睡到 3 小时窗口 → 循环；
+#   接近 6 小时 job 上限时派发一个新 chain 接手。
+# gh workflow run 本身可靠（能创建运行），不可靠的只是「完成后自动触发下一个」。
 on:
-  workflow_run:
-    workflows: [update]
-    types: [completed]
+  schedule:
+    # 低频兜底：接力断了把链条拉回来。低频整点在这里才是能落地的形态。
+    - cron: '41 */6 * * *'
   workflow_dispatch:
     inputs:
       target_age_seconds:
-        description: '距上次发布多久后派发下一轮（填 0 立即派发，用于测试）'
+        description: '距上次发布多久后跑下一轮（填 0 立即跑，用于测试）'
         type: number
         default: 10800
 
@@ -27,16 +29,13 @@ permissions:
   actions: write
   contents: read
 
-# 每轮 update 完成都会开一个新的 chain。让新计时器顶掉还在睡的那个，
-# 否则睡着的旧 job 醒来后会重复派发。
 concurrency:
   group: chain
   cancel-in-progress: true
 
 jobs:
-  next:
+  drive:
     runs-on: ubuntu-latest
-    # GitHub 单 job 上限 6 小时（360 分钟）；350 留足余量
     timeout-minutes: 350
     steps:
       - uses: actions/checkout@v7
@@ -49,58 +48,101 @@ jobs:
         with:
           node-version: 22
 
-      - name: Wait for the next slot, then dispatch update
+      - name: Drive update on a 3-hour cadence
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
-          # workflow_run 触发时 inputs 为 null，|| 兜底成 dispatch
-          CONCLUSION: ${{ github.event.workflow_run.conclusion || 'dispatch' }}
           TARGET_INPUT: ${{ github.event.inputs.target_age_seconds }}
         run: |
           set -u
 
-          age=$(node tools/status.mjs --age)
+          START=$(date +%s)
+          # 预算必须明显小于 job 超时（350 分钟），否则「跑到预算再交班」这一步
+          # 会先被 GitHub 的硬超时杀掉，根本走不到交班逻辑，接力就此中断。
+          # 240 分钟：一轮 3 小时 + 约 10 分钟 update，跑完一轮就交班。
+          BUDGET=$(( 240 * 60 ))
 
-          # 失败重试必须睡固定退避，不能用「目标间隔 - 年龄」算：
-          # update 失败时数据必然偏旧，age 一定大于 target，算出来是负数，
-          # 于是变成「立即重派 → 再失败 → 再立即重派」的无限快循环。
-          if [ "${CONCLUSION}" = "failure" ]; then
-            echo "上一轮失败，固定退避 15 分钟后重试（数据年龄 ${age}s）"
-            sleep 900
-            wait=0
-          else
-            if [ -n "${TARGET_INPUT:-}" ]; then
-              target="${TARGET_INPUT}"
-            else
-              target=10800
+          if [ -n "${TARGET_INPUT:-}" ]; then TARGET="${TARGET_INPUT}"; else TARGET=10800; fi
+
+          dispatch_update() {
+            local before id i
+            before=$(date -u '+%Y-%m-%dT%H:%M:%SZ')
+            echo "派发 update" >&2
+            gh workflow run update.yml --repo "${REPO}" --ref main || return 1
+            for i in $(seq 1 12); do
+              id=$(gh run list --repo "${REPO}" --workflow update.yml --limit 10 \
+                --json databaseId,createdAt \
+                --jq "[.[] | select(.createdAt >= \"${before}\")][0].databaseId // empty" 2>/dev/null || true)
+              if [ -n "${id:-}" ]; then echo "${id}"; return 0; fi
+              sleep 5
+            done
+            return 1
+          }
+
+          wait_run() {
+            # 必须从 $1 取值：只写 local id 会把它变成空串，
+            # 后面 gh run view "" 永远拿不到状态，白白耗到超时。
+            local id="$1" i st
+            for i in $(seq 1 120); do
+              st=$(gh run view "${id}" --repo "${REPO}" --json status,conclusion \
+                --jq '.status + ":" + (.conclusion // "none")' 2>/dev/null || echo "unknown:none")
+              case "${st}" in
+                completed*) echo "${st}"; return 0 ;;
+              esac
+              sleep 20
+            done
+            echo "timeout:none"
+            return 1
+          }
+
+          handoff() {
+            echo "派发新 chain 接手：$1"
+            gh workflow run chain.yml --repo "${REPO}" --ref main || true
+            exit 0
+          }
+
+          while true; do
+            now=$(date +%s)
+            elapsed=$(( now - START ))
+            remaining=$(( BUDGET - elapsed ))
+
+            if [ "${remaining}" -le 0 ]; then
+              handoff "预算用尽（已运行 ${elapsed}s）"
             fi
-            echo "数据年龄 ${age}s，目标间隔 ${target}s"
 
-            # age<0 表示从未成功发布过：别睡，立刻跑
+            age=$(node tools/status.mjs --age 2>/dev/null || echo -1)
+            echo "数据年龄 ${age}s，目标 ${TARGET}s，本 job 余量 ${remaining}s"
+
             if [ "${age}" -lt 0 ]; then
-              echo "从未发布过数据，立即派发"
               wait=0
             else
-              wait=$(( target - age ))
+              wait=$(( TARGET - age ))
             fi
-          fi
 
-          if [ "${wait}" -gt 0 ]; then
-            cap=$(( 350 * 60 ))
-            if [ "${wait}" -gt "${cap}" ]; then wait="${cap}"; fi
-            echo "睡 ${wait}s 后再派发"
-            sleep "${wait}"
-          else
-            echo "已到目标间隔，立即派发"
-          fi
+            # 下一个窗口塞不进本 job 余量就提前交班，别睡到一半被硬超时杀掉
+            if [ "${wait}" -gt "${remaining}" ]; then
+              handoff "下一个窗口需 ${wait}s，超出余量 ${remaining}s"
+            fi
 
-          # 别和正在跑/排队的 update 抢，否则会互相 rebase 打架
-          inflight=$(gh run list --repo "${REPO}" --workflow update.yml --limit 10 \
-            --json status --jq '[.[] | select(.status=="in_progress" or .status=="queued")] | length')
-          if [ "${inflight:-0}" -gt 0 ]; then
-            echo "已有 ${inflight} 个 update 在跑/排队，本轮不派发"
-            exit 0
-          fi
+            if [ "${wait}" -gt 0 ]; then
+              echo "睡 ${wait}s 等下一个窗口"
+              sleep "${wait}"
+            fi
 
-          echo "派发 update"
-          gh workflow run update.yml --repo "${REPO}" --ref main
+            rid=$(dispatch_update) || { echo "派发失败，2 分钟后重试"; sleep 120; continue; }
+            echo "update run id=${rid}"
+
+            result=$(wait_run "${rid}") || true
+            echo "update 结束: ${result}"
+
+            case "${result}" in
+              completed:success)
+                echo "显式部署 pages（bot 派发的 update 不会自动触发它）"
+                gh workflow run pages.yml --repo "${REPO}" --ref main || true
+                ;;
+              *)
+                echo "update 未成功，15 分钟后重试"
+                sleep 900
+                ;;
+            esac
+          done
