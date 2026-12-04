@@ -66,9 +66,9 @@ https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/verified.txt
 
 - 已验证出网：**159**
 - 未验证（协议不支持 / 连不通 / 超出验证名额）：**41**
-- 最快延迟：**47 ms**
-- 协议分布：vmess 39 · vless 120 · ss 41
-- 更新时间：2026-12-04 10:40:21 UTC
+- 最快延迟：**61 ms**
+- 协议分布：vless 118 · vmess 40 · trojan 1 · ss 41
+- 更新时间：2026-12-04 11:36:07 UTC
 
 ### 工具
 
@@ -143,9 +143,9 @@ https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/best.txt
 
 - Verified online: **159**
 - Unverified (unsupported protocol / unreachable / over the quota): **41**
-- Fastest latency: **47 ms**
-- By protocol: vmess 39 · vless 120 · ss 41
-- Updated: 2026-12-04 10:40:21 UTC
+- Fastest latency: **61 ms**
+- By protocol: vless 118 · vmess 40 · trojan 1 · ss 41
+- Updated: 2026-12-04 11:36:07 UTC
 
 ### Tooling
 
