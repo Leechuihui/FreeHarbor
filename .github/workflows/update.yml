@@ -19,6 +19,7 @@ on:
 permissions:
   contents: write
   issues: write # 失败时自动开/回 issue
+  actions: write # 产物上线后派发 pages 部署
 
 concurrency:
   group: update
@@ -224,3 +225,65 @@ jobs:
             gh issue create --repo "$REPO" --title "自动刷新失败 $(date -u '+%Y-%m-%d')" \
               --label refresh-failure --body "$body"
           fi
+
+  # 产物由谁产出就由谁部署，别指望 workflow_run。
+  # GitHub 防递归：用 GITHUB_TOKEN 派发出来的 update，跑完不会触发下游
+  # workflow_run，pages 的 workflow_run 触发器对 cron / 看门狗 / self-heal
+  # 这几条路一律失效——站点于是一直陈旧，而 update 自己是 success。
+  # 放进本工作流后，无论谁触发的 update 都会走到这里。
+  deploy:
+    needs: update
+    if: needs.update.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - name: Dispatch pages and wait
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -u
+          # 派发要被看见：gh workflow run 的 URL 打去 stderr，stdout 只留 id。
+          # 早期 chain.yml 就是漏了这一步，id 里混进 URL，后面统一 404，
+          #  Deployment 静默不执行（详见 tools/test-deploy-chain.mjs）。
+          for i in 1 2 3; do
+            before=$(date -u '+%Y-%m-%dT%H:%M:%SZ')
+            echo "派发 pages 部署（第 ${i} 次）" >&2
+            if gh workflow run pages.yml --repo "${REPO}" --ref main >&2; then
+              id=''
+              for j in $(seq 1 12); do
+                id=$(gh run list --repo "${REPO}" --workflow pages.yml --limit 10 \
+                  --json databaseId,createdAt \
+                  --jq "[.[] | select(.createdAt >= \"${before}\")][0].databaseId // empty" 2>/dev/null || true)
+                id=$(printf '%s' "${id:-}" | tr -dc '0-9')
+                [ -n "${id:-}" ] && break
+                sleep 5
+              done
+              if [ -z "${id:-}" ]; then
+                echo "::warning::pages 派发未产生运行，第 ${i} 次"
+              else
+                echo "pages run id=${id}，等待部署结果"
+                result=''
+                for j in $(seq 1 60); do
+                  result=$(gh run view "${id}" --repo "${REPO}" --json status,conclusion \
+                    --jq '.status + ":" + (.conclusion // "none")' 2>/dev/null || echo 'unknown:none')
+                  case "${result}" in completed*) break ;; esac
+                  sleep 20
+                done
+                case "${result}" in
+                  completed:success) echo "pages 部署成功（run ${id}）"; exit 0 ;;
+                  *) echo "::warning::pages 部署失败（${result}）" ;;
+                esac
+              fi
+            else
+              echo "::warning::pages 派发请求失败，第 ${i} 次"
+            fi
+            sleep $(( i * 15 ))
+          done
+          # 走到这里让 update 整体变红：self-heal 会重跑，也会出告警，
+          # 好过「数据上线了、页面陈旧」这种没人发现的半成功。
+          echo "::error::pages 连续 3 次未能部署"
+          exit 1

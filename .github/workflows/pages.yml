@@ -1,17 +1,14 @@
 name: pages
 
 on:
-  # 手动推送时 update（tools/** 变动）也会触发，由它提交产物后经
-  # workflow_run 接力部署最新内容；直接 push 触发的部署只会拿到旧
-  # artifact，与 update 竞争时必失败，故不设 push 触发器
-  workflow_run:
-    workflows: [update]
-    types: [completed]
+  # 只能手动派发。部署一律由 update.yml 的 deploy job 在产物提交后自己
+  # 派发，不再依赖 workflow_run —— GitHub 防递归：用 GITHUB_TOKEN 派发
+  # 出来的 update 跑完根本不触发下游 workflow_run，cron / 看门狗 /
+  # self-heal 触发的 update 全都会漏部署。
   workflow_dispatch:
 
 permissions:
   contents: read
-  actions: read # 轮询产物注册状态
   pages: write
   id-token: write
 
@@ -20,42 +17,11 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # update 现在每小时敲两次，数据还新时整轮跳过；被跳过时 run 的结论仍是
-  # success，这里就会白部署一遍。先确认那一轮真的跑过 update job。
-  ready:
-    if: github.event_name == 'workflow_run'
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    outputs:
-      go: ${{ steps.check.outputs.go }}
-    steps:
-      - id: check
-        env:
-          GH_TOKEN: ${{ github.token }}
-          RUN_ID: ${{ github.event.workflow_run.id }}
-          REPO: ${{ github.repository }}
-        run: |
-          # 结论已经是 success 才会走到这里；再看 update job 是否真的执行了。
-          # 全被跳过说明数据本来就新，没有新产物要部署。
-          ok=$(gh api "repos/$REPO/actions/runs/$RUN_ID/jobs" \
-            --jq '[.jobs[] | select(.name == "update" and .conclusion == "success")] | length')
-          if [ "${ok:-0}" -gt 0 ]; then
-            echo "update job 已成功执行，部署"
-            echo "go=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "update job 被跳过（数据仍新鲜），不部署"
-            echo "go=false" >> "$GITHUB_OUTPUT"
-          fi
-
   deploy:
-    needs: ready
-    # 手动派发直接部署；workflow_run 要结论成功且那一轮真的跑过
-    if: |
-      always() && (
-        github.event_name != 'workflow_run' ||
-        (github.event.workflow_run.conclusion == 'success' && needs.ready.outputs.go == 'true')
-      )
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # 没有前置闸门：update.yml 只在 update 成功后才派发这里，
+    # 手动派发则本就该立刻部署。
     environment:
       name: github-pages
       url: ${{ steps.dep1.outputs.page_url || steps.dep2.outputs.page_url || steps.dep3.outputs.page_url }}
