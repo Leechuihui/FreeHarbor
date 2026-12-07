@@ -116,6 +116,23 @@ jobs:
             exit 0
           }
 
+          # 关键：job 的 checkout 是启动那一刻的快照，sparse-checkout 里这个文件
+          # 在整个 job 生命周期里都不会自己更新。第一轮之后 age 恒等于「本 job 已
+          # 运行时长」，wait = TARGET - age 恒为负 → 每轮立即派发，3 小时节奏被
+          # 打成约 10 分钟一轮。
+          # 证据：run 47784897973 于 11:48 / 11:57 / 12:05 / 12:17 / 12:27 / 12:37 /
+          # 12:49 连续派发，而 job 内 data/published.json 始终停在启动快照 05:06:43Z。
+          # 所以每轮算年龄前先把这个文件拉成最新，绝不拿快照当现状。
+          refresh_published() {
+            curl -fsS --max-time 20 \
+              "https://raw.githubusercontent.com/${REPO}/main/data/published.json?t=$(date +%s)" \
+              -o data/published.tmp.json 2>/dev/null || return 1
+            # 必须能解析出正整数 epoch 才落盘，半截响应不许污染快照
+            node -e 'const j=JSON.parse(require("node:fs").readFileSync("data/published.tmp.json","utf8"));if(!Number(j.epoch))process.exit(1)' \
+              2>/dev/null || return 1
+            mv data/published.tmp.json data/published.json
+          }
+
           while true; do
             now=$(date +%s)
             elapsed=$(( now - START ))
@@ -123,6 +140,14 @@ jobs:
 
             if [ "${remaining}" -le 0 ]; then
               handoff "预算用尽（已运行 ${elapsed}s）"
+            fi
+
+            # 先刷成线上最新发布戳，再算年龄；拉不到就退回快照值（age=-1 时
+            # 下面会立即派发，宁可多跑一轮也不要空等）。
+            if refresh_published; then
+              echo "已刷新发布戳"
+            else
+              echo "刷新发布戳失败，沿用快照" >&2
             fi
 
             age=$(node tools/status.mjs --age 2>/dev/null || echo -1)
