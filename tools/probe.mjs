@@ -34,9 +34,12 @@ const nodes = JSON.parse(await readFile(IN, 'utf8'));
  */
 const bySrc = new Map();
 for (const n of nodes) {
-  const k = n.src || 'unknown';
-  if (!bySrc.has(k)) bySrc.set(k, []);
-  bySrc.get(k).push(n);
+  // 一个节点常被多个源同时收录，parse 会记全 srcs。原先只认单值 src，
+  // 被大源抢走归属的源就等于永远分不到名额，看上去像整条线路失效。
+  for (const k of n.srcs?.length ? n.srcs : [n.src || 'unknown']) {
+    if (!bySrc.has(k)) bySrc.set(k, []);
+    bySrc.get(k).push(n);
+  }
 }
 // 每个源内部先打散，保证每轮抽到的不是固定那几条
 for (const arr of bySrc.values()) {
@@ -47,11 +50,25 @@ for (const arr of bySrc.values()) {
 }
 const queues = [...bySrc.values()].filter((a) => a.length);
 const sample = [];
+// 一个节点现在可能挂在多个源的队列里，必须按 id 去重，否则同一节点
+// 会被反复取到，白烧探测名额、还让 LIMIT 提前被重复项填满。
+const picked = new Set();
 while (sample.length < LIMIT) {
   let took = false;
   for (const q of queues) {
-    if (!q.length || sample.length >= LIMIT) continue;
-    sample.push(q.pop());
+    if (sample.length >= LIMIT) break;
+    // 队尾可能连续是已抽过的重复节点，跳过而不是让它占名额
+    let n = null;
+    while (q.length) {
+      const cand = q.pop();
+      if (!picked.has(cand.id)) {
+        n = cand;
+        break;
+      }
+    }
+    if (!n) continue;
+    picked.add(n.id);
+    sample.push(n);
     took = true;
   }
   if (!took) break;

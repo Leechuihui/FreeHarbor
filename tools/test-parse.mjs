@@ -35,6 +35,10 @@ const lines = [
 
 await writeFile(join(raw, 'fixture.txt'), lines.join('\n') + '\n');
 
+// 第二个源同时收了同一个节点：去重时不能只认先到的源，否则被大源抢走归属的
+// 线路在 probe 按源均分名额时永远抽不到，看起来像整条线路失效。
+await writeFile(join(raw, 'fixture2.txt'), lines[0] + '\n');
+
 const out = join(work, 'nodes.json');
 let stderr = '';
 try {
@@ -70,6 +74,14 @@ const trojan = nodes.find((n) => n.host === '9.9.9.9');
 check(!!trojan, '坏转义用户名的 trojan 节点被丢掉了');
 
 check(!nodes.some((n) => n.host === '192.168.1.1'), '私网节点没被过滤');
+
+// 同一节点被两个源收录：去重后仍是一条，但两个源的归属都得留着
+const shared = nodes.find((n) => n.host === '1.2.3.4');
+check(
+  (shared?.srcs || []).length === 2,
+  `跨源重复节点的归属没保留全，实际 ${JSON.stringify(shared?.srcs)}`
+);
+check(shared?.src === shared?.srcs?.[0], `src 应等于首个归属，实际 ${JSON.stringify(shared?.src)}`);
 
 if (fail.length) {
   console.error('失败：');

@@ -211,8 +211,17 @@ for (const file of files) {
       stats.badPort++;
       continue;
     }
-    if (seen.has(node.id)) {
+    const tag = file.replace(/\.txt$/, '');
+    const prior = seen.get(node.id);
+    if (prior) {
       stats.dup++;
+      // 同一节点常被多个源同时收录。原来只留 first-wins 的那条，而 readdir
+      // 是字典序（-0、-1、-10、-11、-2 …），大源永远排在前面把所有重复节点
+      // 占走，排后面的源归属恒为 0；probe 是按 src 均分名额的，归属为 0 就
+      // 等于永远抽不到，看起来像「线路全挂」，实际节点好端端在池子里。
+      // 证据：src2 单独解析 201 条，全量管道里却是 0，而 213 条一条没丢，
+      // 只是被 src0/src11 抢了归属。所以这里补充归属而不是丢掉。
+      if (!prior.srcs.includes(tag)) prior.srcs.push(tag);
       continue;
     }
     // 上游 fragment 常带坏转义（#%V2raySaman），dec 解不动就退回原文
@@ -220,7 +229,8 @@ for (const file of files) {
     node.name = cleanName(hash, `${node.host}:${node.port}`);
     node.raw = raw;
     // 记下来路，probe 据此按源公平抽样，避免大源把名额吃光
-    node.src = file.replace(/\.txt$/, '');
+    node.src = tag;
+    node.srcs = [tag];
     seen.set(node.id, node);
     stats.ok++;
   }
