@@ -64,9 +64,9 @@ https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/verified.txt
 
 - 已验证出网：**446**
 - 未验证（协议不支持 / 连不通 / 超出验证名额）：**0**
-- 最快延迟：**33 ms**
-- 协议分布：vmess 52 · vless 387 · trojan 7
-- 更新时间：2026-12-11 00:06:21 UTC
+- 最快延迟：**60 ms**
+- 协议分布：vless 387 · vmess 53 · trojan 6
+- 更新时间：2026-12-11 03:14:25 UTC
 
 ## 工具
 
