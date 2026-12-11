@@ -62,11 +62,11 @@ https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/verified.txt
 
 ## 当前节点
 
-- 已验证出网：**306**
+- 已验证出网：**446**
 - 未验证（协议不支持 / 连不通 / 超出验证名额）：**0**
-- 最快延迟：**35 ms**
-- 协议分布：vmess 50 · vless 251 · trojan 5
-- 更新时间：2026-12-10 20:54:49 UTC
+- 最快延迟：**33 ms**
+- 协议分布：vmess 52 · vless 387 · trojan 7
+- 更新时间：2026-12-11 00:06:21 UTC
 
 ## 工具
 
