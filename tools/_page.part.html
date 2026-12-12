@@ -56,6 +56,49 @@
     color: var(--dim);
     margin-top: 4px;
   }
+  .quick-start {
+    margin: 20px 0;
+    padding: 16px;
+    background: #11161d;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    text-align: center;
+  }
+  .quick-start h3 {
+    margin: 0 0 10px;
+    font-size: 16px;
+    color: var(--acc);
+    font-weight: 600;
+  }
+  .quick-start ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    text-align: left;
+    font-size: 13px;
+    color: var(--dim);
+  }
+  .quick-start li {
+    margin: 8px 0;
+    padding-left: 20px;
+    position: relative;
+  }
+  .quick-start li:before {
+    content: counter(item);
+    counter-increment: item;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 20px;
+    height: 20px;
+    background: var(--acc);
+    color: #04121f;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 20px;
+    font-size: 12px;
+    font-weight: 600;
+  }
   .lang { display:flex; border:1px solid var(--line); border-radius:8px; overflow:hidden; flex:none; }
   .lang button { background:#11161d; color:var(--dim); border:0; padding:7px 14px; font-size:13px;
                  cursor:pointer; font-family:inherit; }
@@ -127,6 +170,14 @@
   <div class="hero-badge">
     <span data-i18n="heroText">2 小时 VPN 实时更新连接，全网最低延迟</span>
     <span data-i18n="switchHint">直接切换即可</span>
+  </div>
+  <div class="quick-start">
+    <h3 data-i18n="quickStart">快速上手</h3>
+    <ol>
+      <li data-i18n="step1">在客户端「添加订阅」，粘贴下方地址</li>
+      <li data-i18n="step2">点击「刷新」，节点自动同步</li>
+      <li data-i18n="step3">扫码或复制链接，立即连接</li>
+    </ol>
   </div>
 
   <div class="stat">
@@ -225,6 +276,10 @@
       tagline: 'GitHub 自动抓取 · 每 3 小时刷新 · 扫码即连，无需注册',
       heroText: '2 小时 VPN 实时更新连接，全网最低延迟',
       switchHint: '直接切换即可',
+      quickStart: '快速上手',
+      step1: '在客户端「添加订阅」，粘贴下方地址',
+      step2: '点击「刷新」，节点自动同步',
+      step3: '扫码或复制链接，立即连接',
       statOk: '已验证出网', statNodes: '节点', statFast: '最快延迟', statSkip: '未验证', statProto: '协议类型', statTime: '更新时间',
       h1sub: '① 一键订阅（推荐）', subHint: '在客户端里「添加订阅」后填下面地址，节点自动同步，不用手动换。',
       qrVerified: '只含已验证出网', qrVerifiedHint: '推荐：导入即用，不会有死节点',
@@ -257,6 +312,10 @@
       tagline: 'Auto-scraped from GitHub · Refreshes every 3h · Scan to connect, no registration',
       heroText: '2-Hour Live VPN Updates, Lowest Latency Across the Web',
       switchHint: 'Switch directly',
+      quickStart: 'Quick Start',
+      step1: 'In client, add subscription, paste URL below',
+      step2: 'Click "Refresh", nodes auto-sync',
+      step3: 'Scan QR or copy link to connect',
       statOk: 'Verified Online', statNodes: 'Nodes', statFast: 'Fastest Latency', statSkip: 'Unverified', statProto: 'Protocols', statTime: 'Updated',
       badge: 'ALWAYS FREE', brandSub: 'The Free Port · Free VPN nodes',
       tagline: 'Auto-scraped on GitHub · refreshed every 3 hours · scan and connect, no signup',
