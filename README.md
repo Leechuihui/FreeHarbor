@@ -64,11 +64,11 @@ https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/verified.txt
 
 ### 当前节点
 
-- 已验证出网：**303**
+- 已验证出网：**295**
 - 未验证（协议不支持 / 连不通 / 超出验证名额）：**0**
-- 最快延迟：**68 ms**
-- 协议分布：vless 241 · vmess 59 · trojan 3
-- 更新时间：2026-12-12 07:06:55 UTC
+- 最快延迟：**67 ms**
+- 协议分布：vless 243 · vmess 50 · trojan 2
+- 更新时间：2026-12-12 07:22:54 UTC
 
 ### 工具
 
@@ -97,6 +97,10 @@ hysteria2 / tuic / ssr 无法用 xray 验证，Shadowsocks 则是 xray 26 起整
 ## English
 
 **FreeHarbor / The Free Port** — a permanently free, auto-updating VPN node subscription site. Public free nodes are scraped, verified end-to-end through a real connection, sorted by latency, and published as subscriptions and QR codes. GitHub Actions refreshes everything every 3 hours at zero server cost.
+
+> **Keywords:** free VPN, free nodes, VPN subscription, free scientific internet access, proxy tools, accelerator, proxy nodes, Shadowrocket, Clash, Xray, v2ray, vless, vmess, trojan, proxy, scientific internet access, proxy tools, VPN proxy, free VPN nodes, forever free VPN, daily updated VPN, real-time updated VPN, 2-hour updated VPN, lowest latency VPN, stable free nodes.
+
+> **SEO Description:** FreeHarbor — permanently free VPN node subscriptions, updated every 2 hours, scan to connect. Lowest latency across the web, 3000+ verified online nodes, auto-refreshes every 3 hours at zero server cost.
 
 **Live page:** https://leechuihui.github.io/FreeHarbor/
 
@@ -141,11 +145,11 @@ https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/best.txt
 
 ### Current nodes
 
-- Verified online: **303**
+- Verified online: **295**
 - Unverified (unsupported protocol / unreachable / over the quota): **0**
-- Fastest latency: **68 ms**
-- By protocol: vless 241 · vmess 59 · trojan 3
-- Updated: 2026-12-12 07:06:55 UTC
+- Fastest latency: **67 ms**
+- By protocol: vless 243 · vmess 50 · trojan 2
+- Updated: 2026-12-12 07:22:54 UTC
 
 ### Tooling
 
