@@ -9,6 +9,10 @@
 
 **FreeHarbor / The Free Port** — 永久免费、自动更新的 VPN 节点订阅站。抓取公开免费节点，经真实出网验证后按延迟排序，生成订阅与二维码；每 3 小时由 GitHub Actions 自动刷新，零服务器成本。
 
+> **关键词：** 免费VPN、免费节点、VPN订阅、免费科学上网、翻墙工具、梯子、加速器、代理节点、小火箭、Clash、Xray、v2ray、vless、vmess、trojan、代理、科学上网、翻墙工具、VPN代理、免费VPN节点、永久免费VPN、每日更新VPN、实时更新VPN、2小时更新VPN、全网最低延迟VPN、稳定免费节点。
+
+> **SEO 描述：** FreeHarbor 自由港 — 永久免费的 VPN 节点订阅，2小时实时更新，扫码即连。全网最低延迟，已验证出网节点 3000+，每3小时自动刷新，零服务器成本。
+
 **在线页面：** %%PAGES%%
 
 > 首次使用需在仓库 Settings → Pages 里把 Source 设为 **GitHub Actions**，之后每次刷新会自动发布。

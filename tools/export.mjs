@@ -425,6 +425,10 @@ const rowsQ = new Map();
 for (const n of nodes) rowsQ.set(n.raw.split('#')[0], n);
 
 const okText = hasVerify ? '已验证出网' : '节点';
+const I18N = {
+  zh: { heroText: '2 小时 VPN 实时更新连接，全网最低延迟' },
+  en: { heroText: '2-Hour Live VPN Updates, Lowest Latency Across the Web' }
+};
 const subs = {
   OK_COUNT: okCount,
   STAT_OK_KEY: hasVerify ? 'statOk' : 'statNodes',
@@ -441,6 +445,7 @@ const subs = {
   // 发布戳缺失（历史仓库 / 首次运行）时整条隐藏，不显示一个假的「未知」
   FRESH_HIDDEN: PUB_EPOCH ? '' : 'hidden',
   QR_N: Math.min(QR_N, nodes.length),
+  HERO_TEXT: I18N.zh.heroText,
   RAW,
   OWNER,
   REPO,

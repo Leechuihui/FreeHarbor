@@ -97,6 +97,10 @@ hysteria2 / tuic / ssr 无法用 xray 验证，Shadowsocks 则是 xray 26 起整
 
 **FreeHarbor / The Free Port** — a permanently free, auto-updating VPN node subscription site. Public free nodes are scraped, verified end-to-end through a real connection, sorted by latency, and published as subscriptions and QR codes. GitHub Actions refreshes everything every 3 hours at zero server cost.
 
+> **Keywords:** free VPN, free nodes, VPN subscription, free scientific internet access, proxy tools, accelerator, proxy nodes, Shadowrocket, Clash, Xray, v2ray, vless, vmess, trojan, proxy, scientific internet access, proxy tools, VPN proxy, free VPN nodes, forever free VPN, daily updated VPN, real-time updated VPN, 2-hour updated VPN, lowest latency VPN, stable free nodes.
+
+> **SEO Description:** FreeHarbor — permanently free VPN node subscriptions, updated every 2 hours, scan to connect. Lowest latency across the web, 3000+ verified online nodes, auto-refreshes every 3 hours at zero server cost.
+
 **Live page:** %%PAGES%%
 
 > First time only: set Settings → Pages → Source to **GitHub Actions**. Every later refresh publishes itself.

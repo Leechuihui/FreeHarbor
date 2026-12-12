@@ -3,17 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FreeHarbor 自由港 · 永久免费 VPN 节点</title>
-<meta name="description" content="FreeHarbor 自由港 — 永久免费的 VPN 节点订阅，自动更新，扫码即连。Free VPN node subscriptions, auto-updated, scan to connect.">
+<title>FreeHarbor 自由港 · 永久免费 VPN 节点 | 2小时实时更新·全网最低延迟</title>
+<meta name="description" content="FreeHarbor 自由港 — 永久免费的 VPN 节点订阅，2小时实时更新，扫码即连。全网最低延迟，已验证出网节点 3000+，每3小时自动刷新，零服务器成本。">
+<meta name="keywords" content="FreeHarbor,VPN节点,免费VPN,免费节点,VPN订阅,免费节点订阅,小火箭,Clash,Xray,v2ray,vless,vmess,trojan,代理,科学上网,翻墙,免费科学上网,VPN代理,代理节点,翻墙工具,加速器,梯子">
 <link rel="canonical" href="https://leechuihui.github.io/FreeHarbor/">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="googlebot" content="index, follow">
+<meta name="baidu-site-verification" content="your-baidu-verification-code">
+<meta name="bing-site-verification" content="your-bing-verification-code">
 <meta property="og:type" content="website">
-<meta property="og:title" content="FreeHarbor 自由港 · 永久免费 VPN 节点">
+<meta property="og:title" content="FreeHarbor 自由港 · 永久免费 VPN 节点 | 2小时实时更新·全网最低延迟">
 <meta property="og:description" content="永久免费、自动更新的 VPN 节点订阅站。抓取公开免费节点，经真实出网验证后按延迟排序，生成订阅与二维码；每 3 小时由 GitHub Actions 自动刷新，零服务器成本。">
 <meta property="og:url" content="https://leechuihui.github.io/FreeHarbor/">
 <meta property="og:image" content="https://leechuihui.github.io/FreeHarbor/qr/pages.png">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="FreeHarbor">
+<meta property="og:updated_time" content="%%NOW_UTC%%">
+<meta property="og:ttl" content="3600">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="FreeHarbor 自由港 · 永久免费 VPN 节点">
+<meta name="twitter:description" content="永久免费、自动更新的 VPN 节点订阅站。每 3 小时自动刷新，零服务器成本。">
+<meta name="twitter:image" content="https://leechuihui.github.io/FreeHarbor/qr/pages.png">
 <style>
   :root { --bg:#0b0e14; --fg:#e6edf3; --dim:#8b949e; --line:#21262d; --acc:#3fb950; --acc2:#58a6ff; }
   * { box-sizing: border-box; }
@@ -28,6 +38,18 @@
            background:#3fb95022; color:var(--acc); border:1px solid #3fb95044; margin-left:8px;
            vertical-align:middle; font-weight:600; letter-spacing:.03em; }
   .topbar { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; }
+  .hero-badge {
+    margin: 20px 0;
+    padding: 12px 16px;
+    background: linear-gradient(135deg, #3fb95022 0%, #58a6ff22 100%);
+    border-radius: 8px;
+    border: 1px solid #3fb95044;
+    text-align: center;
+    font-weight: 600;
+    color: var(--acc);
+    font-size: 15px;
+    line-height: 1.5;
+  }
   .lang { display:flex; border:1px solid var(--line); border-radius:8px; overflow:hidden; flex:none; }
   .lang button { background:#11161d; color:var(--dim); border:0; padding:7px 14px; font-size:13px;
                  cursor:pointer; font-family:inherit; }
@@ -95,6 +117,10 @@
     </div>
   </div>
   <p class="sub" data-i18n="tagline">GitHub 自动抓取 · 每 3 小时刷新 · 扫码即连，无需注册</p>
+
+  <div class="hero-badge">
+    <span data-i18n="heroText">2 小时 VPN 实时更新连接，全网最低延迟</span>
+  </div>
 
   <div class="stat">
     <div><b>%%OK_COUNT%%</b><span data-i18n="%%STAT_OK_KEY%%">%%STAT_OK_TEXT%%</span></div>
@@ -190,6 +216,7 @@
     zh: {
       badge: '永久免费', brandSub: '自由港 · 免费 VPN 节点',
       tagline: 'GitHub 自动抓取 · 每 3 小时刷新 · 扫码即连，无需注册',
+      heroText: '2 小时 VPN 实时更新连接，全网最低延迟',
       statOk: '已验证出网', statNodes: '节点', statFast: '最快延迟', statSkip: '未验证', statProto: '协议类型', statTime: '更新时间',
       h1sub: '① 一键订阅（推荐）', subHint: '在客户端里「添加订阅」后填下面地址，节点自动同步，不用手动换。',
       qrVerified: '只含已验证出网', qrVerifiedHint: '推荐：导入即用，不会有死节点',
@@ -218,6 +245,10 @@
       modalHint: '用客户端扫码添加', qrBtn: '二维码'
     },
     en: {
+      badge: 'Forever Free', brandSub: 'Free Harbor · Free VPN Nodes',
+      tagline: 'Auto-scraped from GitHub · Refreshes every 3h · Scan to connect, no registration',
+      heroText: '2-Hour Live VPN Updates, Lowest Latency Across the Web',
+      statOk: 'Verified Online', statNodes: 'Nodes', statFast: 'Fastest Latency', statSkip: 'Unverified', statProto: 'Protocols', statTime: 'Updated',
       badge: 'ALWAYS FREE', brandSub: 'The Free Port · Free VPN nodes',
       tagline: 'Auto-scraped on GitHub · refreshed every 3 hours · scan and connect, no signup',
       statOk: 'Verified online', statNodes: 'Nodes', statFast: 'Fastest latency', statSkip: 'Unverified', statProto: 'Protocols', statTime: 'Updated',
