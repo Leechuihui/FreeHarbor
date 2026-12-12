@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FreeHarbor 自由港 · 永久免费 VPN 节点 | 2小时实时更新·全网最低延迟</title>
-<meta name="description" content="FreeHarbor 自由港 — 永久免费的 VPN 节点订阅，2小时实时更新，扫码即连。全网最低延迟，已验证出网节点 3000+，每3小时自动刷新，零服务器成本。">
+<title>FreeHarbor 自由港 · 永久免费 VPN 节点 | 3小时自动刷新·全网最低延迟</title>
+<meta name="description" content="FreeHarbor 自由港 — 永久免费的 VPN 节点订阅，每 3 小时自动刷新，扫码即连。全网最低延迟，已验证出网节点实时排序，零服务器成本。">
 <meta name="keywords" content="FreeHarbor,VPN节点,免费VPN,免费节点,VPN订阅,免费节点订阅,小火箭,Clash,Xray,v2ray,vless,vmess,trojan,代理,科学上网,翻墙,免费科学上网,VPN代理,代理节点,翻墙工具,加速器,梯子">
 <link rel="canonical" href="https://leechuihui.github.io/FreeHarbor/">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -12,7 +12,7 @@
 <meta name="baidu-site-verification" content="your-baidu-verification-code">
 <meta name="bing-site-verification" content="your-bing-verification-code">
 <meta property="og:type" content="website">
-<meta property="og:title" content="FreeHarbor 自由港 · 永久免费 VPN 节点 | 2小时实时更新·全网最低延迟">
+<meta property="og:title" content="FreeHarbor 自由港 · 永久免费 VPN 节点 | 3小时自动刷新·全网最低延迟">
 <meta property="og:description" content="永久免费、自动更新的 VPN 节点订阅站。抓取公开免费节点，经真实出网验证后按延迟排序，生成订阅与二维码；每 3 小时由 GitHub Actions 自动刷新，零服务器成本。">
 <meta property="og:url" content="https://leechuihui.github.io/FreeHarbor/">
 <meta property="og:image" content="https://leechuihui.github.io/FreeHarbor/qr/pages.png">
@@ -56,6 +56,7 @@
     margin: 0;
     padding: 0;
     list-style: none;
+    counter-reset: item;
     text-align: left;
     font-size: 13px;
     color: var(--dim);
@@ -182,7 +183,7 @@
   </div>
   <div class="speed-demo">
     <h3 data-i18n="speedDemo">实测速度</h3>
-    <img src="assets/speed-test.png" alt="Speed test screenshot">
+    <img src="assets/speed-test.png" alt="Speed test screenshot" width="760" height="1647" loading="lazy" decoding="async">
     <p data-i18n="speedNote">真实连上后的测速截图</p>
   </div>
 
@@ -241,10 +242,10 @@
   <h2 data-i18n="h3guide">③ 图文教程</h2>
   <p class="sub" data-i18n="guideHint">选你的系统，照着点就行。</p>
   <div class="guides">
-    <div class="guide"><img class="guide-img" data-zh="assets/guide-android-zh.png" data-en="assets/guide-android-en.png" src="assets/guide-android-zh.png" alt="Android guide"></div>
-    <div class="guide"><img class="guide-img" data-zh="assets/guide-ios-zh.png" data-en="assets/guide-ios-en.png" src="assets/guide-ios-zh.png" alt="iPhone guide"></div>
-    <div class="guide"><img class="guide-img" data-zh="assets/guide-windows-zh.png" data-en="assets/guide-windows-en.png" src="assets/guide-windows-zh.png" alt="Windows guide"></div>
-    <div class="guide"><img class="guide-img" data-zh="assets/guide-mac-zh.png" data-en="assets/guide-mac-en.png" src="assets/guide-mac-zh.png" alt="macOS guide"></div>
+    <div class="guide"><img class="guide-img" width="1000" height="1250" loading="lazy" decoding="async" data-zh="assets/guide-android-zh.png" data-en="assets/guide-android-en.png" src="assets/guide-android-zh.png" alt="Android guide"></div>
+    <div class="guide"><img class="guide-img" width="1000" height="1250" loading="lazy" decoding="async" data-zh="assets/guide-ios-zh.png" data-en="assets/guide-ios-en.png" src="assets/guide-ios-zh.png" alt="iPhone guide"></div>
+    <div class="guide"><img class="guide-img" width="1000" height="1250" loading="lazy" decoding="async" data-zh="assets/guide-windows-zh.png" data-en="assets/guide-windows-en.png" src="assets/guide-windows-zh.png" alt="Windows guide"></div>
+    <div class="guide"><img class="guide-img" width="1000" height="1250" loading="lazy" decoding="async" data-zh="assets/guide-mac-zh.png" data-en="assets/guide-mac-en.png" src="assets/guide-mac-zh.png" alt="macOS guide"></div>
   </div>
 
   <h2 data-i18n="h4client">④ 客户端下载</h2>
@@ -289,7 +290,7 @@
       h1sub: '① 一键订阅（推荐）', subHint: '把下面的地址粘进客户端订阅，节点自动同步。',
       qrVerified: '只含已验证出网', qrVerifiedHint: '导入即用，没有死节点',
       freshOk: '最近一次刷新', freshWarn: '数据开始变旧', freshBad: '数据偏旧，建议改用下面的客户端配置',
-      freshNever: '尚未记录发布时刻', freshMin: ' 分钟前', freshHour: ' 小时前',
+      freshNever: '尚未记录发布时刻', freshMin: ' 分钟前', freshHour: ' 小时前', freshDay: ' 天前',
       qrAll: '扫码导入订阅', qrAllHint: 'v2rayN / v2rayNG / Shadowrocket',
       qrB64: 'Base64 订阅', qrB64Hint: '兼容性更好',
       qrBest: '只取前 20 条', qrBestHint: '延迟最低的 20 条',
@@ -324,7 +325,7 @@
       h1sub: '1. One-tap subscription (recommended)', subHint: 'Paste the URL below into your client as a subscription. Nodes sync automatically.',
       qrVerified: 'Verified online only', qrVerifiedHint: 'Import and go, no dead nodes',
       freshOk: 'Last refresh', freshWarn: 'Data is going stale', freshBad: 'Data is old, prefer the client configs below',
-      freshNever: 'No publish time recorded', freshMin: ' min ago', freshHour: ' h ago',
+      freshNever: 'No publish time recorded', freshMin: ' min ago', freshHour: ' h ago', freshDay: ' d ago',
       qrAll: 'Scan to import', qrAllHint: 'v2rayN / v2rayNG / Shadowrocket',
       qrB64: 'Base64 subscription', qrB64Hint: 'Better compatibility',
       qrBest: 'Fastest 20 only', qrBestHint: 'Lowest-latency 20 only',
@@ -385,7 +386,7 @@
   function humanAge(s) {
     if (s < 3600) return Math.max(1, Math.floor(s / 60)) + dict('freshMin');
     if (s < 86400) return Math.floor(s / 3600) + dict('freshHour');
-    return Math.floor(s / 86400) + 'd';
+    return Math.floor(s / 86400) + dict('freshDay');
   }
   function dict(key) {
     var lang = document.documentElement.lang === 'en' ? 'en' : 'zh';

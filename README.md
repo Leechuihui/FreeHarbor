@@ -68,7 +68,7 @@ https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/verified.txt
 - 未验证（协议不支持 / 连不通 / 超出验证名额）：**0**
 - 最快延迟：**31 ms**
 - 协议分布：vmess 60 · vless 243 · trojan 2
-- 更新时间：2026-12-12 16:58:56 UTC
+- 更新时间：2026-12-12 17:07:49 UTC
 
 ### 工具
 
@@ -98,9 +98,9 @@ hysteria2 / tuic / ssr 无法用 xray 验证，Shadowsocks 则是 xray 26 起整
 
 **FreeHarbor / The Free Port** — a permanently free, auto-updating VPN node subscription site. Public free nodes are scraped, verified end-to-end through a real connection, sorted by latency, and published as subscriptions and QR codes. GitHub Actions refreshes everything every 3 hours at zero server cost.
 
-> **Keywords:** free VPN, free nodes, VPN subscription, free scientific internet access, proxy tools, accelerator, proxy nodes, Shadowrocket, Clash, Xray, v2ray, vless, vmess, trojan, proxy, scientific internet access, proxy tools, VPN proxy, free VPN nodes, forever free VPN, daily updated VPN, real-time updated VPN, 2-hour updated VPN, lowest latency VPN, stable free nodes.
+> **Keywords:** free VPN, free nodes, VPN subscription, free scientific internet access, proxy tools, accelerator, proxy nodes, Shadowrocket, Clash, Xray, v2ray, vless, vmess, trojan, proxy, scientific internet access, proxy tools, VPN proxy, free VPN nodes, forever free VPN, daily updated VPN, real-time updated VPN, 3-hour updated VPN, lowest latency VPN, stable free nodes.
 
-> **SEO Description:** FreeHarbor — permanently free VPN node subscriptions, updated every 2 hours, scan to connect. Lowest latency across the web, 3000+ verified online nodes, auto-refreshes every 3 hours at zero server cost.
+> **SEO Description:** FreeHarbor — permanently free VPN node subscriptions, auto-refreshed every 3 hours, scan to connect. Verified online nodes sorted by latency, lowest first, at zero server cost.
 
 **Live page:** https://leechuihui.github.io/FreeHarbor/
 
@@ -149,7 +149,7 @@ https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/best.txt
 - Unverified (unsupported protocol / unreachable / over the quota): **0**
 - Fastest latency: **31 ms**
 - By protocol: vmess 60 · vless 243 · trojan 2
-- Updated: 2026-12-12 16:58:56 UTC
+- Updated: 2026-12-12 17:07:49 UTC
 
 ### Tooling
 
