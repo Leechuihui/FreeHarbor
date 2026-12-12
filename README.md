@@ -64,11 +64,11 @@ https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/verified.txt
 
 ### 当前节点
 
-- 已验证出网：**323**
+- 已验证出网：**303**
 - 未验证（协议不支持 / 连不通 / 超出验证名额）：**0**
-- 最快延迟：**55 ms**
-- 协议分布：vless 271 · vmess 46 · trojan 6
-- 更新时间：2026-12-12 04:15:43 UTC
+- 最快延迟：**68 ms**
+- 协议分布：vless 241 · vmess 59 · trojan 3
+- 更新时间：2026-12-12 07:06:55 UTC
 
 ### 工具
 
@@ -141,11 +141,11 @@ https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/best.txt
 
 ### Current nodes
 
-- Verified online: **323**
+- Verified online: **303**
 - Unverified (unsupported protocol / unreachable / over the quota): **0**
-- Fastest latency: **55 ms**
-- By protocol: vless 271 · vmess 46 · trojan 6
-- Updated: 2026-12-12 04:15:43 UTC
+- Fastest latency: **68 ms**
+- By protocol: vless 241 · vmess 59 · trojan 3
+- Updated: 2026-12-12 07:06:55 UTC
 
 ### Tooling
 
@@ -182,3 +182,12 @@ If this project saved you time, consider giving it a star ⭐ — it helps other
 - [v2rayNG](https://github.com/2dust/v2rayNG) · [v2rayN](https://github.com/2dust/v2rayN) — the clients this site's subscriptions are tested with
 - [sing-box](https://github.com/SagerNet/sing-box) — universal proxy platform
 - [Xray-core](https://github.com/XTLS/Xray-core) — the verification engine behind egress checks
+
+---
+
+### Subscriptions (RSS)
+
+**Chinese subscription:** https://leechuihui.github.io/FreeHarbor/sub/verified.txt  
+**English subscription:** https://leechuihui.github.io/FreeHarbor/sub/verified.txt
+
+[Full subscription (unverified included)](https://leechuihui.github.io/FreeHarbor/sub/all.txt) · [RSS feed](https://leechuihui.github.io/FreeHarbor/sub/all.txt)

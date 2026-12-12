@@ -62,11 +62,11 @@ https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/verified.txt
 
 ## 当前节点
 
-- 已验证出网：**323**
+- 已验证出网：**303**
 - 未验证（协议不支持 / 连不通 / 超出验证名额）：**0**
-- 最快延迟：**55 ms**
-- 协议分布：vless 271 · vmess 46 · trojan 6
-- 更新时间：2026-12-12 04:15:43 UTC
+- 最快延迟：**68 ms**
+- 协议分布：vless 241 · vmess 59 · trojan 3
+- 更新时间：2026-12-12 07:06:55 UTC
 
 ## 工具
 
@@ -101,3 +101,12 @@ hysteria2 / tuic / ssr 无法用 xray 验证，Shadowsocks 则是 xray 26 起整
 - [v2rayNG](https://github.com/2dust/v2rayNG) · [v2rayN](https://github.com/2dust/v2rayN) — 本站订阅所测试使用的客户端
 - [sing-box](https://github.com/SagerNet/sing-box) — 通用代理平台
 - [Xray-core](https://github.com/XTLS/Xray-core) — 出网验证背后的验证引擎
+
+---
+
+### 订阅更新（RSS）
+
+**中文订阅：** https://leechuihui.github.io/FreeHarbor/sub/verified.txt  
+**英文订阅：** https://leechuihui.github.io/FreeHarbor/sub/verified.txt
+
+[订阅源全文（含未验证）](https://leechuihui.github.io/FreeHarbor/sub/all.txt) · [RSS feed](https://leechuihui.github.io/FreeHarbor/sub/all.txt)
