@@ -439,7 +439,7 @@ const subs = {
   HIDE_WHEN_NO_VERIFY: hasVerify ? '' : 'hidden',
   HIDE_WHEN_VERIFY: hasVerify ? 'hidden' : '',
   PROTO_COUNT: protos.length,
-  NOW_UTC: new Date().toISOString().slice(0, 16).replace('T', ' '),
+  NOW_UTC: new Date().toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).replace(/\//g, '-').replace(', ', ' '),
   // 页面上的新鲜度条由浏览器按这个纪元自己算年龄，静态页也能保持「活的」
   PUB_EPOCH: PUB_EPOCH || '',
   // 发布戳缺失（历史仓库 / 首次运行）时整条隐藏，不显示一个假的「未知」
