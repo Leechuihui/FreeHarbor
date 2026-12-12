@@ -50,6 +50,12 @@
     font-size: 15px;
     line-height: 1.5;
   }
+  .hero-badge span[data-i18n="switchHint"] {
+    display: block;
+    font-size: 12px;
+    color: var(--dim);
+    margin-top: 4px;
+  }
   .lang { display:flex; border:1px solid var(--line); border-radius:8px; overflow:hidden; flex:none; }
   .lang button { background:#11161d; color:var(--dim); border:0; padding:7px 14px; font-size:13px;
                  cursor:pointer; font-family:inherit; }
@@ -120,6 +126,7 @@
 
   <div class="hero-badge">
     <span data-i18n="heroText">2 小时 VPN 实时更新连接，全网最低延迟</span>
+    <span data-i18n="switchHint">直接切换即可</span>
   </div>
 
   <div class="stat">
@@ -217,6 +224,7 @@
       badge: '永久免费', brandSub: '自由港 · 免费 VPN 节点',
       tagline: 'GitHub 自动抓取 · 每 3 小时刷新 · 扫码即连，无需注册',
       heroText: '2 小时 VPN 实时更新连接，全网最低延迟',
+      switchHint: '直接切换即可',
       statOk: '已验证出网', statNodes: '节点', statFast: '最快延迟', statSkip: '未验证', statProto: '协议类型', statTime: '更新时间',
       h1sub: '① 一键订阅（推荐）', subHint: '在客户端里「添加订阅」后填下面地址，节点自动同步，不用手动换。',
       qrVerified: '只含已验证出网', qrVerifiedHint: '推荐：导入即用，不会有死节点',
@@ -248,6 +256,7 @@
       badge: 'Forever Free', brandSub: 'Free Harbor · Free VPN Nodes',
       tagline: 'Auto-scraped from GitHub · Refreshes every 3h · Scan to connect, no registration',
       heroText: '2-Hour Live VPN Updates, Lowest Latency Across the Web',
+      switchHint: 'Switch directly',
       statOk: 'Verified Online', statNodes: 'Nodes', statFast: 'Fastest Latency', statSkip: 'Unverified', statProto: 'Protocols', statTime: 'Updated',
       badge: 'ALWAYS FREE', brandSub: 'The Free Port · Free VPN nodes',
       tagline: 'Auto-scraped on GitHub · refreshed every 3 hours · scan and connect, no signup',
