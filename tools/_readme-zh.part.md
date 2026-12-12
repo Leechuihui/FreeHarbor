@@ -100,3 +100,12 @@ hysteria2 / tuic / ssr 无法用 xray 验证，Shadowsocks 则是 xray 26 起整
 - [v2rayNG](https://github.com/2dust/v2rayNG) · [v2rayN](https://github.com/2dust/v2rayN) — 本站订阅所测试使用的客户端
 - [sing-box](https://github.com/SagerNet/sing-box) — 通用代理平台
 - [Xray-core](https://github.com/XTLS/Xray-core) — 出网验证背后的验证引擎
+
+---
+
+### 订阅更新（RSS）
+
+**中文订阅：** https://leechuihui.github.io/FreeHarbor/sub/verified.txt  
+**英文订阅：** https://leechuihui.github.io/FreeHarbor/sub/verified.txt
+
+[订阅源全文（含未验证）](https://leechuihui.github.io/FreeHarbor/sub/all.txt) · [RSS feed](https://leechuihui.github.io/FreeHarbor/sub/all.txt)

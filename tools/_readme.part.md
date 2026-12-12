@@ -180,3 +180,12 @@ If this project saved you time, consider giving it a star ⭐ — it helps other
 - [v2rayNG](https://github.com/2dust/v2rayNG) · [v2rayN](https://github.com/2dust/v2rayN) — the clients this site's subscriptions are tested with
 - [sing-box](https://github.com/SagerNet/sing-box) — universal proxy platform
 - [Xray-core](https://github.com/XTLS/Xray-core) — the verification engine behind egress checks
+
+---
+
+### Subscriptions (RSS)
+
+**Chinese subscription:** https://leechuihui.github.io/FreeHarbor/sub/verified.txt  
+**English subscription:** https://leechuihui.github.io/FreeHarbor/sub/verified.txt
+
+[Full subscription (unverified included)](https://leechuihui.github.io/FreeHarbor/sub/all.txt) · [RSS feed](https://leechuihui.github.io/FreeHarbor/sub/all.txt)
