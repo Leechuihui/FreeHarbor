@@ -64,11 +64,11 @@ https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/verified.txt
 
 ### 当前节点
 
-- 已验证出网：**267**
+- 已验证出网：**274**
 - 未验证（协议不支持 / 连不通 / 超出验证名额）：**0**
-- 最快延迟：**66 ms**
-- 协议分布：vmess 52 · vless 209 · trojan 6
-- 更新时间：2026-12-13 11:02:38 UTC
+- 最快延迟：**71 ms**
+- 协议分布：vless 211 · vmess 54 · trojan 9
+- 更新时间：2026-12-13 12:43:19 UTC
 
 ### 工具
 
@@ -145,11 +145,11 @@ https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/best.txt
 
 ### Current nodes
 
-- Verified online: **267**
+- Verified online: **274**
 - Unverified (unsupported protocol / unreachable / over the quota): **0**
-- Fastest latency: **66 ms**
-- By protocol: vmess 52 · vless 209 · trojan 6
-- Updated: 2026-12-13 11:02:38 UTC
+- Fastest latency: **71 ms**
+- By protocol: vless 211 · vmess 54 · trojan 9
+- Updated: 2026-12-13 12:43:19 UTC
 
 ### Tooling
 
