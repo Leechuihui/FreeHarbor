@@ -30,9 +30,17 @@ jobs:
       - name: Clash config test
         run: node tools/test-clash.mjs
 
+      # 内核分发用的 tag 必须和装内核的那版一致，校验值只取 SHA2-256
+      - name: Kernel index test
+        run: node tools/test-kernel.mjs
+
       # 用 fixture 跑一遍 export，确保产物生成链路没断
       - name: Export smoke test
         run: node tools/test-export.mjs
+
+      # 真的把页面跑起来点一遍：脚本中途抛异常时语法检查看不出来
+      - name: Page behavior test
+        run: node tools/test-page.mjs
 
       # 步骤顺序错了不会报错，只会静默出错（发布戳写晚 → 页面永远落后一轮）
       - name: Workflow step order test

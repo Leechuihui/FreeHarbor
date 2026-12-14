@@ -121,6 +121,18 @@ jobs:
             node tools/quality-gate.mjs
           fi
 
+      # 内核分发数据：拿 update.yml 里锁死的那个 tag 的官方包直链与 SHA-256。
+      # 放在闸门之后，闸门不过就不浪费这一趟请求。失败只告警——沿用上一份
+      # data/kernel.json（库里已提交），内核区是说明性内容，不该拖垮整轮发布。
+      # 顺序由 test-workflow-order.mjs 守住：必须在 export 之前。
+      - name: Index kernel
+        env:
+          # 未认证的 api.github.com 只有 60 次/时，配上 token 才有余量
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          source tools/retry.sh
+          retry 3 15 node tools/kernel.mjs || echo "::warning::内核索引失败，沿用上一份 data/kernel.json"
+
       # 发布戳必须在 export 之前写：页面渲染时读它，写晚了页面永远显示上一轮。
       # 它跟着产物进同一个提交，export 失败或推送失败都不会留下假时间。
       - name: Stamp publish time
@@ -144,6 +156,10 @@ jobs:
           echo "已出网节点数: $v"
           [ "$v" -ge 30 ] || { echo "::error::仅 $v 条已出网节点，不足 30"; exit 1; }
           test -s data/published.json || { echo "::error::data/published.json 缺失"; exit 1; }
+          # 内核数据缺了整区会隐藏、不算错；但既然在，就必须是能解析的完整 JSON
+          if [ -s data/kernel.json ]; then
+            node -e "JSON.parse(require('fs').readFileSync('data/kernel.json','utf8'))" || { echo '::error::data/kernel.json 不是合法 JSON'; exit 1; }
+          fi
 
       - name: Commit and push
         run: |

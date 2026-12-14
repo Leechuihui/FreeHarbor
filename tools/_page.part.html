@@ -149,6 +149,30 @@
   .steps li { margin:6px 0; }
   .steps b { color:var(--fg); }
   .warn { border-left:3px solid #d29922; padding:8px 14px; color:var(--dim); font-size:13px; background:#d2992211; }
+  .kern-top { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:0 0 14px; }
+  .kern-chip { font-size:12px; padding:3px 10px; border-radius:20px; border:1px solid var(--line);
+               background:#11161d; color:var(--dim); font-family:ui-monospace,monospace; }
+  .kern-chip.ok { border-color:#3fb95055; color:var(--acc); background:#3fb95011; }
+  .kern-chip a { font-family:inherit; }
+  .kern-tabs { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 12px; }
+  .kern-tab { background:#11161d; color:var(--dim); border:1px solid var(--line); border-radius:7px;
+              padding:6px 13px; font-size:13px; font-family:inherit; cursor:pointer; }
+  .kern-tab:hover { background:#1a2029; color:var(--fg); }
+  .kern-tab[aria-selected="true"] { background:var(--acc2); border-color:var(--acc2); color:#04121f; font-weight:600; }
+  .kern-panel { border:1px solid var(--line); border-radius:10px; overflow:hidden; background:#0e131a; }
+  .kern-row { display:grid; grid-template-columns:minmax(74px,1fr) minmax(0,2.2fr) auto;
+              gap:10px; align-items:center; padding:9px 12px; border-bottom:1px solid var(--line); }
+  .kern-row:last-child { border-bottom:0; }
+  .kern-row:hover { background:#141b24; }
+  .kern-arch { font-family:ui-monospace,monospace; font-size:12px; color:var(--fg); }
+  .kern-sum { font-family:ui-monospace,monospace; font-size:11px; color:var(--dim);
+              overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .kern-dl { border:1px solid #3fb95055; background:#3fb95015; color:var(--acc); border-radius:6px;
+             padding:4px 11px; font-size:12px; white-space:nowrap; text-decoration:none; }
+  .kern-dl:hover { background:#3fb95026; }
+  .kern-copy { border:1px solid var(--line); background:#11161d; color:var(--dim); border-radius:6px;
+               padding:4px 9px; font-size:11px; font-family:inherit; cursor:pointer; margin-left:6px; }
+  .kern-copy:hover { color:var(--fg); }
   .guides { display:grid; gap:18px; margin-top:16px; }
   .guide { border:1px solid var(--line); border-radius:12px; overflow:hidden; background:#11161d; }
   .guide img { width:100%; display:block; }
@@ -258,6 +282,23 @@
   </ul>
   <p class="sub" data-i18n="clientFiles">仓库里也放好了 Clash / Sing-box 配置，可直接下载导入。</p>
 
+  <h2 data-i18n="h6kernel" %%KERNEL_HIDDEN%%>⑤ 内核下载（Xray-core）</h2>
+  <div id="kernsec" %%KERNEL_HIDDEN%%>
+    <p class="sub" data-i18n="kernelHint">上表每个节点都是这个内核真实拨号验证的。版本锁死、不自动跟 latest，因为新内核会改判配置合规性，一漂移整轮验证就可能崩。这里直接给官方原始包，不转存、不改名、不重打包。</p>
+    <div class="kern-top">
+      <span class="kern-chip">Xray-core <b>%%KERNEL_TAG%%</b></span>
+      <span class="kern-chip">%%KERNEL_PUB%% <span data-i18n="kernelBuilt">官方构建</span></span>
+      <span class="kern-chip ok">%%KERNEL_COUNT%% <span data-i18n="kernelCount">个平台包</span></span>
+      <span class="kern-chip%%KERNEL_SUM_CLASS%%"><b>%%KERNEL_SUM_TEXT%%</b> <span data-i18n="%%KERNEL_SUM_KEY%%">每个包都带官方 SHA-256</span></span>
+      <span class="kern-chip"><a href="%%KERNEL_SOURCE%%" rel="nofollow">release</a></span>
+    </div>
+    <div class="kern-tabs" role="tablist">
+%%KERNEL_TABS%%
+    </div>
+%%KERNEL_PANELS%%
+    <p class="sub" style="margin:12px 0 0" data-i18n="kernelVerify">下完对一下 SHA-256 再解压，别用来源不明的同名包顶替。校验值点「复制」即可，与上面每一行一一对应。</p>
+  </div>
+
   <h2 data-i18n="h5note">说明</h2>
   <p class="warn" data-i18n="warn">节点都是公开免费源，不保证稳定。连不上就换一条或等下次刷新，别传敏感数据。</p>
   <ul class="steps">
@@ -304,6 +345,14 @@
       cIOS: '（美区，付费），扫码即加',
       cClash: '，导入配置', cCli: '全平台命令行', cSingbox: '，配本仓库 ',
       clientFiles: '仓库里也放好了 Clash / Sing-box 配置，可直接下载导入。',
+      h6kernel: '⑤ 内核下载（Xray-core）',
+      kernelHint: '上表每个节点都是这个内核真实拨号验证的。版本锁死、不自动跟 latest，因为新内核会改判配置合规性，一漂移整轮验证就可能崩。这里直接给官方原始包，不转存、不改名、不重打包。',
+      kernelBuilt: '官方构建', kernelCount: '个平台包', kernelSumOk: '每个包都带官方 SHA-256',
+      kernelSumPartial: '部分包带官方 SHA-256',
+      kernelVerify: '下完对一下 SHA-256 再解压，别用来源不明的同名包顶替。校验值点「复制」即可，与上面每一行一一对应。',
+      kernCopy: '复制', kernCopied: '已复制', kernPending: 'SHA-256 待补',
+      pfWindows: 'Windows', pfWin7: 'Windows 7', pfLinux: 'Linux', pfMacos: 'macOS',
+      pfAndroid: 'Android', pfFreebsd: 'FreeBSD', pfOpenbsd: 'OpenBSD',
       h5note: '说明', warn: '节点都是公开免费源，不保证稳定。连不上就换一条或等下次刷新，别传敏感数据。',
       noteVerify: '节点都真实拨号验证过，不是只看端口通不通',
       noteSkip: 'SS / hy2 / tuic / ssr 无法验证，排在最后',
@@ -339,6 +388,14 @@
       cIOS: ' (US store, paid), scan to add.',
       cClash: '. Import the profile.', cCli: 'CLI, all platforms', cSingbox: '. Use this repo\u2019s ',
       clientFiles: 'Ready-made Clash / Sing-box configs are also in this repo.',
+      h6kernel: '5. Download the core (Xray-core)',
+      kernelHint: 'Every node above was really dialled with this very core. The version is pinned and never follows latest: a new core judges configs differently, and one drift can kill a whole verification round. These are the official original archives — no re-host, no rename, no repack.',
+      kernelBuilt: 'official build', kernelCount: 'platform packages', kernelSumOk: 'every package carries an official SHA-256',
+      kernelSumPartial: 'some packages carry an official SHA-256',
+      kernelVerify: 'Check the SHA-256 before unzipping; do not substitute a same-named archive from an unknown source. Hit "copy" and match it against the row it belongs to.',
+      kernCopy: 'copy', kernCopied: 'copied', kernPending: 'SHA-256 pending',
+      pfWindows: 'Windows', pfWin7: 'Windows 7', pfLinux: 'Linux', pfMacos: 'macOS',
+      pfAndroid: 'Android', pfFreebsd: 'FreeBSD', pfOpenbsd: 'OpenBSD',
       h5note: 'Notes', warn: 'Nodes come from public free sources and are not guaranteed stable. Switch nodes if one fails or wait for a refresh. Do not send sensitive data through them.',
       noteVerify: 'Every node was really dialled, not just port-checked',
       noteSkip: 'SS / hy2 / tuic / ssr cannot be verified; sorted last',
@@ -369,6 +426,8 @@
       b.classList.toggle('on', b.dataset.lang === lang);
     });
     try { localStorage.setItem('fh-lang', lang); } catch (e) {}
+    // 平台名和复制按钮是二次写入的，不走 data-i18n，得单独同步一次
+    if (typeof syncKernel === 'function') syncKernel();
     if (typeof tickFresh === 'function') tickFresh();
   }
 
@@ -376,12 +435,8 @@
     b.onclick = function () { applyLang(b.dataset.lang); };
   });
 
-  var saved = null;
-  try { saved = localStorage.getItem('fh-lang'); } catch (e) {}
-  var initial = saved || ((navigator.language || 'zh').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en');
-  applyLang(initial);
-
-  // 新鲜度条：按发布戳算年龄，静态页也能随真实时间变旧，不是渲染时定死的一句话
+  // 新鲜度条：按发布戳算年龄，静态页也能随真实时间变旧，不是渲染时定死的一句话。
+  // 必须先于首次 applyLang 赋值——applyLang 里会调 tickFresh 读它。
   var FRESH = { ok: 4 * 3600, warn: 8 * 3600 };
   function humanAge(s) {
     if (s < 3600) return Math.max(1, Math.floor(s / 60)) + dict('freshMin');
@@ -413,6 +468,74 @@
     b.onclick = function () { img.src = b.dataset.qr; modal.classList.add('on'); };
   });
   modal.onclick = function () { modal.classList.remove('on'); };
+
+  // 内核区：原生 tab 语义（roving tabindex + 方向键），平台名跟着语言走
+  function syncKernel() {
+    document.querySelectorAll('.kern-tab').forEach(function (t) {
+      var p = t.dataset.platform;
+      var key = 'pf' + p.charAt(0).toUpperCase() + p.slice(1);
+      if (dict(key)) t.textContent = dict(key);
+    });
+    document.querySelectorAll('.kern-copy').forEach(function (b) {
+      b.setAttribute('data-done', b.dataset.done === '1' ? '1' : '0');
+      b.textContent = b.dataset.done === '1' ? dict('kernCopied') : dict('kernCopy');
+    });
+  }
+  function selectTab(tab, focus) {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.kern-tab'));
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      var panel = document.getElementById(t.getAttribute('aria-controls'));
+      if (panel) panel.hidden = !on;
+    });
+    if (focus) tab.focus();
+  }
+  var ktabs = Array.prototype.slice.call(document.querySelectorAll('.kern-tab'));
+  ktabs.forEach(function (t, i) {
+    t.onclick = function () { selectTab(t, false); };
+    t.onkeydown = function (e) {
+      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!d) return;
+      e.preventDefault();
+      selectTab(ktabs[(i + d + ktabs.length) % ktabs.length], true);
+    };
+  });
+  if (ktabs.length) selectTab(ktabs[0], false);
+
+  document.querySelectorAll('.kern-copy').forEach(function (b) {
+    b.onclick = function () {
+      var text = b.dataset.sum || '';
+      var timer = null;
+      var done = function () {
+        b.dataset.done = '1';
+        b.textContent = dict('kernCopied');
+        // 连点会各排一个定时器，不取消的话上一个会提前把后一次的提示抹掉
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          b.dataset.done = '0';
+          b.textContent = dict('kernCopy');
+        }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, done);
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        done();
+      }
+    };
+  });
+  // 全部定义就位后再初始化：applyLang 会同时碰词条、内核 tab 与新鲜度条
+  var saved = null;
+  try { saved = localStorage.getItem('fh-lang'); } catch (e) {}
+  var initial = saved || ((navigator.language || 'zh').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en');
+  applyLang(initial);
 </script>
 </body>
 </html>

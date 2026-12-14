@@ -18,7 +18,7 @@
 <meta property="og:image" content="https://leechuihui.github.io/FreeHarbor/qr/pages.png">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="FreeHarbor">
-<meta property="og:updated_time" content="2026-12-14 20:24">
+<meta property="og:updated_time" content="2026-12-14 19:24">
 <meta property="og:ttl" content="3600">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="FreeHarbor 自由港 · 永久免费 VPN 节点">
@@ -149,6 +149,30 @@
   .steps li { margin:6px 0; }
   .steps b { color:var(--fg); }
   .warn { border-left:3px solid #d29922; padding:8px 14px; color:var(--dim); font-size:13px; background:#d2992211; }
+  .kern-top { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:0 0 14px; }
+  .kern-chip { font-size:12px; padding:3px 10px; border-radius:20px; border:1px solid var(--line);
+               background:#11161d; color:var(--dim); font-family:ui-monospace,monospace; }
+  .kern-chip.ok { border-color:#3fb95055; color:var(--acc); background:#3fb95011; }
+  .kern-chip a { font-family:inherit; }
+  .kern-tabs { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 12px; }
+  .kern-tab { background:#11161d; color:var(--dim); border:1px solid var(--line); border-radius:7px;
+              padding:6px 13px; font-size:13px; font-family:inherit; cursor:pointer; }
+  .kern-tab:hover { background:#1a2029; color:var(--fg); }
+  .kern-tab[aria-selected="true"] { background:var(--acc2); border-color:var(--acc2); color:#04121f; font-weight:600; }
+  .kern-panel { border:1px solid var(--line); border-radius:10px; overflow:hidden; background:#0e131a; }
+  .kern-row { display:grid; grid-template-columns:minmax(74px,1fr) minmax(0,2.2fr) auto;
+              gap:10px; align-items:center; padding:9px 12px; border-bottom:1px solid var(--line); }
+  .kern-row:last-child { border-bottom:0; }
+  .kern-row:hover { background:#141b24; }
+  .kern-arch { font-family:ui-monospace,monospace; font-size:12px; color:var(--fg); }
+  .kern-sum { font-family:ui-monospace,monospace; font-size:11px; color:var(--dim);
+              overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .kern-dl { border:1px solid #3fb95055; background:#3fb95015; color:var(--acc); border-radius:6px;
+             padding:4px 11px; font-size:12px; white-space:nowrap; text-decoration:none; }
+  .kern-dl:hover { background:#3fb95026; }
+  .kern-copy { border:1px solid var(--line); background:#11161d; color:var(--dim); border-radius:6px;
+               padding:4px 9px; font-size:11px; font-family:inherit; cursor:pointer; margin-left:6px; }
+  .kern-copy:hover { color:var(--fg); }
   .guides { display:grid; gap:18px; margin-top:16px; }
   .guide { border:1px solid var(--line); border-radius:12px; overflow:hidden; background:#11161d; }
   .guide img { width:100%; display:block; }
@@ -188,14 +212,14 @@
   </div>
 
   <div class="stat">
-    <div><b>373</b><span data-i18n="statOk">已验证出网</span></div>
-    <div><b>35 ms</b><span data-i18n="statFast">最快延迟</span></div>
+    <div><b>387</b><span data-i18n="statOk">已验证出网</span></div>
+    <div><b>74 ms</b><span data-i18n="statFast">最快延迟</span></div>
     <div data-skip-card ><b>0</b><span data-i18n="statSkip">未验证</span></div>
     <div><b>3</b><span data-i18n="statProto">协议类型</span></div>
-    <div><b>2026-12-14 20:24</b><span data-i18n="statTime">更新时间</span></div>
+    <div><b>2026-12-14 19:24</b><span data-i18n="statTime">更新时间</span></div>
   </div>
 
-  <div class="fresh" id="fresh" data-epoch="1797251050" >
+  <div class="fresh" id="fresh" data-epoch="1797228226" >
     <span class="dot"></span><span id="fresh-text">正在读取…</span>
   </div>
 
@@ -238,480 +262,480 @@
         <tr>
           <td class="idx">001</td>
           <td><span class="tag vmess">vmess</span></td>
-          <td class="host">67.220.95.49:1270</td>
-          <td class="lat">35 ms</td>
+          <td class="host">38.64.138.135:1270</td>
+          <td class="lat">74 ms</td>
           <td data-status="ok"><span class="ok">已出网</span></td>
           <td><button class="qr-btn" data-qr="qr/node-001.png">二维码</button></td>
         </tr>
         <tr>
           <td class="idx">002</td>
           <td><span class="tag vmess">vmess</span></td>
-          <td class="host">38.107.226.5:1270</td>
-          <td class="lat">43 ms</td>
+          <td class="host">38.64.138.187:1270</td>
+          <td class="lat">88 ms</td>
           <td data-status="ok"><span class="ok">已出网</span></td>
           <td><button class="qr-btn" data-qr="qr/node-002.png">二维码</button></td>
         </tr>
         <tr>
           <td class="idx">003</td>
           <td><span class="tag vmess">vmess</span></td>
-          <td class="host">67.220.85.46:18000</td>
-          <td class="lat">46 ms</td>
+          <td class="host">38.128.66.241:1270</td>
+          <td class="lat">93 ms</td>
           <td data-status="ok"><span class="ok">已出网</span></td>
           <td><button class="qr-btn" data-qr="qr/node-003.png">二维码</button></td>
         </tr>
         <tr>
           <td class="idx">004</td>
-          <td><span class="tag vmess">vmess</span></td>
-          <td class="host">38.91.100.16:1270</td>
-          <td class="lat">57 ms</td>
+          <td><span class="tag vless">vless</span></td>
+          <td class="host">104.16.244.34:2053</td>
+          <td class="lat">112 ms</td>
           <td data-status="ok"><span class="ok">已出网</span></td>
           <td><button class="qr-btn" data-qr="qr/node-004.png">二维码</button></td>
         </tr>
         <tr>
           <td class="idx">005</td>
-          <td><span class="tag vless">vless</span></td>
-          <td class="host">159.89.87.21:28190</td>
-          <td class="lat">60 ms</td>
+          <td><span class="tag vmess">vmess</span></td>
+          <td class="host">172.111.38.246:1270</td>
+          <td class="lat">118 ms</td>
           <td data-status="ok"><span class="ok">已出网</span></td>
           <td><button class="qr-btn" data-qr="qr/node-005.png">二维码</button></td>
         </tr>
         <tr>
           <td class="idx">006</td>
           <td><span class="tag vmess">vmess</span></td>
-          <td class="host">38.91.100.69:1270</td>
-          <td class="lat">60 ms</td>
+          <td class="host">38.128.66.249:1270</td>
+          <td class="lat">119 ms</td>
           <td data-status="ok"><span class="ok">已出网</span></td>
           <td><button class="qr-btn" data-qr="qr/node-006.png">二维码</button></td>
         </tr>
         <tr>
           <td class="idx">007</td>
-          <td><span class="tag vmess">vmess</span></td>
-          <td class="host">142.202.48.87:1270</td>
-          <td class="lat">63 ms</td>
+          <td><span class="tag vless">vless</span></td>
+          <td class="host">67.220.73.204:16016</td>
+          <td class="lat">120 ms</td>
           <td data-status="ok"><span class="ok">已出网</span></td>
           <td><button class="qr-btn" data-qr="qr/node-007.png">二维码</button></td>
         </tr>
         <tr>
           <td class="idx">008</td>
           <td><span class="tag vless">vless</span></td>
-          <td class="host">45.77.77.174:8443</td>
-          <td class="lat">73 ms</td>
+          <td class="host">188.114.98.0:443</td>
+          <td class="lat">121 ms</td>
           <td data-status="ok"><span class="ok">已出网</span></td>
           <td><button class="qr-btn" data-qr="qr/node-008.png">二维码</button></td>
         </tr>
         <tr>
           <td class="idx">009</td>
           <td><span class="tag vless">vless</span></td>
-          <td class="host">185.18.250.2:443</td>
-          <td class="lat">86 ms</td>
+          <td class="host">104.24.24.104:443</td>
+          <td class="lat">121 ms</td>
           <td data-status="ok"><span class="ok">已出网</span></td>
           <td><button class="qr-btn" data-qr="qr/node-009.png">二维码</button></td>
         </tr>
         <tr>
           <td class="idx">010</td>
-          <td><span class="tag vless">vless</span></td>
-          <td class="host">154.197.64.252:443</td>
-          <td class="lat">89 ms</td>
+          <td><span class="tag vmess">vmess</span></td>
+          <td class="host">162.251.61.46:1270</td>
+          <td class="lat">126 ms</td>
           <td data-status="ok"><span class="ok">已出网</span></td>
           <td><button class="qr-btn" data-qr="qr/node-010.png">二维码</button></td>
         </tr>
         <tr>
           <td class="idx">011</td>
-          <td><span class="tag vless">vless</span></td>
-          <td class="host">185.95.231.156:443</td>
-          <td class="lat">90 ms</td>
+          <td><span class="tag vmess">vmess</span></td>
+          <td class="host">38.128.66.212:1270</td>
+          <td class="lat">128 ms</td>
           <td data-status="ok"><span class="ok">已出网</span></td>
           <td><button class="qr-btn" data-qr="qr/node-011.png">二维码</button></td>
         </tr>
         <tr>
           <td class="idx">012</td>
-          <td><span class="tag vless">vless</span></td>
-          <td class="host">185.18.250.2:443</td>
-          <td class="lat">92 ms</td>
+          <td><span class="tag vmess">vmess</span></td>
+          <td class="host">162.251.60.97:1270</td>
+          <td class="lat">131 ms</td>
           <td data-status="ok"><span class="ok">已出网</span></td>
           <td><button class="qr-btn" data-qr="qr/node-012.png">二维码</button></td>
         </tr>
         <tr>
           <td class="idx">013</td>
           <td><span class="tag vless">vless</span></td>
-          <td class="host">31.59.156.105:443</td>
-          <td class="lat">97 ms</td>
+          <td class="host">104.21.66.69:443</td>
+          <td class="lat">133 ms</td>
           <td data-status="ok"><span class="ok">已出网</span></td>
           <td><button class="qr-btn" data-qr="qr/node-013.png">二维码</button></td>
         </tr>
         <tr>
           <td class="idx">014</td>
-          <td><span class="tag vless">vless</span></td>
-          <td class="host">185.18.250.2:443</td>
-          <td class="lat">104 ms</td>
+          <td><span class="tag vmess">vmess</span></td>
+          <td class="host">67.220.85.46:18000</td>
+          <td class="lat">148 ms</td>
           <td data-status="ok"><span class="ok">已出网</span></td>
           <td><button class="qr-btn" data-qr="qr/node-014.png">二维码</button></td>
         </tr>
         <tr>
           <td class="idx">015</td>
           <td><span class="tag vless">vless</span></td>
-          <td class="host">38.91.101.196:52014</td>
-          <td class="lat">105 ms</td>
+          <td class="host">45.135.235.255:443</td>
+          <td class="lat">154 ms</td>
           <td data-status="ok"><span class="ok">已出网</span></td>
           <td><button class="qr-btn" data-qr="qr/node-015.png">二维码</button></td>
         </tr>
         <tr>
           <td class="idx">016</td>
           <td><span class="tag vmess">vmess</span></td>
-          <td class="host">38.64.138.135:1270</td>
-          <td class="lat">106 ms</td>
+          <td class="host">67.220.95.49:1270</td>
+          <td class="lat">158 ms</td>
           <td data-status="ok"><span class="ok">已出网</span></td>
           <td><button class="qr-btn" data-qr="qr/node-016.png">二维码</button></td>
         </tr>
         <tr>
           <td class="idx">017</td>
           <td><span class="tag vless">vless</span></td>
-          <td class="host">38.125.120.177:443</td>
-          <td class="lat">107 ms</td>
+          <td class="host">154.197.64.252:443</td>
+          <td class="lat">159 ms</td>
           <td data-status="ok"><span class="ok">已出网</span></td>
           <td><button class="qr-btn" data-qr="qr/node-017.png">二维码</button></td>
         </tr>
         <tr>
           <td class="idx">018</td>
           <td><span class="tag vless">vless</span></td>
-          <td class="host">66.70.179.198:2053</td>
-          <td class="lat">107 ms</td>
+          <td class="host">3.16.49.81:443</td>
+          <td class="lat">164 ms</td>
           <td data-status="ok"><span class="ok">已出网</span></td>
           <td><button class="qr-btn" data-qr="qr/node-018.png">二维码</button></td>
         </tr>
         <tr>
           <td class="idx">019</td>
-          <td><span class="tag vmess">vmess</span></td>
-          <td class="host">38.128.66.249:1270</td>
-          <td class="lat">108 ms</td>
+          <td><span class="tag vless">vless</span></td>
+          <td class="host">38.91.101.135:52014</td>
+          <td class="lat">165 ms</td>
           <td data-status="ok"><span class="ok">已出网</span></td>
           <td><button class="qr-btn" data-qr="qr/node-019.png">二维码</button></td>
         </tr>
         <tr>
           <td class="idx">020</td>
-          <td><span class="tag vmess">vmess</span></td>
-          <td class="host">162.251.60.97:1270</td>
-          <td class="lat">110 ms</td>
+          <td><span class="tag vless">vless</span></td>
+          <td class="host">185.95.231.156:443</td>
+          <td class="lat">169 ms</td>
           <td data-status="ok"><span class="ok">已出网</span></td>
           <td><button class="qr-btn" data-qr="qr/node-020.png">二维码</button></td>
         </tr>
         <tr>
           <td class="idx">021</td>
-          <td><span class="tag vmess">vmess</span></td>
-          <td class="host">134.195.196.211:18000</td>
-          <td class="lat">110 ms</td>
+          <td><span class="tag vless">vless</span></td>
+          <td class="host">38.145.220.193:443</td>
+          <td class="lat">172 ms</td>
           <td data-status="ok"><span class="ok">已出网</span></td>
           <td><button class="qr-btn" data-qr="qr/node-021.png">二维码</button></td>
         </tr>
         <tr>
           <td class="idx">022</td>
-          <td><span class="tag vless">vless</span></td>
-          <td class="host">3.16.49.81:443</td>
-          <td class="lat">113 ms</td>
+          <td><span class="tag vmess">vmess</span></td>
+          <td class="host">169.197.142.22:18000</td>
+          <td class="lat">174 ms</td>
           <td data-status="ok"><span class="ok">已出网</span></td>
           <td><button class="qr-btn" data-qr="qr/node-022.png">二维码</button></td>
         </tr>
         <tr>
           <td class="idx">023</td>
           <td><span class="tag vmess">vmess</span></td>
-          <td class="host">38.128.66.212:1270</td>
-          <td class="lat">115 ms</td>
+          <td class="host">38.91.100.16:1270</td>
+          <td class="lat">176 ms</td>
           <td data-status="ok"><span class="ok">已出网</span></td>
           <td><button class="qr-btn" data-qr="qr/node-023.png">二维码</button></td>
         </tr>
         <tr>
           <td class="idx">024</td>
-          <td><span class="tag vless">vless</span></td>
-          <td class="host">38.128.66.32:52014</td>
-          <td class="lat">121 ms</td>
+          <td><span class="tag trojan">trojan</span></td>
+          <td class="host">190.93.246.83:443</td>
+          <td class="lat">178 ms</td>
           <td data-status="ok"><span class="ok">已出网</span></td>
           <td><button class="qr-btn" data-qr="qr/node-024.png">二维码</button></td>
         </tr>
         <tr>
           <td class="idx">025</td>
           <td><span class="tag vmess">vmess</span></td>
-          <td class="host">162.251.61.46:1270</td>
-          <td class="lat">122 ms</td>
+          <td class="host">129.146.143.80:48111</td>
+          <td class="lat">178 ms</td>
           <td data-status="ok"><span class="ok">已出网</span></td>
           <td><button class="qr-btn" data-qr="qr/node-025.png">二维码</button></td>
         </tr>
         <tr>
           <td class="idx">026</td>
-          <td><span class="tag vmess">vmess</span></td>
-          <td class="host">38.128.66.241:1270</td>
-          <td class="lat">129 ms</td>
+          <td><span class="tag vless">vless</span></td>
+          <td class="host">66.70.179.198:2053</td>
+          <td class="lat">183 ms</td>
           <td data-status="ok"><span class="ok">已出网</span></td>
           <td><button class="qr-btn" data-qr="qr/node-026.png">二维码</button></td>
         </tr>
         <tr>
           <td class="idx">027</td>
-          <td><span class="tag vless">vless</span></td>
-          <td class="host">141.193.213.21:2083</td>
-          <td class="lat">131 ms</td>
+          <td><span class="tag vmess">vmess</span></td>
+          <td class="host">38.91.100.69:1270</td>
+          <td class="lat">185 ms</td>
           <td data-status="ok"><span class="ok">已出网</span></td>
           <td><button class="qr-btn" data-qr="qr/node-027.png">二维码</button></td>
         </tr>
         <tr>
           <td class="idx">028</td>
           <td><span class="tag vmess">vmess</span></td>
-          <td class="host">38.64.138.187:1270</td>
-          <td class="lat">134 ms</td>
+          <td class="host">38.107.226.5:1270</td>
+          <td class="lat">187 ms</td>
           <td data-status="ok"><span class="ok">已出网</span></td>
           <td><button class="qr-btn" data-qr="qr/node-028.png">二维码</button></td>
         </tr>
         <tr>
           <td class="idx">029</td>
-          <td><span class="tag vmess">vmess</span></td>
-          <td class="host">162.251.62.31:1270</td>
-          <td class="lat">141 ms</td>
+          <td><span class="tag vless">vless</span></td>
+          <td class="host">74.208.55.79:2053</td>
+          <td class="lat">196 ms</td>
           <td data-status="ok"><span class="ok">已出网</span></td>
           <td><button class="qr-btn" data-qr="qr/node-029.png">二维码</button></td>
         </tr>
         <tr>
           <td class="idx">030</td>
           <td><span class="tag vmess">vmess</span></td>
-          <td class="host">38.91.107.188:1270</td>
-          <td class="lat">143 ms</td>
+          <td class="host">23.150.152.65:1270</td>
+          <td class="lat">196 ms</td>
           <td data-status="ok"><span class="ok">已出网</span></td>
           <td><button class="qr-btn" data-qr="qr/node-030.png">二维码</button></td>
         </tr>
         <tr>
           <td class="idx">031</td>
-          <td><span class="tag vmess">vmess</span></td>
-          <td class="host">162.251.62.44:1270</td>
-          <td class="lat">145 ms</td>
+          <td><span class="tag vless">vless</span></td>
+          <td class="host">104.17.145.145:443</td>
+          <td class="lat">198 ms</td>
           <td data-status="ok"><span class="ok">已出网</span></td>
           <td><button class="qr-btn" data-qr="qr/node-031.png">二维码</button></td>
         </tr>
         <tr>
           <td class="idx">032</td>
-          <td><span class="tag vmess">vmess</span></td>
-          <td class="host">38.91.107.57:1270</td>
-          <td class="lat">146 ms</td>
+          <td><span class="tag vless">vless</span></td>
+          <td class="host">18.144.176.31:443</td>
+          <td class="lat">198 ms</td>
           <td data-status="ok"><span class="ok">已出网</span></td>
           <td><button class="qr-btn" data-qr="qr/node-032.png">二维码</button></td>
         </tr>
         <tr>
           <td class="idx">033</td>
           <td><span class="tag vmess">vmess</span></td>
-          <td class="host">38.91.106.182:1270</td>
-          <td class="lat">147 ms</td>
+          <td class="host">142.202.48.87:1270</td>
+          <td class="lat">199 ms</td>
           <td data-status="ok"><span class="ok">已出网</span></td>
           <td><button class="qr-btn" data-qr="qr/node-033.png">二维码</button></td>
         </tr>
         <tr>
           <td class="idx">034</td>
           <td><span class="tag vless">vless</span></td>
-          <td class="host">207.244.243.12:443</td>
-          <td class="lat">149 ms</td>
+          <td class="host">38.76.150.25:443</td>
+          <td class="lat">200 ms</td>
           <td data-status="ok"><span class="ok">已出网</span></td>
           <td><button class="qr-btn" data-qr="qr/node-034.png">二维码</button></td>
         </tr>
         <tr>
           <td class="idx">035</td>
-          <td><span class="tag vmess">vmess</span></td>
-          <td class="host">162.251.62.42:1270</td>
-          <td class="lat">149 ms</td>
+          <td><span class="tag vless">vless</span></td>
+          <td class="host">172.67.188.1:443</td>
+          <td class="lat">201 ms</td>
           <td data-status="ok"><span class="ok">已出网</span></td>
           <td><button class="qr-btn" data-qr="qr/node-035.png">二维码</button></td>
         </tr>
         <tr>
           <td class="idx">036</td>
-          <td><span class="tag vless">vless</span></td>
-          <td class="host">149.40.57.135:52014</td>
-          <td class="lat">155 ms</td>
+          <td><span class="tag vmess">vmess</span></td>
+          <td class="host">38.91.107.188:1270</td>
+          <td class="lat">201 ms</td>
           <td data-status="ok"><span class="ok">已出网</span></td>
           <td><button class="qr-btn" data-qr="qr/node-036.png">二维码</button></td>
         </tr>
         <tr>
           <td class="idx">037</td>
-          <td><span class="tag vmess">vmess</span></td>
-          <td class="host">66.163.125.149:1270</td>
-          <td class="lat">157 ms</td>
+          <td><span class="tag vless">vless</span></td>
+          <td class="host">38.121.43.108:52014</td>
+          <td class="lat">202 ms</td>
           <td data-status="ok"><span class="ok">已出网</span></td>
           <td><button class="qr-btn" data-qr="qr/node-037.png">二维码</button></td>
         </tr>
         <tr>
           <td class="idx">038</td>
-          <td><span class="tag vmess">vmess</span></td>
-          <td class="host">66.163.125.51:1270</td>
-          <td class="lat">164 ms</td>
+          <td><span class="tag vless">vless</span></td>
+          <td class="host">149.40.57.135:52014</td>
+          <td class="lat">205 ms</td>
           <td data-status="ok"><span class="ok">已出网</span></td>
           <td><button class="qr-btn" data-qr="qr/node-038.png">二维码</button></td>
         </tr>
         <tr>
           <td class="idx">039</td>
           <td><span class="tag vmess">vmess</span></td>
-          <td class="host">67.220.74.188:1270</td>
-          <td class="lat">164 ms</td>
+          <td class="host">38.91.106.182:1270</td>
+          <td class="lat">205 ms</td>
           <td data-status="ok"><span class="ok">已出网</span></td>
           <td><button class="qr-btn" data-qr="qr/node-039.png">二维码</button></td>
         </tr>
         <tr>
           <td class="idx">040</td>
           <td><span class="tag vmess">vmess</span></td>
-          <td class="host">67.220.74.197:1270</td>
-          <td class="lat">175 ms</td>
+          <td class="host">162.251.62.35:1270</td>
+          <td class="lat">212 ms</td>
           <td data-status="ok"><span class="ok">已出网</span></td>
           <td><button class="qr-btn" data-qr="qr/node-040.png">二维码</button></td>
         </tr>
         <tr>
           <td class="idx">041</td>
-          <td><span class="tag vless">vless</span></td>
-          <td class="host">82.148.230.250:443</td>
-          <td class="lat">195 ms</td>
+          <td><span class="tag vmess">vmess</span></td>
+          <td class="host">67.220.74.197:1270</td>
+          <td class="lat">213 ms</td>
           <td data-status="ok"><span class="ok">已出网</span></td>
           <td><button class="qr-btn" data-qr="qr/node-041.png">二维码</button></td>
         </tr>
         <tr>
           <td class="idx">042</td>
           <td><span class="tag vless">vless</span></td>
-          <td class="host">67.220.73.204:18662</td>
-          <td class="lat">198 ms</td>
+          <td class="host">38.91.101.196:52014</td>
+          <td class="lat">216 ms</td>
           <td data-status="ok"><span class="ok">已出网</span></td>
           <td><button class="qr-btn" data-qr="qr/node-042.png">二维码</button></td>
         </tr>
         <tr>
           <td class="idx">043</td>
-          <td><span class="tag vless">vless</span></td>
-          <td class="host">67.220.73.204:16016</td>
-          <td class="lat">206 ms</td>
+          <td><span class="tag vmess">vmess</span></td>
+          <td class="host">38.91.107.84:1270</td>
+          <td class="lat">217 ms</td>
           <td data-status="ok"><span class="ok">已出网</span></td>
           <td><button class="qr-btn" data-qr="qr/node-043.png">二维码</button></td>
         </tr>
         <tr>
           <td class="idx">044</td>
-          <td><span class="tag vless">vless</span></td>
-          <td class="host">74.208.55.79:2053</td>
-          <td class="lat">211 ms</td>
+          <td><span class="tag vmess">vmess</span></td>
+          <td class="host">38.91.107.57:1270</td>
+          <td class="lat">217 ms</td>
           <td data-status="ok"><span class="ok">已出网</span></td>
           <td><button class="qr-btn" data-qr="qr/node-044.png">二维码</button></td>
         </tr>
         <tr>
           <td class="idx">045</td>
           <td><span class="tag vmess">vmess</span></td>
-          <td class="host">172.111.38.246:1270</td>
-          <td class="lat">212 ms</td>
+          <td class="host">66.163.125.51:1270</td>
+          <td class="lat">221 ms</td>
           <td data-status="ok"><span class="ok">已出网</span></td>
           <td><button class="qr-btn" data-qr="qr/node-045.png">二维码</button></td>
         </tr>
         <tr>
           <td class="idx">046</td>
-          <td><span class="tag vless">vless</span></td>
-          <td class="host">38.121.43.102:52014</td>
-          <td class="lat">212 ms</td>
+          <td><span class="tag vmess">vmess</span></td>
+          <td class="host">169.197.142.68:1270</td>
+          <td class="lat">223 ms</td>
           <td data-status="ok"><span class="ok">已出网</span></td>
           <td><button class="qr-btn" data-qr="qr/node-046.png">二维码</button></td>
         </tr>
         <tr>
           <td class="idx">047</td>
           <td><span class="tag vmess">vmess</span></td>
-          <td class="host">84.17.41.2:18000</td>
-          <td class="lat">235 ms</td>
+          <td class="host">162.251.62.42:1270</td>
+          <td class="lat">227 ms</td>
           <td data-status="ok"><span class="ok">已出网</span></td>
           <td><button class="qr-btn" data-qr="qr/node-047.png">二维码</button></td>
         </tr>
         <tr>
           <td class="idx">048</td>
           <td><span class="tag vless">vless</span></td>
-          <td class="host">38.145.220.193:443</td>
-          <td class="lat">262 ms</td>
+          <td class="host">188.164.248.143:443</td>
+          <td class="lat">232 ms</td>
           <td data-status="ok"><span class="ok">已出网</span></td>
           <td><button class="qr-btn" data-qr="qr/node-048.png">二维码</button></td>
         </tr>
         <tr>
           <td class="idx">049</td>
-          <td><span class="tag vmess">vmess</span></td>
-          <td class="host">23.150.152.65:1270</td>
-          <td class="lat">267 ms</td>
+          <td><span class="tag vless">vless</span></td>
+          <td class="host">38.125.120.177:443</td>
+          <td class="lat">234 ms</td>
           <td data-status="ok"><span class="ok">已出网</span></td>
           <td><button class="qr-btn" data-qr="qr/node-049.png">二维码</button></td>
         </tr>
         <tr>
           <td class="idx">050</td>
-          <td><span class="tag vless">vless</span></td>
-          <td class="host">172.67.188.1:443</td>
-          <td class="lat">274 ms</td>
+          <td><span class="tag vmess">vmess</span></td>
+          <td class="host">84.17.41.2:18000</td>
+          <td class="lat">237 ms</td>
           <td data-status="ok"><span class="ok">已出网</span></td>
           <td><button class="qr-btn" data-qr="qr/node-050.png">二维码</button></td>
         </tr>
         <tr>
           <td class="idx">051</td>
           <td><span class="tag vless">vless</span></td>
-          <td class="host">188.164.248.143:443</td>
-          <td class="lat">276 ms</td>
+          <td class="host">5.34.178.120:443</td>
+          <td class="lat">239 ms</td>
           <td data-status="ok"><span class="ok">已出网</span></td>
           <td><button class="qr-btn" data-qr="qr/node-051.png">二维码</button></td>
         </tr>
         <tr>
           <td class="idx">052</td>
           <td><span class="tag vless">vless</span></td>
-          <td class="host">38.76.150.25:443</td>
-          <td class="lat">276 ms</td>
+          <td class="host">15.204.97.216:23576</td>
+          <td class="lat">254 ms</td>
           <td data-status="ok"><span class="ok">已出网</span></td>
           <td><button class="qr-btn" data-qr="qr/node-052.png">二维码</button></td>
         </tr>
         <tr>
           <td class="idx">053</td>
           <td><span class="tag vless">vless</span></td>
-          <td class="host">104.17.145.145:443</td>
-          <td class="lat">286 ms</td>
+          <td class="host">82.148.230.250:443</td>
+          <td class="lat">256 ms</td>
           <td data-status="ok"><span class="ok">已出网</span></td>
           <td><button class="qr-btn" data-qr="qr/node-053.png">二维码</button></td>
         </tr>
         <tr>
           <td class="idx">054</td>
           <td><span class="tag vless">vless</span></td>
-          <td class="host">18.144.176.31:443</td>
-          <td class="lat">301 ms</td>
+          <td class="host">15.204.97.219:23576</td>
+          <td class="lat">278 ms</td>
           <td data-status="ok"><span class="ok">已出网</span></td>
           <td><button class="qr-btn" data-qr="qr/node-054.png">二维码</button></td>
         </tr>
         <tr>
           <td class="idx">055</td>
           <td><span class="tag vless">vless</span></td>
-          <td class="host">150.241.102.119:443</td>
-          <td class="lat">308 ms</td>
+          <td class="host">45.144.112.55:443</td>
+          <td class="lat">286 ms</td>
           <td data-status="ok"><span class="ok">已出网</span></td>
           <td><button class="qr-btn" data-qr="qr/node-055.png">二维码</button></td>
         </tr>
         <tr>
           <td class="idx">056</td>
           <td><span class="tag vless">vless</span></td>
-          <td class="host">15.204.97.219:23576</td>
-          <td class="lat">309 ms</td>
+          <td class="host">142.111.17.243:443</td>
+          <td class="lat">333 ms</td>
           <td data-status="ok"><span class="ok">已出网</span></td>
           <td><button class="qr-btn" data-qr="qr/node-056.png">二维码</button></td>
         </tr>
         <tr>
           <td class="idx">057</td>
           <td><span class="tag vless">vless</span></td>
-          <td class="host">15.204.97.216:23576</td>
-          <td class="lat">313 ms</td>
+          <td class="host">195.123.240.65:443</td>
+          <td class="lat">347 ms</td>
           <td data-status="ok"><span class="ok">已出网</span></td>
           <td><button class="qr-btn" data-qr="qr/node-057.png">二维码</button></td>
         </tr>
         <tr>
           <td class="idx">058</td>
-          <td><span class="tag vless">vless</span></td>
-          <td class="host">172.66.0.118:443</td>
-          <td class="lat">320 ms</td>
+          <td><span class="tag vmess">vmess</span></td>
+          <td class="host">62.60.217.179:8888</td>
+          <td class="lat">390 ms</td>
           <td data-status="ok"><span class="ok">已出网</span></td>
           <td><button class="qr-btn" data-qr="qr/node-058.png">二维码</button></td>
         </tr>
         <tr>
           <td class="idx">059</td>
           <td><span class="tag vless">vless</span></td>
-          <td class="host">31.58.212.10:443</td>
-          <td class="lat">326 ms</td>
+          <td class="host">176.122.158.11:2087</td>
+          <td class="lat">393 ms</td>
           <td data-status="ok"><span class="ok">已出网</span></td>
           <td><button class="qr-btn" data-qr="qr/node-059.png">二维码</button></td>
         </tr>
         <tr>
           <td class="idx">060</td>
-          <td><span class="tag vmess">vmess</span></td>
-          <td class="host">142.202.51.42:1270</td>
-          <td class="lat">345 ms</td>
+          <td><span class="tag vless">vless</span></td>
+          <td class="host">186.244.245.117:443</td>
+          <td class="lat">408 ms</td>
           <td data-status="ok"><span class="ok">已出网</span></td>
           <td><button class="qr-btn" data-qr="qr/node-060.png">二维码</button></td>
         </tr>
@@ -736,6 +760,73 @@
     <li><b data-i18n="cCli">全平台命令行</b> — <a href="https://github.com/SagerNet/sing-box/releases/latest">sing-box</a><span data-i18n="cSingbox">，配本仓库 </span><a href="clients/singbox.json">singbox.json</a></li>
   </ul>
   <p class="sub" data-i18n="clientFiles">仓库里也放好了 Clash / Sing-box 配置，可直接下载导入。</p>
+
+  <h2 data-i18n="h6kernel" >⑤ 内核下载（Xray-core）</h2>
+  <div id="kernsec" >
+    <p class="sub" data-i18n="kernelHint">上表每个节点都是这个内核真实拨号验证的。版本锁死、不自动跟 latest，因为新内核会改判配置合规性，一漂移整轮验证就可能崩。这里直接给官方原始包，不转存、不改名、不重打包。</p>
+    <div class="kern-top">
+      <span class="kern-chip">Xray-core <b>v26.11.9</b></span>
+      <span class="kern-chip">2026-11-09 <span data-i18n="kernelBuilt">官方构建</span></span>
+      <span class="kern-chip ok">31 <span data-i18n="kernelCount">个平台包</span></span>
+      <span class="kern-chip ok"><b>31</b> <span data-i18n="kernelSumOk">每个包都带官方 SHA-256</span></span>
+      <span class="kern-chip"><a href="https://github.com/XTLS/Xray-core/releases/tag/v26.11.9" rel="nofollow">release</a></span>
+    </div>
+    <div class="kern-tabs" role="tablist">
+      <button class="kern-tab" role="tab" id="kern-tab-windows" data-platform="windows" aria-controls="kern-panel-windows" aria-selected="true" tabindex="0" data-i18n="pfWindows">windows</button>
+      <button class="kern-tab" role="tab" id="kern-tab-win7" data-platform="win7" aria-controls="kern-panel-win7" aria-selected="false" tabindex="-1" data-i18n="pfWin7">win7</button>
+      <button class="kern-tab" role="tab" id="kern-tab-linux" data-platform="linux" aria-controls="kern-panel-linux" aria-selected="false" tabindex="-1" data-i18n="pfLinux">linux</button>
+      <button class="kern-tab" role="tab" id="kern-tab-macos" data-platform="macos" aria-controls="kern-panel-macos" aria-selected="false" tabindex="-1" data-i18n="pfMacos">macos</button>
+      <button class="kern-tab" role="tab" id="kern-tab-android" data-platform="android" aria-controls="kern-panel-android" aria-selected="false" tabindex="-1" data-i18n="pfAndroid">android</button>
+      <button class="kern-tab" role="tab" id="kern-tab-freebsd" data-platform="freebsd" aria-controls="kern-panel-freebsd" aria-selected="false" tabindex="-1" data-i18n="pfFreebsd">freebsd</button>
+      <button class="kern-tab" role="tab" id="kern-tab-openbsd" data-platform="openbsd" aria-controls="kern-panel-openbsd" aria-selected="false" tabindex="-1" data-i18n="pfOpenbsd">openbsd</button>
+    </div>
+    <div class="kern-panel" role="tabpanel" id="kern-panel-windows" aria-labelledby="kern-tab-windows">
+      <div class="kern-row"><span class="kern-arch">64</span><span class="kern-sum" title="SHA-256 1262522266337b824f07beb8e1375786b437683b3890105469088f8e17e0a69d">SHA-256 1262522266337b824f07beb8e1375786b437683b3890105469088f8e17e0a69d</span><span><a class="kern-dl" href="https://github.com/XTLS/Xray-core/releases/download/v26.11.9/Xray-windows-64.zip" rel="nofollow">ZIP · 15.9 MB</a><button class="kern-copy" data-sum="1262522266337b824f07beb8e1375786b437683b3890105469088f8e17e0a69d" data-done="0">复制</button></span></div>
+      <div class="kern-row"><span class="kern-arch">32</span><span class="kern-sum" title="SHA-256 a5b6d456688612b678d2d528626d192972c96e645ae4e1e7fbb2566421f60bce">SHA-256 a5b6d456688612b678d2d528626d192972c96e645ae4e1e7fbb2566421f60bce</span><span><a class="kern-dl" href="https://github.com/XTLS/Xray-core/releases/download/v26.11.9/Xray-windows-32.zip" rel="nofollow">ZIP · 15.6 MB</a><button class="kern-copy" data-sum="a5b6d456688612b678d2d528626d192972c96e645ae4e1e7fbb2566421f60bce" data-done="0">复制</button></span></div>
+      <div class="kern-row"><span class="kern-arch">arm64-v8a</span><span class="kern-sum" title="SHA-256 9fdd48ff890e54ffdc37f92df9037c940fe4d4f914755b70cc644b97e9678a83">SHA-256 9fdd48ff890e54ffdc37f92df9037c940fe4d4f914755b70cc644b97e9678a83</span><span><a class="kern-dl" href="https://github.com/XTLS/Xray-core/releases/download/v26.11.9/Xray-windows-arm64-v8a.zip" rel="nofollow">ZIP · 14.3 MB</a><button class="kern-copy" data-sum="9fdd48ff890e54ffdc37f92df9037c940fe4d4f914755b70cc644b97e9678a83" data-done="0">复制</button></span></div>
+    </div>
+    <div class="kern-panel" role="tabpanel" id="kern-panel-win7" aria-labelledby="kern-tab-win7" hidden>
+      <div class="kern-row"><span class="kern-arch">64</span><span class="kern-sum" title="SHA-256 df87ef380c58d3e2286b4e49834f4b6a4819a8155ebf9124b4610b0d8148af7e">SHA-256 df87ef380c58d3e2286b4e49834f4b6a4819a8155ebf9124b4610b0d8148af7e</span><span><a class="kern-dl" href="https://github.com/XTLS/Xray-core/releases/download/v26.11.9/Xray-win7-64.zip" rel="nofollow">ZIP · 15.9 MB</a><button class="kern-copy" data-sum="df87ef380c58d3e2286b4e49834f4b6a4819a8155ebf9124b4610b0d8148af7e" data-done="0">复制</button></span></div>
+      <div class="kern-row"><span class="kern-arch">32</span><span class="kern-sum" title="SHA-256 48a8b160a0f45d21bd56aa81d74c2420758fa72abac75b4b6faf45767c5ef48f">SHA-256 48a8b160a0f45d21bd56aa81d74c2420758fa72abac75b4b6faf45767c5ef48f</span><span><a class="kern-dl" href="https://github.com/XTLS/Xray-core/releases/download/v26.11.9/Xray-win7-32.zip" rel="nofollow">ZIP · 15.6 MB</a><button class="kern-copy" data-sum="48a8b160a0f45d21bd56aa81d74c2420758fa72abac75b4b6faf45767c5ef48f" data-done="0">复制</button></span></div>
+    </div>
+    <div class="kern-panel" role="tabpanel" id="kern-panel-linux" aria-labelledby="kern-tab-linux" hidden>
+      <div class="kern-row"><span class="kern-arch">64</span><span class="kern-sum" title="SHA-256 b651f7e1d9966ee2c1b1ee1bf8b52c72771824d3065dce96bbc8bcc19ed95f82">SHA-256 b651f7e1d9966ee2c1b1ee1bf8b52c72771824d3065dce96bbc8bcc19ed95f82</span><span><a class="kern-dl" href="https://github.com/XTLS/Xray-core/releases/download/v26.11.9/Xray-linux-64.zip" rel="nofollow">ZIP · 16.0 MB</a><button class="kern-copy" data-sum="b651f7e1d9966ee2c1b1ee1bf8b52c72771824d3065dce96bbc8bcc19ed95f82" data-done="0">复制</button></span></div>
+      <div class="kern-row"><span class="kern-arch">32</span><span class="kern-sum" title="SHA-256 225343a01db48e23c1d3091e7fa45971b0d12c20943927846a4a87da374e384d">SHA-256 225343a01db48e23c1d3091e7fa45971b0d12c20943927846a4a87da374e384d</span><span><a class="kern-dl" href="https://github.com/XTLS/Xray-core/releases/download/v26.11.9/Xray-linux-32.zip" rel="nofollow">ZIP · 15.2 MB</a><button class="kern-copy" data-sum="225343a01db48e23c1d3091e7fa45971b0d12c20943927846a4a87da374e384d" data-done="0">复制</button></span></div>
+      <div class="kern-row"><span class="kern-arch">arm64-v8a</span><span class="kern-sum" title="SHA-256 64ed6858982a7f5eb85d88b811089063bd4f17561f4c8f44e0f1dc8e6f6430be">SHA-256 64ed6858982a7f5eb85d88b811089063bd4f17561f4c8f44e0f1dc8e6f6430be</span><span><a class="kern-dl" href="https://github.com/XTLS/Xray-core/releases/download/v26.11.9/Xray-linux-arm64-v8a.zip" rel="nofollow">ZIP · 14.5 MB</a><button class="kern-copy" data-sum="64ed6858982a7f5eb85d88b811089063bd4f17561f4c8f44e0f1dc8e6f6430be" data-done="0">复制</button></span></div>
+      <div class="kern-row"><span class="kern-arch">arm32-v7a</span><span class="kern-sum" title="SHA-256 19c51e08a6562705fb1cb032a84fd87df21d7e27b194f035be7e754dbe3a97b3">SHA-256 19c51e08a6562705fb1cb032a84fd87df21d7e27b194f035be7e754dbe3a97b3</span><span><a class="kern-dl" href="https://github.com/XTLS/Xray-core/releases/download/v26.11.9/Xray-linux-arm32-v7a.zip" rel="nofollow">ZIP · 15.2 MB</a><button class="kern-copy" data-sum="19c51e08a6562705fb1cb032a84fd87df21d7e27b194f035be7e754dbe3a97b3" data-done="0">复制</button></span></div>
+      <div class="kern-row"><span class="kern-arch">arm32-v6</span><span class="kern-sum" title="SHA-256 955be2b84854ba566b2afc6c20186967e5a0ce7b2078e0f4e9a99e3aac662f38">SHA-256 955be2b84854ba566b2afc6c20186967e5a0ce7b2078e0f4e9a99e3aac662f38</span><span><a class="kern-dl" href="https://github.com/XTLS/Xray-core/releases/download/v26.11.9/Xray-linux-arm32-v6.zip" rel="nofollow">ZIP · 15.2 MB</a><button class="kern-copy" data-sum="955be2b84854ba566b2afc6c20186967e5a0ce7b2078e0f4e9a99e3aac662f38" data-done="0">复制</button></span></div>
+      <div class="kern-row"><span class="kern-arch">arm32-v5</span><span class="kern-sum" title="SHA-256 b6c0ace0208f57a7dfbdd5320566ec92b84d276bdc0d911a239bbc3433e84612">SHA-256 b6c0ace0208f57a7dfbdd5320566ec92b84d276bdc0d911a239bbc3433e84612</span><span><a class="kern-dl" href="https://github.com/XTLS/Xray-core/releases/download/v26.11.9/Xray-linux-arm32-v5.zip" rel="nofollow">ZIP · 15.3 MB</a><button class="kern-copy" data-sum="b6c0ace0208f57a7dfbdd5320566ec92b84d276bdc0d911a239bbc3433e84612" data-done="0">复制</button></span></div>
+      <div class="kern-row"><span class="kern-arch">loong64</span><span class="kern-sum" title="SHA-256 00b1f594b2199df13e55a4e5fda1b468353c0c2d3efbe18ea3b08de29611586b">SHA-256 00b1f594b2199df13e55a4e5fda1b468353c0c2d3efbe18ea3b08de29611586b</span><span><a class="kern-dl" href="https://github.com/XTLS/Xray-core/releases/download/v26.11.9/Xray-linux-loong64.zip" rel="nofollow">ZIP · 15.1 MB</a><button class="kern-copy" data-sum="00b1f594b2199df13e55a4e5fda1b468353c0c2d3efbe18ea3b08de29611586b" data-done="0">复制</button></span></div>
+      <div class="kern-row"><span class="kern-arch">riscv64</span><span class="kern-sum" title="SHA-256 296884b8601ee95dba31e6664c6121d80e33697382a1f564f05b028e61601a84">SHA-256 296884b8601ee95dba31e6664c6121d80e33697382a1f564f05b028e61601a84</span><span><a class="kern-dl" href="https://github.com/XTLS/Xray-core/releases/download/v26.11.9/Xray-linux-riscv64.zip" rel="nofollow">ZIP · 15.2 MB</a><button class="kern-copy" data-sum="296884b8601ee95dba31e6664c6121d80e33697382a1f564f05b028e61601a84" data-done="0">复制</button></span></div>
+      <div class="kern-row"><span class="kern-arch">mips64le</span><span class="kern-sum" title="SHA-256 bc84f436a76c429e5bab46ef0c2338ee67d049ec5f9b7676611ead2bc0276f77">SHA-256 bc84f436a76c429e5bab46ef0c2338ee67d049ec5f9b7676611ead2bc0276f77</span><span><a class="kern-dl" href="https://github.com/XTLS/Xray-core/releases/download/v26.11.9/Xray-linux-mips64le.zip" rel="nofollow">ZIP · 14.1 MB</a><button class="kern-copy" data-sum="bc84f436a76c429e5bab46ef0c2338ee67d049ec5f9b7676611ead2bc0276f77" data-done="0">复制</button></span></div>
+      <div class="kern-row"><span class="kern-arch">mips64</span><span class="kern-sum" title="SHA-256 5dfa670184e3174e9d1a585116c2abff9049992dec5dfd763b067a53030153ed">SHA-256 5dfa670184e3174e9d1a585116c2abff9049992dec5dfd763b067a53030153ed</span><span><a class="kern-dl" href="https://github.com/XTLS/Xray-core/releases/download/v26.11.9/Xray-linux-mips64.zip" rel="nofollow">ZIP · 14.1 MB</a><button class="kern-copy" data-sum="5dfa670184e3174e9d1a585116c2abff9049992dec5dfd763b067a53030153ed" data-done="0">复制</button></span></div>
+      <div class="kern-row"><span class="kern-arch">mips32le</span><span class="kern-sum" title="SHA-256 793dc40029283eb9ccead188b05abf0d34b64aab16ad1f6eadd204963a54837b">SHA-256 793dc40029283eb9ccead188b05abf0d34b64aab16ad1f6eadd204963a54837b</span><span><a class="kern-dl" href="https://github.com/XTLS/Xray-core/releases/download/v26.11.9/Xray-linux-mips32le.zip" rel="nofollow">ZIP · 23.6 MB</a><button class="kern-copy" data-sum="793dc40029283eb9ccead188b05abf0d34b64aab16ad1f6eadd204963a54837b" data-done="0">复制</button></span></div>
+      <div class="kern-row"><span class="kern-arch">mips32</span><span class="kern-sum" title="SHA-256 4ceb213ad7cd8c1fc9250bb886e730665cddb9dfe891291b09231a204f8ba6ef">SHA-256 4ceb213ad7cd8c1fc9250bb886e730665cddb9dfe891291b09231a204f8ba6ef</span><span><a class="kern-dl" href="https://github.com/XTLS/Xray-core/releases/download/v26.11.9/Xray-linux-mips32.zip" rel="nofollow">ZIP · 23.7 MB</a><button class="kern-copy" data-sum="4ceb213ad7cd8c1fc9250bb886e730665cddb9dfe891291b09231a204f8ba6ef" data-done="0">复制</button></span></div>
+      <div class="kern-row"><span class="kern-arch">ppc64le</span><span class="kern-sum" title="SHA-256 3a4a7b48c75445eda394e31d1ce329ec88f9b157871a4fb1ea9b16443f372e20">SHA-256 3a4a7b48c75445eda394e31d1ce329ec88f9b157871a4fb1ea9b16443f372e20</span><span><a class="kern-dl" href="https://github.com/XTLS/Xray-core/releases/download/v26.11.9/Xray-linux-ppc64le.zip" rel="nofollow">ZIP · 14.6 MB</a><button class="kern-copy" data-sum="3a4a7b48c75445eda394e31d1ce329ec88f9b157871a4fb1ea9b16443f372e20" data-done="0">复制</button></span></div>
+      <div class="kern-row"><span class="kern-arch">ppc64</span><span class="kern-sum" title="SHA-256 bc54aa3b0d6e6946fd64eb61cf2889d3c8854cbf125f937a4e05baef7a340fa4">SHA-256 bc54aa3b0d6e6946fd64eb61cf2889d3c8854cbf125f937a4e05baef7a340fa4</span><span><a class="kern-dl" href="https://github.com/XTLS/Xray-core/releases/download/v26.11.9/Xray-linux-ppc64.zip" rel="nofollow">ZIP · 14.6 MB</a><button class="kern-copy" data-sum="bc54aa3b0d6e6946fd64eb61cf2889d3c8854cbf125f937a4e05baef7a340fa4" data-done="0">复制</button></span></div>
+      <div class="kern-row"><span class="kern-arch">s390x</span><span class="kern-sum" title="SHA-256 5657912fbd7429d8a0202dccd8815a297fe49d009216a5359af238ebb6f0db4c">SHA-256 5657912fbd7429d8a0202dccd8815a297fe49d009216a5359af238ebb6f0db4c</span><span><a class="kern-dl" href="https://github.com/XTLS/Xray-core/releases/download/v26.11.9/Xray-linux-s390x.zip" rel="nofollow">ZIP · 15.5 MB</a><button class="kern-copy" data-sum="5657912fbd7429d8a0202dccd8815a297fe49d009216a5359af238ebb6f0db4c" data-done="0">复制</button></span></div>
+    </div>
+    <div class="kern-panel" role="tabpanel" id="kern-panel-macos" aria-labelledby="kern-tab-macos" hidden>
+      <div class="kern-row"><span class="kern-arch">64</span><span class="kern-sum" title="SHA-256 488963e676e06f5e48547f9dd38116aaca8de4234959b4272ae8f284e658dfd0">SHA-256 488963e676e06f5e48547f9dd38116aaca8de4234959b4272ae8f284e658dfd0</span><span><a class="kern-dl" href="https://github.com/XTLS/Xray-core/releases/download/v26.11.9/Xray-macos-64.zip" rel="nofollow">ZIP · 15.7 MB</a><button class="kern-copy" data-sum="488963e676e06f5e48547f9dd38116aaca8de4234959b4272ae8f284e658dfd0" data-done="0">复制</button></span></div>
+      <div class="kern-row"><span class="kern-arch">arm64-v8a</span><span class="kern-sum" title="SHA-256 233f0c66681cd0726f81a6b2b6ed6a5710869e312047b522e46ed53035bebd26">SHA-256 233f0c66681cd0726f81a6b2b6ed6a5710869e312047b522e46ed53035bebd26</span><span><a class="kern-dl" href="https://github.com/XTLS/Xray-core/releases/download/v26.11.9/Xray-macos-arm64-v8a.zip" rel="nofollow">ZIP · 14.6 MB</a><button class="kern-copy" data-sum="233f0c66681cd0726f81a6b2b6ed6a5710869e312047b522e46ed53035bebd26" data-done="0">复制</button></span></div>
+    </div>
+    <div class="kern-panel" role="tabpanel" id="kern-panel-android" aria-labelledby="kern-tab-android" hidden>
+      <div class="kern-row"><span class="kern-arch">arm64-v8a</span><span class="kern-sum" title="SHA-256 edcefc25b9b3195b11e18624c8269a969d6aabc39c6298a9a5ab29de15d46f3b">SHA-256 edcefc25b9b3195b11e18624c8269a969d6aabc39c6298a9a5ab29de15d46f3b</span><span><a class="kern-dl" href="https://github.com/XTLS/Xray-core/releases/download/v26.11.9/Xray-android-arm64-v8a.zip" rel="nofollow">ZIP · 14.9 MB</a><button class="kern-copy" data-sum="edcefc25b9b3195b11e18624c8269a969d6aabc39c6298a9a5ab29de15d46f3b" data-done="0">复制</button></span></div>
+    </div>
+    <div class="kern-panel" role="tabpanel" id="kern-panel-freebsd" aria-labelledby="kern-tab-freebsd" hidden>
+      <div class="kern-row"><span class="kern-arch">64</span><span class="kern-sum" title="SHA-256 d86d4b2c7498244b0aea8c936b59154b743401c6c0326c222ce367c229777ba6">SHA-256 d86d4b2c7498244b0aea8c936b59154b743401c6c0326c222ce367c229777ba6</span><span><a class="kern-dl" href="https://github.com/XTLS/Xray-core/releases/download/v26.11.9/Xray-freebsd-64.zip" rel="nofollow">ZIP · 15.5 MB</a><button class="kern-copy" data-sum="d86d4b2c7498244b0aea8c936b59154b743401c6c0326c222ce367c229777ba6" data-done="0">复制</button></span></div>
+      <div class="kern-row"><span class="kern-arch">32</span><span class="kern-sum" title="SHA-256 37d8b8f7d07189e3366b3059fbab89f9676f96c5c6f057b9eaf183d6ce65e579">SHA-256 37d8b8f7d07189e3366b3059fbab89f9676f96c5c6f057b9eaf183d6ce65e579</span><span><a class="kern-dl" href="https://github.com/XTLS/Xray-core/releases/download/v26.11.9/Xray-freebsd-32.zip" rel="nofollow">ZIP · 14.8 MB</a><button class="kern-copy" data-sum="37d8b8f7d07189e3366b3059fbab89f9676f96c5c6f057b9eaf183d6ce65e579" data-done="0">复制</button></span></div>
+      <div class="kern-row"><span class="kern-arch">arm64-v8a</span><span class="kern-sum" title="SHA-256 d6d06f71daf393056fa4266c0eba8eaca6ebd0f227e6e3fa126fbf5edf249c8b">SHA-256 d6d06f71daf393056fa4266c0eba8eaca6ebd0f227e6e3fa126fbf5edf249c8b</span><span><a class="kern-dl" href="https://github.com/XTLS/Xray-core/releases/download/v26.11.9/Xray-freebsd-arm64-v8a.zip" rel="nofollow">ZIP · 14.1 MB</a><button class="kern-copy" data-sum="d6d06f71daf393056fa4266c0eba8eaca6ebd0f227e6e3fa126fbf5edf249c8b" data-done="0">复制</button></span></div>
+      <div class="kern-row"><span class="kern-arch">arm32-v7a</span><span class="kern-sum" title="SHA-256 45670785e16044231fa1c3369644052e9dfc3938ada09f189feafcd47666f16c">SHA-256 45670785e16044231fa1c3369644052e9dfc3938ada09f189feafcd47666f16c</span><span><a class="kern-dl" href="https://github.com/XTLS/Xray-core/releases/download/v26.11.9/Xray-freebsd-arm32-v7a.zip" rel="nofollow">ZIP · 14.7 MB</a><button class="kern-copy" data-sum="45670785e16044231fa1c3369644052e9dfc3938ada09f189feafcd47666f16c" data-done="0">复制</button></span></div>
+    </div>
+    <div class="kern-panel" role="tabpanel" id="kern-panel-openbsd" aria-labelledby="kern-tab-openbsd" hidden>
+      <div class="kern-row"><span class="kern-arch">64</span><span class="kern-sum" title="SHA-256 c9c6f0bf17f9b85618012b1a5439451ea86b99eb56e327df2a27653b9aea177b">SHA-256 c9c6f0bf17f9b85618012b1a5439451ea86b99eb56e327df2a27653b9aea177b</span><span><a class="kern-dl" href="https://github.com/XTLS/Xray-core/releases/download/v26.11.9/Xray-openbsd-64.zip" rel="nofollow">ZIP · 15.3 MB</a><button class="kern-copy" data-sum="c9c6f0bf17f9b85618012b1a5439451ea86b99eb56e327df2a27653b9aea177b" data-done="0">复制</button></span></div>
+      <div class="kern-row"><span class="kern-arch">32</span><span class="kern-sum" title="SHA-256 e3dd1a3525c741f7c0fe8c0dc98372b9753a05ded59b398d61e9310041287187">SHA-256 e3dd1a3525c741f7c0fe8c0dc98372b9753a05ded59b398d61e9310041287187</span><span><a class="kern-dl" href="https://github.com/XTLS/Xray-core/releases/download/v26.11.9/Xray-openbsd-32.zip" rel="nofollow">ZIP · 14.7 MB</a><button class="kern-copy" data-sum="e3dd1a3525c741f7c0fe8c0dc98372b9753a05ded59b398d61e9310041287187" data-done="0">复制</button></span></div>
+      <div class="kern-row"><span class="kern-arch">arm64-v8a</span><span class="kern-sum" title="SHA-256 b0be613b3f6a9f1afa7ceaa36cd3d5dfb4ecaa31e1f6b3e294ab4c8db111c045">SHA-256 b0be613b3f6a9f1afa7ceaa36cd3d5dfb4ecaa31e1f6b3e294ab4c8db111c045</span><span><a class="kern-dl" href="https://github.com/XTLS/Xray-core/releases/download/v26.11.9/Xray-openbsd-arm64-v8a.zip" rel="nofollow">ZIP · 14.0 MB</a><button class="kern-copy" data-sum="b0be613b3f6a9f1afa7ceaa36cd3d5dfb4ecaa31e1f6b3e294ab4c8db111c045" data-done="0">复制</button></span></div>
+      <div class="kern-row"><span class="kern-arch">arm32-v7a</span><span class="kern-sum" title="SHA-256 369b68b801f5b53058af509bf6f12a90bb268219195a0c104fa2aa192c67c727">SHA-256 369b68b801f5b53058af509bf6f12a90bb268219195a0c104fa2aa192c67c727</span><span><a class="kern-dl" href="https://github.com/XTLS/Xray-core/releases/download/v26.11.9/Xray-openbsd-arm32-v7a.zip" rel="nofollow">ZIP · 14.6 MB</a><button class="kern-copy" data-sum="369b68b801f5b53058af509bf6f12a90bb268219195a0c104fa2aa192c67c727" data-done="0">复制</button></span></div>
+    </div>
+    <p class="sub" style="margin:12px 0 0" data-i18n="kernelVerify">下完对一下 SHA-256 再解压，别用来源不明的同名包顶替。校验值点「复制」即可，与上面每一行一一对应。</p>
+  </div>
 
   <h2 data-i18n="h5note">说明</h2>
   <p class="warn" data-i18n="warn">节点都是公开免费源，不保证稳定。连不上就换一条或等下次刷新，别传敏感数据。</p>
@@ -783,6 +874,14 @@
       cIOS: '（美区，付费），扫码即加',
       cClash: '，导入配置', cCli: '全平台命令行', cSingbox: '，配本仓库 ',
       clientFiles: '仓库里也放好了 Clash / Sing-box 配置，可直接下载导入。',
+      h6kernel: '⑤ 内核下载（Xray-core）',
+      kernelHint: '上表每个节点都是这个内核真实拨号验证的。版本锁死、不自动跟 latest，因为新内核会改判配置合规性，一漂移整轮验证就可能崩。这里直接给官方原始包，不转存、不改名、不重打包。',
+      kernelBuilt: '官方构建', kernelCount: '个平台包', kernelSumOk: '每个包都带官方 SHA-256',
+      kernelSumPartial: '部分包带官方 SHA-256',
+      kernelVerify: '下完对一下 SHA-256 再解压，别用来源不明的同名包顶替。校验值点「复制」即可，与上面每一行一一对应。',
+      kernCopy: '复制', kernCopied: '已复制', kernPending: 'SHA-256 待补',
+      pfWindows: 'Windows', pfWin7: 'Windows 7', pfLinux: 'Linux', pfMacos: 'macOS',
+      pfAndroid: 'Android', pfFreebsd: 'FreeBSD', pfOpenbsd: 'OpenBSD',
       h5note: '说明', warn: '节点都是公开免费源，不保证稳定。连不上就换一条或等下次刷新，别传敏感数据。',
       noteVerify: '节点都真实拨号验证过，不是只看端口通不通',
       noteSkip: 'SS / hy2 / tuic / ssr 无法验证，排在最后',
@@ -818,6 +917,14 @@
       cIOS: ' (US store, paid), scan to add.',
       cClash: '. Import the profile.', cCli: 'CLI, all platforms', cSingbox: '. Use this repo\u2019s ',
       clientFiles: 'Ready-made Clash / Sing-box configs are also in this repo.',
+      h6kernel: '5. Download the core (Xray-core)',
+      kernelHint: 'Every node above was really dialled with this very core. The version is pinned and never follows latest: a new core judges configs differently, and one drift can kill a whole verification round. These are the official original archives — no re-host, no rename, no repack.',
+      kernelBuilt: 'official build', kernelCount: 'platform packages', kernelSumOk: 'every package carries an official SHA-256',
+      kernelSumPartial: 'some packages carry an official SHA-256',
+      kernelVerify: 'Check the SHA-256 before unzipping; do not substitute a same-named archive from an unknown source. Hit "copy" and match it against the row it belongs to.',
+      kernCopy: 'copy', kernCopied: 'copied', kernPending: 'SHA-256 pending',
+      pfWindows: 'Windows', pfWin7: 'Windows 7', pfLinux: 'Linux', pfMacos: 'macOS',
+      pfAndroid: 'Android', pfFreebsd: 'FreeBSD', pfOpenbsd: 'OpenBSD',
       h5note: 'Notes', warn: 'Nodes come from public free sources and are not guaranteed stable. Switch nodes if one fails or wait for a refresh. Do not send sensitive data through them.',
       noteVerify: 'Every node was really dialled, not just port-checked',
       noteSkip: 'SS / hy2 / tuic / ssr cannot be verified; sorted last',
@@ -848,6 +955,8 @@
       b.classList.toggle('on', b.dataset.lang === lang);
     });
     try { localStorage.setItem('fh-lang', lang); } catch (e) {}
+    // 平台名和复制按钮是二次写入的，不走 data-i18n，得单独同步一次
+    if (typeof syncKernel === 'function') syncKernel();
     if (typeof tickFresh === 'function') tickFresh();
   }
 
@@ -855,12 +964,8 @@
     b.onclick = function () { applyLang(b.dataset.lang); };
   });
 
-  var saved = null;
-  try { saved = localStorage.getItem('fh-lang'); } catch (e) {}
-  var initial = saved || ((navigator.language || 'zh').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en');
-  applyLang(initial);
-
-  // 新鲜度条：按发布戳算年龄，静态页也能随真实时间变旧，不是渲染时定死的一句话
+  // 新鲜度条：按发布戳算年龄，静态页也能随真实时间变旧，不是渲染时定死的一句话。
+  // 必须先于首次 applyLang 赋值——applyLang 里会调 tickFresh 读它。
   var FRESH = { ok: 4 * 3600, warn: 8 * 3600 };
   function humanAge(s) {
     if (s < 3600) return Math.max(1, Math.floor(s / 60)) + dict('freshMin');
@@ -892,6 +997,74 @@
     b.onclick = function () { img.src = b.dataset.qr; modal.classList.add('on'); };
   });
   modal.onclick = function () { modal.classList.remove('on'); };
+
+  // 内核区：原生 tab 语义（roving tabindex + 方向键），平台名跟着语言走
+  function syncKernel() {
+    document.querySelectorAll('.kern-tab').forEach(function (t) {
+      var p = t.dataset.platform;
+      var key = 'pf' + p.charAt(0).toUpperCase() + p.slice(1);
+      if (dict(key)) t.textContent = dict(key);
+    });
+    document.querySelectorAll('.kern-copy').forEach(function (b) {
+      b.setAttribute('data-done', b.dataset.done === '1' ? '1' : '0');
+      b.textContent = b.dataset.done === '1' ? dict('kernCopied') : dict('kernCopy');
+    });
+  }
+  function selectTab(tab, focus) {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.kern-tab'));
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      var panel = document.getElementById(t.getAttribute('aria-controls'));
+      if (panel) panel.hidden = !on;
+    });
+    if (focus) tab.focus();
+  }
+  var ktabs = Array.prototype.slice.call(document.querySelectorAll('.kern-tab'));
+  ktabs.forEach(function (t, i) {
+    t.onclick = function () { selectTab(t, false); };
+    t.onkeydown = function (e) {
+      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!d) return;
+      e.preventDefault();
+      selectTab(ktabs[(i + d + ktabs.length) % ktabs.length], true);
+    };
+  });
+  if (ktabs.length) selectTab(ktabs[0], false);
+
+  document.querySelectorAll('.kern-copy').forEach(function (b) {
+    b.onclick = function () {
+      var text = b.dataset.sum || '';
+      var timer = null;
+      var done = function () {
+        b.dataset.done = '1';
+        b.textContent = dict('kernCopied');
+        // 连点会各排一个定时器，不取消的话上一个会提前把后一次的提示抹掉
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          b.dataset.done = '0';
+          b.textContent = dict('kernCopy');
+        }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, done);
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        done();
+      }
+    };
+  });
+  // 全部定义就位后再初始化：applyLang 会同时碰词条、内核 tab 与新鲜度条
+  var saved = null;
+  try { saved = localStorage.getItem('fh-lang'); } catch (e) {}
+  var initial = saved || ((navigator.language || 'zh').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en');
+  applyLang(initial);
 </script>
 </body>
 </html>

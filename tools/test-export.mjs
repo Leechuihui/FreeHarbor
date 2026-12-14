@@ -60,6 +60,18 @@ try {
     },
   ];
   await writeFile(join(work, 'data', 'verified.json'), JSON.stringify(fixture));
+  // 内核区：故意把 macos 放在 windows 前面，验证渲染时按固定平台序重排
+  await writeFile(join(work, 'data', 'kernel.json'), JSON.stringify({
+    tag: 'v0.0.1-test',
+    published: '2026-01-02T03:04:05Z',
+    at: new Date().toISOString(),
+    source: 'https://github.com/XTLS/Xray-core/releases/tag/v0.0.1-test',
+    assets: [
+      { platform: 'macos', arch: 'arm64-v8a', name: 'Xray-macos-arm64-v8a.zip', size: 2097152, sha256: 'b'.repeat(64), url: 'https://example.test/macos-arm64.zip' },
+      { platform: 'linux', arch: '64', name: 'Xray-linux-64.zip', size: 1048576, sha256: 'a'.repeat(64), url: 'https://example.test/linux-64.zip' },
+      { platform: 'windows', arch: '64', name: 'Xray-windows-64.zip', size: 3145728, sha256: 'c'.repeat(64), url: 'https://example.test/win64.zip' },
+    ],
+  }));
   await writeFile(
     join(work, 'data', 'published.json'),
     JSON.stringify({ at: new Date().toISOString(), epoch: Math.floor(Date.now() / 1000) })
@@ -106,13 +118,94 @@ try {
 
   // 新鲜度条：有发布戳时必须渲染出纪元且不隐藏
   check(/id="fresh"[^>]*data-epoch="\d{10,}"/.test(html), '新鲜度条未带上发布戳纪元');
+  // fill() 只是字符串替换：占位符拼错不会报错，只会原样漏到页面上
+  check(!/%%[A-Z_]+%%/.test(html), 'index.html 还有没替换的占位符');
   check(!/id="fresh"[^>]*hidden/.test(html), '有发布戳时新鲜度条不该隐藏');
+
+  // 内核区：有数据时必须按固定平台序出 tab，校验值可复制，只有首个面板可见
+  check(!/id="kernsec"[^>]*hidden/.test(html), '有内核数据时内核区不该隐藏');
+  const tabs = [...html.matchAll(/class="kern-tab"[^>]*data-platform="([^"]+)"/g)].map((m) => m[1]);
+  check(tabs.join(',') === 'windows,linux,macos', `平台序不对：${tabs.join(',')}`);
+  check((html.match(/class="kern-panel" role="tabpanel"/g) || []).length === 3, '面板数应等于平台数');
+  check(html.includes('kern-panel-windows" aria-labelledby="kern-tab-windows">'), '首个面板不该 hidden');
+  check(/kern-panel-linux" aria-labelledby="kern-tab-linux" hidden/.test(html), '非首个面板必须 hidden');
+  check((html.match(/class="kern-copy" data-sum="/g) || []).length === 3, '每个带校验值的包都该有复制按钮');
+  check(html.includes('2.0 MB') && html.includes('3.0 MB'), '包体积未按 MB 渲染');
+  const readmeZh = await readFile(join(work, 'README.zh-CN.md'), 'utf8');
+  check(/kern-chip ok"><b>3<\/b> <span data-i18n="kernelSumOk"/.test(html), '全部包都有校验值时徽章应是成功态且计数为 3');
+  check(readme.includes('Xray-linux-64.zip'), 'README 缺少内核包直链');
+  check(readme.includes('a'.repeat(64)), 'README 缺少 SHA-256 校验值');
+  check(readmeZh.includes('Xray-linux-64.zip'), '中文 README 缺少内核包直链');
+  // 平台名走 data-i18n，中英切换由页面脚本负责，不能在服务端写死
+  check(!/%%KERNEL[A-Z_]*%%/.test(readme), 'README 内核占位符残留');
+  check(!/%%[A-Z_]+%%/.test(readmeZh), 'README.zh-CN.md 还有没替换的占位符');
+  // 标题层级：纯中文 README 的章节本身就是 ##，双语 README 的章节在 ## 中文 / ## English 下用 ###。
+  // 用错层级时 Markdown 不报错，只会把内核段静默缩成「客户端」的子节。
+  check(/^## 内核下载/m.test(readmeZh), '中文 README 的内核标题应为二级');
+  check(/^### 内核下载/m.test(readme), '双语 README 中文段的内核标题应为三级');
+  check(/^### Download the core/m.test(readme), '双语 README 英文段的内核标题应为三级');
+  // 页面里每个 data-i18n 都得中英成对，缺一条切换语言就会露出 key 名
+  const pageTpl = await readFile(join(work, 'tools', '_page.part.html'), 'utf8');
+  const zhAt = pageTpl.indexOf('zh: {');
+  const enAt = pageTpl.indexOf('en: {');
+  check(zhAt > 0 && enAt > zhAt, '找不到中英词条表');
+  const zhDict = pageTpl.slice(zhAt, enAt);
+  const enDict = pageTpl.slice(enAt);
+  const usedKeys = [...html.matchAll(/data-i18n="([^"]+)"/g)].map((m) => m[1]);
+  check(usedKeys.length > 0, '页面没有 data-i18n 词条');
+  for (const key of new Set(usedKeys)) {
+    check(zhDict.includes(key + ':'), `中文词条缺 ${key}`);
+    check(enDict.includes(key + ':'), `英文词条缺 ${key}`);
+  }
+
+  // 单个包缺校验值：标「待补」、不给复制按钮，其余包照常，README 也标「待补」。
+  // 一个包没校验值不该让整区消失，也不该留个点了复制不出东西的按钮。
+  const kernelHole = JSON.parse(await readFile(join(work, 'data', 'kernel.json'), 'utf8'));
+  kernelHole.assets.find((a) => a.platform === 'linux').sha256 = '';
+  await writeFile(join(work, 'data', 'kernel.json'), JSON.stringify(kernelHole));
+  ({ stdout } = await run(process.execPath, [join(work, 'tools', 'export.mjs')], { cwd: work }));
+  const htmlHole = await readFile(join(work, 'index.html'), 'utf8');
+  const readmeHole = await readFile(join(work, 'README.md'), 'utf8');
+  check((htmlHole.match(/data-i18n="kernPending"/g) || []).length === 1, '缺校验值的包应标待补');
+  const holeRows = [...htmlHole.matchAll(/<div class="kern-row">([\s\S]*?)<\/div>/g)]
+    .map((m) => m[1])
+    .filter((r) => r.includes('kernPending'));
+  check(holeRows.length === 1 && !holeRows[0].includes('kern-copy'), '缺校验值的包不该给复制按钮');
+  check((htmlHole.match(/class="kern-copy"/g) || []).length === 2, '其余包仍该有复制按钮');
+  check(readmeHole.includes('待补'), 'README 缺校验值的包应标待补');
+  // 导语不能继续声称「全部带校验值」，中英两份都得跟着降级
+  check(readmeHole.includes('2 / 3'), '中文 README 导语应改成覆盖率');
+  check(!readmeHole.includes('全部带官方 SHA-256'), '中文 README 导语不该还写全部带');
+  const readmeHoleEn = await readFile(join(work, 'README.md'), 'utf8');
+  check(readmeHoleEn.includes('only 2 of 3 carrying'), '英文 README 导语应改成覆盖率');
+  check(!readmeHoleEn.includes('all carrying an official'), '英文 README 导语不该还写 all carrying');
+  check(/<b>2 \/ 3<\/b> <span data-i18n="kernelSumPartial"/.test(htmlHole), '缺校验值时徽章应显示 2 / 3 并降级为部分');
+  check(!/kern-chip ok"><b>3<\/b> <span data-i18n="kernelSumOk"/.test(htmlHole), '缺校验值时不该还显示全带');
 
   // 发布戳缺失（历史仓库 / 首次运行）时必须隐藏，而不是显示「未知」
   await rm(join(work, 'data', 'published.json'));
   ({ stdout } = await run(process.execPath, [join(work, 'tools', 'export.mjs')], { cwd: work }));
   const htmlNoStamp = await readFile(join(work, 'index.html'), 'utf8');
   check(/id="fresh"[^>]*hidden/.test(htmlNoStamp), '无发布戳时新鲜度条应隐藏');
+
+  // 内核数据缺失时整区隐藏，不能留一个空壳标题
+  await rm(join(work, 'data', 'kernel.json'));
+  await writeFile(
+    join(work, 'data', 'published.json'),
+    JSON.stringify({ at: new Date().toISOString(), epoch: Math.floor(Date.now() / 1000) })
+  );
+  ({ stdout } = await run(process.execPath, [join(work, 'tools', 'export.mjs')], { cwd: work }));
+  const htmlNoKernel = await readFile(join(work, 'index.html'), 'utf8');
+  const readmeNoKernel = await readFile(join(work, 'README.md'), 'utf8');
+  check(/id="kernsec"[^>]*hidden/.test(htmlNoKernel), '无内核数据时内核区应隐藏');
+  check(/data-i18n="h6kernel"[^>]*hidden/.test(htmlNoKernel), '无内核数据时内核标题也要隐藏');
+  check((htmlNoKernel.match(/class="kern-tab"/g) || []).length === 0, '无内核数据时不该留 tab');
+  check(!readmeNoKernel.includes('Download the core'), '无内核数据时 README 不该留标题');
+  check(!readmeNoKernel.includes('Xray-linux-64.zip'), '无内核数据时 README 不该留表体');
+  const readmeNoKernelZh = await readFile(join(work, 'README.zh-CN.md'), 'utf8');
+  check(!readmeNoKernelZh.includes('内核下载'), '无内核数据时中文 README 不该留标题');
+  check(!readmeNoKernelZh.includes('Xray-linux-64.zip'), '无内核数据时中文 README 不该留表体');
+  check(!/%%[A-Z_]+%%/.test(readmeNoKernelZh), '无内核数据时中文 README 不该留占位符');
 
   if (fail.length) {
     console.error('失败：');

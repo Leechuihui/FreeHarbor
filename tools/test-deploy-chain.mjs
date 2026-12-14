@@ -79,6 +79,34 @@ need(!/deploy_pages/.test(chainYaml), 'chain.yml 不该再自己部署 pages，�
 need(/\n {2}deploy:/.test(updateYaml), 'update.yml 必须有 deploy job 负责部署');
 need(!/\n {2}workflow_run:/.test(await readFile(join(ROOT, '.github', 'workflows', 'pages.yml'), 'utf8')), 'pages.yml 不该再挂 workflow_run 触发（防递归下不可靠）');
 
+// 内核数据缺了整区会隐藏、不算错；但只要它还在提交里，就必须是能解析的完整 JSON，
+// 半张表会让页面渲染出空 tab。这里把守卫抠出来实跑三种情况。
+const guard = extractRunScript(updateYaml, 'Verify artifacts', 10)
+  .split('\n')
+  .filter((l) => /kernel\.json/.test(l) || /^\s*(if|fi)\b/.test(l))
+  .filter((l) => !/test -s index\.html|published\.json/.test(l))
+  .join('\n');
+need(/JSON\.parse/.test(guard), '产物校验必须校验 data/kernel.json 的 JSON 合法性');
+need(/\[ -s data\/kernel\.json \]/.test(guard), '守卫要先用 -s 判存在，缺失时不能报错');
+need(guard.trim().length > 0, '抠出的内核守卫脚本为空');
+
+const kernWork = await mkdtemp(join(tmpdir(), 'kernel-guard-'));
+try {
+  await mkdir(join(kernWork, 'data'), { recursive: true });
+  const guardPath = join(kernWork, 'guard.sh');
+  await writeFile(guardPath, guard);
+  const bashRun = () => run('bash', [guardPath], { cwd: kernWork }).then(() => 0, (e) => e.code);
+
+  await writeFile(join(kernWork, 'data', 'kernel.json'), '{"assets":[]}');
+  need((await bashRun()) === 0, '合法 kernel.json 应通过产物校验');
+  await writeFile(join(kernWork, 'data', 'kernel.json'), '{"assets":');
+  need((await bashRun()) !== 0, '半截 kernel.json 必须被产物校验拦下');
+  await rm(join(kernWork, 'data', 'kernel.json'));
+  need((await bashRun()) === 0, '缺少 kernel.json 时产物校验应放行');
+} finally {
+  await rm(kernWork, { recursive: true, force: true });
+}
+
 const work = await mkdtemp(join(tmpdir(), 'deploy-chain-'));
 try {
   await mkdir(join(work, 'bin'), { recursive: true });

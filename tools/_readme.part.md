@@ -62,6 +62,7 @@ base64 格式（v2rayN / Shadowrocket 兼容更好）：
 | 桌面 GUI | [Clash Verge Rev](https://github.com/clash-verge-rev/clash-verge-rev/releases/latest) | 导入 [clash.yaml](clients/clash.yaml) |
 | 全平台 CLI | [sing-box](https://github.com/SagerNet/sing-box/releases/latest) | 导入 [singbox.json](clients/singbox.json) |
 
+%%KERNEL_SECTION%%
 ### 当前节点
 
 %%OK_LINE%%
@@ -71,7 +72,7 @@ base64 格式（v2rayN / Shadowrocket 兼容更好）：
 
 ### 工具
 
-五个 Node 脚本，纯标准库 + `qrcode`；教程图由 `tools/guides.py`（Pillow）生成：
+六个 Node 脚本，纯标准库 + `qrcode`；教程图由 `tools/guides.py`（Pillow）生成：
 
 ```bash
 npm install
@@ -79,6 +80,7 @@ node tools/fetch.mjs      # 抓取 tools/sources.txt 里的上游源 → data/ra
 node tools/parse.mjs      # 解析、去重、过滤私网/坏端口 → data/nodes.json
 node tools/probe.mjs      # TCP 探测存活 → data/checked.json
 node tools/verify.mjs     # 经每个节点真实出网 → data/verified.json
+node tools/kernel.mjs     # pinned core version → data/kernel.json (links + SHA-256)
 node tools/export.mjs     # 生成订阅、二维码、客户端配置、页面、README
 python3 tools/guides.py   # 重新生成双语教程图 → assets/
 ```
@@ -142,6 +144,7 @@ Fastest 20 only:
 | Desktop GUI | [Clash Verge Rev](https://github.com/clash-verge-rev/clash-verge-rev/releases/latest) | Import [clash.yaml](clients/clash.yaml) |
 | CLI, all platforms | [sing-box](https://github.com/SagerNet/sing-box/releases/latest) | Import [singbox.json](clients/singbox.json) |
 
+%%KERNEL_SECTION_EN%%
 ### Current nodes
 
 %%OK_LINE_EN%%
@@ -159,6 +162,7 @@ node tools/fetch.mjs      # scrape upstream sources from tools/sources.txt → d
 node tools/parse.mjs      # parse, dedupe, drop private/broken → data/nodes.json
 node tools/probe.mjs      # TCP reachability → data/checked.json
 node tools/verify.mjs     # real egress check per node → data/verified.json
+node tools/kernel.mjs     # pinned core version → data/kernel.json (links + SHA-256)
 node tools/export.mjs     # subscriptions, QR codes, client configs, page, README
 python3 tools/guides.py   # regenerate bilingual guide images → assets/
 ```

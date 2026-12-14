@@ -415,6 +415,151 @@ const rows = nodes.slice(0, QR_N).map(
         </tr>`
 ).join('\n');
 
+// ---------- 内核下载区 ----------
+// 只分发 update.yml 里锁死的那个版本；官方原始包直链，不转存。
+// data/kernel.json 由 kernel.mjs 生成，缺失时整区隐藏，页面不留空壳标题。
+const PF_ORDER = ['windows', 'win7', 'linux', 'macos', 'android', 'freebsd', 'openbsd'];
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const pfKey = (p) => 'pf' + p.charAt(0).toUpperCase() + p.slice(1);
+const mb = (n) => (n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.ceil(n / 1024) + ' KB');
+
+let kernel = null;
+try {
+  kernel = JSON.parse(await readFile(join(ROOT, 'data', 'kernel.json'), 'utf8'));
+} catch {
+  console.error('警告: 没有 data/kernel.json，页面内核区隐藏');
+}
+
+if (kernel && !Array.isArray(kernel.assets)) kernel = null;
+if (kernel && !kernel.assets.length) kernel = null;
+
+// 平台按固定顺序排，架构按包里自带的顺序（服务端已按 ARCHES 排好）
+const kernGroups = [];
+if (kernel) {
+  for (const pf of PF_ORDER) {
+    const list = kernel.assets.filter((a) => a.platform === pf);
+    if (list.length) kernGroups.push([pf, list]);
+  }
+  for (const [pf, list] of Object.entries(
+    kernel.assets.reduce((m, a) => ((m[a.platform] ||= []).push(a), m), {})
+  )) {
+    if (!PF_ORDER.includes(pf)) kernGroups.push([pf, list]);
+  }
+}
+
+const kernTabId = (pf) => 'kern-panel-' + pf.replace(/[^a-z0-9]/gi, '');
+
+const KERNEL_TABS = kernGroups
+  .map(
+    ([pf], i) => `      <button class="kern-tab" role="tab" id="kern-tab-${esc(pf)}" data-platform="${esc(pf)}"` +
+      ` aria-controls="${kernTabId(pf)}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}"` +
+      ` data-i18n="${pfKey(pf)}">${esc(pf)}</button>`
+  )
+  .join('\n');
+
+const KERNEL_PANELS = kernGroups
+  .map(
+    ([pf, list], i) => `    <div class="kern-panel" role="tabpanel" id="${kernTabId(pf)}"` +
+      ` aria-labelledby="kern-tab-${esc(pf)}"${i === 0 ? '' : ' hidden'}>\n` +
+      list
+        .map((a) => {
+          const sum = esc(a.sha256 || '');
+          return `      <div class="kern-row">` +
+            `<span class="kern-arch">${esc(a.arch)}</span>` +
+            `<span class="kern-sum" title="SHA-256 ${sum}">${sum ? 'SHA-256 ' + sum : '<span data-i18n="kernPending">SHA-256 待补</span>'}</span>` +
+            `<span><a class="kern-dl" href="${esc(a.url)}" rel="nofollow">ZIP · ${mb(a.size || 0)}</a>` +
+            (sum ? `<button class="kern-copy" data-sum="${sum}" data-done="0">复制</button>` : '') +
+            `</span></div>`;
+        })
+        .join('\n') +
+      '\n    </div>'
+  )
+  .join('\n');
+
+// README 用一张平表就够：Markdown 里没有 tab，平台名用不翻译的原文。
+// 整段做成占位符——Markdown 没有 hidden，缺数据时要连标题一起消失。
+const KERNEL_ROWS_MD = kernGroups
+  .flatMap(([pf, list]) =>
+    list.map((a) => `| ${esc(pf)} | ${esc(a.arch)} | [${esc(a.name)}](${esc(a.url)}) | \`${esc(a.sha256 || '待补')}\` |`)
+  )
+  .join('\n');
+
+// 「全部带官方 SHA-256」在有个别包缺 .dgst 时就不成立，导语和徽章都得跟着换说法。
+// 无 kernel 数据时整个内核段不渲染，这些值只是占位，不能直接读 kernel.assets。
+const kernTotal = kernel ? kernel.assets.length : 0;
+const sumCount = kernel ? kernel.assets.filter((a) => a.sha256).length : 0;
+const allSum = !!kernel && sumCount === kernTotal;
+const sumClaimZh = allSum ? '全部带官方 SHA-256' : `${sumCount} / ${kernTotal} 个包带官方 SHA-256`;
+const sumClaimEn = allSum
+  ? 'all carrying an official SHA-256'
+  : `only ${sumCount} of ${kernTotal} carrying an official SHA-256`;
+
+// level 是标题的井号数：双语 README 的章节挂在 ## 中文 / ## English 之下，
+// 用 ###；纯中文 README 的章节本身就是 ##，再套 ### 会把内核缩成「客户端」的子节。
+const kernelSectionMd = (level, heading, intro, cols) =>
+  !kernel || !KERNEL_ROWS_MD
+    ? ''
+    : `${'#'.repeat(level)} ${heading}\n\n${intro}\n\n| ${cols} |\n|---|---|---|---|\n${KERNEL_ROWS_MD}\n`;
+
+const KERNEL_SECTION = kernel
+  ? kernelSectionMd(
+      3,
+      `内核下载（Xray-core ${esc(kernel.tag || '')}）`,
+      `本站每个节点都是这个内核真实拨号验证的，版本锁死、不跟 latest。官方原始包直链，${sumClaimZh}，下完先比对再解压。`,
+      '平台 | 架构 | 包 | SHA-256'
+    )
+  : '';
+const KERNEL_SECTION_ZH = kernel
+  ? kernelSectionMd(
+      2,
+      `内核下载（Xray-core ${esc(kernel.tag || '')}）`,
+      `本站每个节点都是这个内核真实拨号验证的，版本锁死、不跟 latest。官方原始包直链，${sumClaimZh}，下完先比对再解压。`,
+      '平台 | 架构 | 包 | SHA-256'
+    )
+  : '';
+const KERNEL_SECTION_EN = kernel
+  ? kernelSectionMd(
+      3,
+      `Download the core (Xray-core ${esc(kernel.tag || '')})`,
+      `Every node here was really dialled with this core. The version is pinned and never follows latest. Official original archives, ${sumClaimEn} — verify before unzipping.`,
+      'Platform | Arch | Package | SHA-256'
+    )
+  : '';
+
+// 徽章跟着实际校验值覆盖情况换状态，不能让页头顶着一句漂亮话、表格里却躺着「待补」。
+const kernelSubs = kernel
+  ? {
+      KERNEL_HIDDEN: '',
+      KERNEL_TAG: esc(kernel.tag || ''),
+      KERNEL_PUB: kernel.published ? esc(kernel.published.slice(0, 10)) : '',
+      KERNEL_COUNT: String(kernTotal),
+      KERNEL_SUM_KEY: allSum ? 'kernelSumOk' : 'kernelSumPartial',
+      KERNEL_SUM_CLASS: allSum ? ' ok' : '',
+      // 徽章里前半截是计数、后半截是词条文案：计数跟着数据走，文案跟着语言走
+      KERNEL_SUM_TEXT: allSum ? `${sumCount}` : `${sumCount} / ${kernTotal}`,
+      KERNEL_SOURCE: esc(kernel.source || ''),
+      KERNEL_TABS,
+      KERNEL_PANELS,
+      KERNEL_SECTION,
+      KERNEL_SECTION_ZH,
+      KERNEL_SECTION_EN,
+    }
+  : {
+      KERNEL_HIDDEN: 'hidden',
+      KERNEL_TAG: '',
+      KERNEL_PUB: '',
+      KERNEL_COUNT: '0',
+      KERNEL_SUM_KEY: 'kernelSumOk',
+      KERNEL_SUM_CLASS: ' ok',
+      KERNEL_SUM_TEXT: '',
+      KERNEL_SOURCE: '',
+      KERNEL_TABS: '',
+      KERNEL_PANELS: '',
+      KERNEL_SECTION: '',
+      KERNEL_SECTION_ZH: '',
+      KERNEL_SECTION_EN: '',
+    };
+
 // ---------- 页面 / README（模板在 tools/_page.part.html 与 tools/_readme*.part.md）----------
 // 部件文件是纯文本 + %%占位符%%，改双语文案直接编辑部件，不用碰本文件。
 const htmlTpl = await readFile(join(ROOT, 'tools', '_page.part.html'), 'utf8');
@@ -449,6 +594,8 @@ const subs = {
     ? '- Verified online: **' + okCount + '**\n- Unverified (unsupported protocol / unreachable / over the quota): **' + skipCount + '**'
     : '- Nodes: **' + okCount + '**',
   PROTO_LINE_EN: protos.map((p) => p + ' ' + nodes.filter((n) => n.proto === p).length).join(' · '),
+  // 内核区的显隐与表体；README 用的是 KERNEL_SECTION* 整段，不占 hidden
+  ...kernelSubs,
 };
 
 function fill(tpl) {
