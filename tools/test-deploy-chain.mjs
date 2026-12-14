@@ -81,13 +81,17 @@ need(!/\n {2}workflow_run:/.test(await readFile(join(ROOT, '.github', 'workflows
 
 // 内核数据缺了整区会隐藏、不算错；但只要它还在提交里，就必须是能解析的完整 JSON，
 // 半张表会让页面渲染出空 tab。这里把守卫抠出来实跑三种情况。
-const guard = extractRunScript(updateYaml, 'Verify artifacts', 10)
-  .split('\n')
-  .filter((l) => /kernel\.json/.test(l) || /^\s*(if|fi)\b/.test(l))
-  .filter((l) => !/test -s index\.html|published\.json/.test(l))
-  .join('\n');
+// 内核与安装包两块在脚本末尾且连续，从内核那条 if 起整段截取：
+// 只按关键字逐行筛会把内层 if 的正文滤掉，留下空 if；直接整段拿也省得跟踪嵌套。
+const guardAll = extractRunScript(updateYaml, 'Verify artifacts', 10);
+const guardLines = guardAll.split('\n');
+const guardStart = guardLines.findIndex((l) => /\[ -s data\/kernel\.json \]/.test(l));
+if (guardStart < 0) throw new Error('产物校验里找不到 kernel.json 守卫，断言失效');
+const guard = guardLines.slice(guardStart).join('\n');
+need(/\[ -s data\/clients\.json \]/.test(guard), '产物校验必须校验 data/clients.json，且先判存在');
 need(/JSON\.parse/.test(guard), '产物校验必须校验 data/kernel.json 的 JSON 合法性');
 need(/\[ -s data\/kernel\.json \]/.test(guard), '守卫要先用 -s 判存在，缺失时不能报错');
+need(/JSON\.parse/.test(guard.split('clients.json')[1] || ''), '产物校验必须校验 data/clients.json 的 JSON 合法性');
 need(guard.trim().length > 0, '抠出的内核守卫脚本为空');
 
 const kernWork = await mkdtemp(join(tmpdir(), 'kernel-guard-'));
@@ -103,6 +107,17 @@ try {
   need((await bashRun()) !== 0, '半截 kernel.json 必须被产物校验拦下');
   await rm(join(kernWork, 'data', 'kernel.json'));
   need((await bashRun()) === 0, '缺少 kernel.json 时产物校验应放行');
+
+  // 安装包表同理，且直链必须是本站 release（上游直链在国内拉不动，回归了就没意义）
+  const goodClients = JSON.stringify({ apps: [{ assets: [{ url: 'https://github.com/o/r/releases/download/clients/x.apk' }] }] });
+  await writeFile(join(kernWork, 'data', 'clients.json'), goodClients);
+  need((await bashRun()) === 0, '合法 clients.json 应通过产物校验');
+  await writeFile(join(kernWork, 'data', 'clients.json'), '{"apps":');
+  need((await bashRun()) !== 0, '半截 clients.json 必须被产物校验拦下');
+  await writeFile(join(kernWork, 'data', 'clients.json'), '{"url":"https://upstream.test/x.apk"}');
+  need((await bashRun()) !== 0, '直链指向上游而非本站 release 时必须拦下');
+  await rm(join(kernWork, 'data', 'clients.json'));
+  need((await bashRun()) === 0, '缺少 clients.json 时产物校验应放行');
 } finally {
   await rm(kernWork, { recursive: true, force: true });
 }

@@ -64,6 +64,20 @@ https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/verified.txt
 | 桌面 GUI | [Clash Verge Rev](https://github.com/clash-verge-rev/clash-verge-rev/releases/latest) | 导入 [clash.yaml](clients/clash.yaml) |
 | 全平台 CLI | [sing-box](https://github.com/SagerNet/sing-box/releases/latest) | 导入 [singbox.json](clients/singbox.json) |
 
+## 客户端安装包
+
+上游在国内经常拉不动，这里全部转存到本仓库的 release，官方原包不改名，全部带 SHA-256。
+
+| 客户端 | 平台 | 包 | SHA-256 |
+|---|---|---|---|
+| v2rayNG | android | [v2rayNG_2.3.15-fdroid_universal.apk](https://github.com/Leechuihui/FreeHarbor/releases/download/clients/v2rayNG_2.3.15-fdroid_universal.apk) | `db42c51aa83f2bb31011adc6118fe9826ab3f395e502c928f00f553a993bbd80` |
+| v2rayN | windows | [v2rayN-windows-64.zip](https://github.com/Leechuihui/FreeHarbor/releases/download/clients/v2rayN-windows-64.zip) | `9b94718c2a214a246b04dec84b9a27f1f0ced8489c2dd25eb80a0fbb806bd13f` |
+| Clash Verge Rev | windows | [Clash.Verge_2.5.10_x64-setup.exe](https://github.com/Leechuihui/FreeHarbor/releases/download/clients/Clash.Verge_2.5.10_x64-setup.exe) | `929da9303b643b80ce309ab29f618e37a5562f515d1fa55ebf5b86c822504450` |
+| Clash Verge Rev | macos | [Clash.Verge_2.5.10_x64.dmg](https://github.com/Leechuihui/FreeHarbor/releases/download/clients/Clash.Verge_2.5.10_x64.dmg) | `b1d6938680f3e411b5961e56591faaa92c95e9676f54ebfdfa98b7eab374023e` |
+| Clash Verge Rev | macos | [Clash.Verge_2.5.10_aarch64.dmg](https://github.com/Leechuihui/FreeHarbor/releases/download/clients/Clash.Verge_2.5.10_aarch64.dmg) | `40d4a7da4543d75f573a5cfcc31543b0b4bf7e02caa122a9ca50654859585839` |
+| Clash Verge Rev | linux | [Clash.Verge_2.5.10_amd64.deb](https://github.com/Leechuihui/FreeHarbor/releases/download/clients/Clash.Verge_2.5.10_amd64.deb) | `add8564811ba4d2305da443288d23a26c5ed19674b676a0bb58b99ec4f7d13cf` |
+
+
 ## 内核下载（Xray-core v26.11.9）
 
 本站每个节点都是这个内核真实拨号验证的，版本锁死、不跟 latest。官方原始包直链，全部带官方 SHA-256，下完先比对再解压。
@@ -108,11 +122,11 @@ https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/verified.txt
 - 未验证（协议不支持 / 连不通 / 超出验证名额）：**0**
 - 最快延迟：**64 ms**
 - 协议分布：vmess 68 · vless 297 · trojan 12
-- 更新时间：2026-12-14 12:53:41 UTC
+- 更新时间：2026-12-14 14:31:10 UTC
 
 ## 工具
 
-六个 Node 脚本，纯标准库 + `qrcode`；教程图由 `tools/guides.py`（Pillow）生成：
+七个 Node 脚本，纯标准库 + `qrcode`；教程图由 `tools/guides.py`（Pillow）生成：
 
 ```bash
 npm install
@@ -121,6 +135,7 @@ node tools/parse.mjs      # 解析、去重、过滤私网/坏端口 → data/no
 node tools/probe.mjs      # TCP 探测存活 → data/checked.json
 node tools/verify.mjs     # 经每个节点真实出网 → data/verified.json
 node tools/kernel.mjs     # 锁死的内核版本 → data/kernel.json（包直链 + SHA-256）
+node tools/clients.mjs    # 各客户端官方安装包镜像到本仓库 release → data/clients.json（直链 + SHA-256）
 node tools/export.mjs     # 生成订阅、二维码、客户端配置、页面、README
 python3 tools/guides.py   # 重新生成双语教程图 → assets/
 ```

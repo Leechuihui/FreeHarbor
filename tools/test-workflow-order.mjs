@@ -37,6 +37,7 @@ const at = {
   verify: lineOf('Verify egress'),
   gate: lineOf('Quality gate'),
   kernel: lineOf('Index kernel'),
+  mirror: lineOf('Mirror clients'),
   stamp: lineOf('Stamp publish time'),
   export: lineOf('Export'),
   check: lineOf('Verify artifacts'),
@@ -53,6 +54,7 @@ need(at.gate < at.stamp, '写发布戳必须在质量闸门之后，否则验不
 need(at.verify < at.stamp, '写发布戳必须在出网验证之后');
 need(at.gate < at.kernel, '内核索引必须在质量闸门之后，闸门不过就别白花请求');
 need(at.kernel < at.export, '内核索引必须在 export 之前，否则页面渲染的是上一轮数据');
+need(at.mirror < at.export, '安装包镜像必须在 export 之前，否则页面渲染的是上一轮数据');
 need(at.kernel < at.stamp, '内核索引必须在写发布戳之前');
 need(at.export < at.check, '产物校验必须在 export 之后');
 need(at.check < at.commit, '产物校验必须在提交之前');

@@ -560,6 +560,116 @@ const kernelSubs = kernel
       KERNEL_SECTION_EN: '',
     };
 
+// ---------- 客户端安装包区 ----------
+// 包已经由 clients.mjs 转存到本仓库自己的 release，页面只读 data/clients.json。
+// 上游在国内拉不动，所以给的是本站直链而不是 github.com/<上游>；
+// 文件仍是官方原包、不改名，校验值逐条列出。数据缺失时整区隐藏。
+const CL_PF_ORDER = ['android', 'windows', 'macos', 'linux'];
+const CL_HINT = {
+  android: { zh: 'APK 直接装，认准 v2rayNG', en: 'side-load the APK (v2rayNG)' },
+  windows: { zh: '装完用「添加订阅」导入', en: 'add the subscription after installing' },
+  macos: { zh: '按芯片选：Apple 芯片选 arm64', en: 'pick by chip: arm64 for Apple silicon' },
+  linux: { zh: 'deb 包，amd64', en: 'deb package, amd64' },
+};
+
+let clients = null;
+try {
+  clients = JSON.parse(await readFile(join(ROOT, 'data', 'clients.json'), 'utf8'));
+} catch {
+  console.error('警告: 没有 data/clients.json，页面安装包区隐藏');
+}
+if (clients && !Array.isArray(clients.apps)) clients = null;
+if (clients) {
+  clients.apps = clients.apps.filter((a) => a && Array.isArray(a.assets));
+  clients.apps = clients.apps.filter((a) => a.assets.length);
+  if (!clients.apps.length) clients = null;
+}
+
+const clRows = clients
+  ? clients.apps.flatMap((a) => a.assets).sort(
+      (x, y) => CL_PF_ORDER.indexOf(x.platform) - CL_PF_ORDER.indexOf(y.platform)
+    )
+  : [];
+const clTotal = clRows.length;
+const clSumCount = clRows.filter((a) => a.sha256).length;
+const clAllSum = !!clients && clSumCount === clTotal;
+
+// App 分组：每个 App 一块，块内按平台固定序
+const CL_APPS = clients
+  ? clients.apps
+      .map((a) => {
+        const rows = [...a.assets]
+          .sort((x, y) => CL_PF_ORDER.indexOf(x.platform) - CL_PF_ORDER.indexOf(y.platform))
+          .map((r) => {
+            const sum = esc(r.sha256 || '');
+            const hint = CL_HINT[r.platform] || { zh: '', en: '' };
+            return `      <div class="cli-row">` +
+              `<span class="cli-pf"><span data-i18n="${esc(pfKey(r.platform))}">${esc(r.platform)}</span>` +
+              (r.arch ? `<span class="cli-hint"> · ${esc(r.arch)}</span>` : '') +
+              (hint.zh ? `<span class="cli-hint" data-hint-zh="${esc(hint.zh)}" data-hint-en="${esc(hint.en)}"> · ${esc(hint.zh)}</span>` : '') +
+              `</span>` +
+              `<span class="cli-sum" title="SHA-256 ${sum}">${sum ? 'SHA-256 ' + sum : '<span data-i18n="cliPending">SHA-256 待补</span>'}</span>` +
+              `<span><a class="cli-dl" href="${esc(r.url)}" rel="nofollow">${r.platform === 'android' ? 'APK' : '<span data-i18n="cliDl">下载</span>'} · ${mb(r.size || 0)}</a>` +
+              (sum ? `<button class="cli-copy" data-sum="${sum}" data-label-key="cliCopy" data-copy-key="cliCopied" data-done="0">复制</button>` : '') +
+              `</span></div>`;
+          })
+          .join('\n');
+        return `    <div class="cli-app">\n` +
+          `      <div class="cli-head"><span class="cli-name">${esc(a.label)}</span>` +
+          `<span class="cli-ver">${esc(a.version || '')}</span>` +
+          `<span class="cli-origin"><a href="${esc(a.upstream || '')}" rel="nofollow" data-i18n="cliOrigin">上游原页</a></span></div>\n` +
+          rows +
+          `\n    </div>`;
+      })
+      .join('\n')
+  : '';
+
+const clientSectionMd = (level, heading, intro, cols) =>
+  !clients || !clTotal
+    ? ''
+    : `${'#'.repeat(level)} ${heading}\n\n${intro}\n\n| ${cols} |\n|---|---|---|---|\n${clients.apps
+        .flatMap((a) => a.assets.map((r) => `| ${esc(a.label)} | ${esc(r.platform)} | [${esc(r.name)}](${esc(r.url)}) | \`${esc(r.sha256 || '待补')}\` |`))
+        .join('\n')}\n`;
+
+const clClaimZh = clAllSum ? '全部带 SHA-256' : `${clSumCount} / ${clTotal} 个包带 SHA-256`;
+const clClaimEn = clAllSum ? 'all carrying a SHA-256' : `only ${clSumCount} of ${clTotal} carrying a SHA-256`;
+
+const CL_SECTION = clients
+  ? clientSectionMd(3, '客户端安装包', `上游在国内经常拉不动，这里全部转存到本仓库的 release，官方原包不改名，${clClaimZh}。`, '客户端 | 平台 | 包 | SHA-256')
+  : '';
+const CL_SECTION_ZH = clients
+  ? clientSectionMd(2, '客户端安装包', `上游在国内经常拉不动，这里全部转存到本仓库的 release，官方原包不改名，${clClaimZh}。`, '客户端 | 平台 | 包 | SHA-256')
+  : '';
+const CL_SECTION_EN = clients
+  ? clientSectionMd(3, 'Client installers', `Upstream is often unreachable from mainland China, so every package is mirrored to this repo's release — official originals, renamed nowhere, ${clClaimEn}.`, 'Client | Platform | Package | SHA-256')
+  : '';
+
+const clientSubs = clients
+  ? {
+      CL_HIDDEN: '',
+      CL_COUNT: String(clTotal),
+      CL_SUM_KEY: clAllSum ? 'cliSumOk' : 'cliSumPartial',
+      CL_SUM_CLASS: clAllSum ? ' ok' : '',
+      CL_SUM_COUNT: clAllSum ? String(clTotal) : `${clSumCount} / ${clTotal}`,
+      CL_RELEASE: esc(clients.release || ''),
+      CL_APPS,
+      CL_SECTION,
+      CL_SECTION_ZH,
+      CL_SECTION_EN,
+    }
+  : {
+      CL_HIDDEN: 'hidden',
+      CL_COUNT: '0',
+      CL_SUM_KEY: 'cliSumOk',
+      CL_SUM_CLASS: ' ok',
+      CL_SUM_COUNT: '0',
+      CL_RELEASE: '',
+      CL_APPS: '',
+      CL_SECTION: '',
+      CL_SECTION_ZH: '',
+      CL_SECTION_EN: '',
+    };
+
 // ---------- 页面 / README（模板在 tools/_page.part.html 与 tools/_readme*.part.md）----------
 // 部件文件是纯文本 + %%占位符%%，改双语文案直接编辑部件，不用碰本文件。
 const htmlTpl = await readFile(join(ROOT, 'tools', '_page.part.html'), 'utf8');
@@ -596,6 +706,7 @@ const subs = {
   PROTO_LINE_EN: protos.map((p) => p + ' ' + nodes.filter((n) => n.proto === p).length).join(' · '),
   // 内核区的显隐与表体；README 用的是 KERNEL_SECTION* 整段，不占 hidden
   ...kernelSubs,
+  ...clientSubs,
 };
 
 function fill(tpl) {

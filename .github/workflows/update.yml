@@ -133,6 +133,18 @@ jobs:
           source tools/retry.sh
           retry 3 15 node tools/kernel.mjs || echo "::warning::内核索引失败，沿用上一份 data/kernel.json"
 
+      # 安装包镜像：上游 release 在国内拉不动，转存到本仓库自己的 release。
+      # 版本没变时整个步骤只发几个 API 请求就退出，不会真下载；
+      # 失败也软处理，沿用上一份 data/clients.json，别让一次抽风打没下载区。
+      - name: Mirror clients
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO_OWNER: ${{ github.repository_owner }}
+          REPO_NAME: ${{ github.event.repository.name }}
+        run: |
+          source tools/retry.sh
+          retry 2 20 node tools/clients.mjs || echo "::warning::安装包镜像失败，沿用上一份 data/clients.json"
+
       # 发布戳必须在 export 之前写：页面渲染时读它，写晚了页面永远显示上一轮。
       # 它跟着产物进同一个提交，export 失败或推送失败都不会留下假时间。
       - name: Stamp publish time
@@ -159,6 +171,13 @@ jobs:
           # 内核数据缺了整区会隐藏、不算错；但既然在，就必须是能解析的完整 JSON
           if [ -s data/kernel.json ]; then
             node -e "JSON.parse(require('fs').readFileSync('data/kernel.json','utf8'))" || { echo '::error::data/kernel.json 不是合法 JSON'; exit 1; }
+          fi
+          # 安装包表同理；顺手挡住「表里有记录但直链不是本站 release」的回归
+          if [ -s data/clients.json ]; then
+            node -e "JSON.parse(require('fs').readFileSync('data/clients.json','utf8'))" || { echo '::error::data/clients.json 不是合法 JSON'; exit 1; }
+            if grep -q '"url"' data/clients.json && ! grep -q '/releases/download/clients/' data/clients.json; then
+              echo '::error::安装包直链没指向本仓库 release'; exit 1
+            fi
           fi
 
       - name: Commit and push

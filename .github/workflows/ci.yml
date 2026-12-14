@@ -42,6 +42,10 @@ jobs:
       - name: Page behavior test
         run: node tools/test-page.mjs
 
+      # 安装包挑选规则：正则松一格就会把 .sig 当安装包传上去，真跑一轮才看得出
+      - name: Client pick test
+        run: node tools/test-clients.mjs
+
       # 步骤顺序错了不会报错，只会静默出错（发布戳写晚 → 页面永远落后一轮）
       - name: Workflow step order test
         run: node tools/test-workflow-order.mjs

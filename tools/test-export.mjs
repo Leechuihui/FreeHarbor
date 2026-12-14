@@ -72,6 +72,29 @@ try {
       { platform: 'windows', arch: '64', name: 'Xray-windows-64.zip', size: 3145728, sha256: 'c'.repeat(64), url: 'https://example.test/win64.zip' },
     ],
   }));
+  await writeFile(join(work, 'data', 'clients.json'), JSON.stringify({
+    at: new Date().toISOString(),
+    release: 'https://github.com/o/r/releases/tag/clients',
+    total: 4,
+    apps: [
+      {
+        id: 'clash-verge', label: 'Clash Verge Rev', version: '2.5.10',
+        upstream: 'https://github.com/clash-verge-rev/clash-verge-rev/releases/tag/v2.5.10',
+        assets: [
+          { platform: 'linux', arch: 'amd64', name: 'Clash.Verge_2.5.10_amd64.deb', size: 103408266, sha256: 'd'.repeat(64), url: 'https://github.com/o/r/releases/download/clients/Clash.Verge_2.5.10_amd64.deb', origin: 'https://up.test/c.deb' },
+          { platform: 'windows', arch: 'x64', name: 'Clash.Verge_2.5.10_x64-setup.exe', size: 60045702, sha256: 'e'.repeat(64), url: 'https://github.com/o/r/releases/download/clients/Clash.Verge_2.5.10_x64-setup.exe', origin: 'https://up.test/c.exe' },
+          { platform: 'macos', arch: 'arm64', name: 'Clash.Verge_2.5.10_aarch64.dmg', size: 80769307, sha256: 'f'.repeat(64), url: 'https://github.com/o/r/releases/download/clients/Clash.Verge_2.5.10_aarch64.dmg', origin: 'https://up.test/c-arm.dmg' },
+        ],
+      },
+      {
+        id: 'v2rayNG', label: 'v2rayNG', version: '2.3.15',
+        upstream: 'https://github.com/2dust/v2rayNG/releases/tag/2.3.15',
+        assets: [
+          { platform: 'android', arch: 'universal', name: 'v2rayNG_2.3.15-fdroid_universal.apk', size: 71869421, sha256: '9'.repeat(64), url: 'https://github.com/o/r/releases/download/clients/v2rayNG_2.3.15-fdroid_universal.apk', origin: 'https://up.test/v.apk' },
+        ],
+      },
+    ],
+  }));
   await writeFile(
     join(work, 'data', 'published.json'),
     JSON.stringify({ at: new Date().toISOString(), epoch: Math.floor(Date.now() / 1000) })
@@ -136,6 +159,24 @@ try {
   check(readme.includes('Xray-linux-64.zip'), 'README 缺少内核包直链');
   check(readme.includes('a'.repeat(64)), 'README 缺少 SHA-256 校验值');
   check(readmeZh.includes('Xray-linux-64.zip'), '中文 README 缺少内核包直链');
+  // 安装包区：直链指向本仓库 release，逐条带 SHA-256，平台按固定序排
+  check(!/id="clisec"[^>]*hidden/.test(html), '有安装包数据时下载区不该隐藏');
+  const clRows = [...html.matchAll(/<div class="cli-row">([\s\S]*?)<\/div>/g)].map((m) => m[1]);
+  check(clRows.length === 4, `安装包行数应为 4，实际 ${clRows.length}`);
+  // 排序作用在 App 块内（块按 clients.json 顺序），块内必须按固定平台序
+  const firstApp = html.slice(html.indexOf('class="cli-app"'), html.indexOf('class="cli-app"', html.indexOf('class="cli-app"') + 1));
+  const clPfs = [...firstApp.matchAll(/class="cli-pf"><span data-i18n="pf([A-Za-z]+)"/g)].map((m) => m[1]);
+  check(clPfs.join(',') === 'Windows,Macos,Linux', `块内平台序不对：${clPfs.join(',')}`);
+  check(clRows.every((r) => r.includes('SHA-256')), '每行都该列出 SHA-256');
+  check((html.match(/class="cli-copy"/g) || []).length === 4, '每个带校验值的包都该有复制按钮');
+  check(html.includes('releases/download/clients/'), '直链应指向本仓库 release');
+  check(html.includes('68.5 MB'), '体积应按 MB 渲染');
+  check(/cli-chip ok"><b>4<\/b> <span data-i18n="cliSumOk"/.test(html), '全部带校验值时覆盖率徽章应为成功态且计数为 4');
+  check(readme.includes('Clash.Verge_2.5.10_amd64.deb'), 'README 缺少安装包直链');
+  check(readme.includes('d'.repeat(64)), 'README 缺少安装包 SHA-256');
+  check(readmeZh.includes('v2rayNG_2.3.15-fdroid_universal.apk'), '中文 README 缺少安装包直链');
+  check(/^### 客户端安装包/m.test(readme), '双语 README 的安装包标题应为三级');
+  check(/^## 客户端安装包/m.test(readmeZh), '中文 README 的安装包标题应为二级');
   // 平台名走 data-i18n，中英切换由页面脚本负责，不能在服务端写死
   check(!/%%KERNEL[A-Z_]*%%/.test(readme), 'README 内核占位符残留');
   check(!/%%[A-Z_]+%%/.test(readmeZh), 'README.zh-CN.md 还有没替换的占位符');
@@ -182,6 +223,16 @@ try {
   check(/<b>2 \/ 3<\/b> <span data-i18n="kernelSumPartial"/.test(htmlHole), '缺校验值时徽章应显示 2 / 3 并降级为部分');
   check(!/kern-chip ok"><b>3<\/b> <span data-i18n="kernelSumOk"/.test(htmlHole), '缺校验值时不该还显示全带');
 
+  // 单个安装包缺校验值：不给出复制不出东西的按钮，覆盖率徽章降级
+  const clHole = JSON.parse(await readFile(join(work, 'data', 'clients.json'), 'utf8'));
+  clHole.apps[1].assets[0].sha256 = '';
+  await writeFile(join(work, 'data', 'clients.json'), JSON.stringify(clHole));
+  await run(process.execPath, [join(work, 'tools', 'export.mjs')], { cwd: work });
+  const htmlClHole = await readFile(join(work, 'index.html'), 'utf8');
+  check((htmlClHole.match(/class="cli-copy"/g) || []).length === 3, '缺校验值的安装包不该给复制按钮');
+  check(/<b>3 \/ 4<\/b> <span data-i18n="cliSumPartial"/.test(htmlClHole), '缺校验值时覆盖率徽章应降级');
+  check(htmlClHole.includes('cliPending'), '缺校验值的安装包应标待补');
+
   // 发布戳缺失（历史仓库 / 首次运行）时必须隐藏，而不是显示「未知」
   await rm(join(work, 'data', 'published.json'));
   ({ stdout } = await run(process.execPath, [join(work, 'tools', 'export.mjs')], { cwd: work }));
@@ -206,6 +257,16 @@ try {
   check(!readmeNoKernelZh.includes('内核下载'), '无内核数据时中文 README 不该留标题');
   check(!readmeNoKernelZh.includes('Xray-linux-64.zip'), '无内核数据时中文 README 不该留表体');
   check(!/%%[A-Z_]+%%/.test(readmeNoKernelZh), '无内核数据时中文 README 不该留占位符');
+
+  // 安装包数据缺失时同样整区隐藏，README 段一起消失
+  await rm(join(work, 'data', 'clients.json'));
+  await run(process.execPath, [join(work, 'tools', 'export.mjs')], { cwd: work });
+  const htmlNoCl = await readFile(join(work, 'index.html'), 'utf8');
+  const readmeNoCl = await readFile(join(work, 'README.md'), 'utf8');
+  check(/id="clisec"[^>]*hidden/.test(htmlNoCl), '无安装包数据时下载区应隐藏');
+  check(!htmlNoCl.includes('class="cli-app"'), '无安装包数据时不该留行');
+  check(!readmeNoCl.includes('Client installers'), '无安装包数据时 README 不该留标题');
+  check(!/%%CL[A-Z_]*%%/.test(htmlNoCl), '无安装包数据时不该留占位符');
 
   if (fail.length) {
     console.error('失败：');

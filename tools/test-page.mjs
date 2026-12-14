@@ -53,6 +53,22 @@ try {
     join(work, 'data', 'kernel.json'),
     JSON.stringify({ tag: 'v0.0.1-test', published: '2026-01-02T03:04:05Z', at: new Date().toISOString(), source: 'https://example.test/rel', assets })
   );
+  // 安装包区夹具：4 个包，正好对上 cli-copy 的期望条数
+  await writeFile(join(work, 'data', 'clients.json'), JSON.stringify({
+    at: new Date().toISOString(),
+    release: 'https://github.com/o/r/releases/tag/clients',
+    total: 4,
+    apps: [{
+      id: 'clash-verge', label: 'Clash Verge Rev', version: '2.5.10',
+      upstream: 'https://github.com/clash-verge-rev/clash-verge-rev/releases/tag/v2.5.10',
+      assets: [
+        { platform: 'windows', arch: 'x64', name: 'c.exe', size: 60045702, sha256: 'e'.repeat(64), url: 'https://example.test/c.exe' },
+        { platform: 'macos', arch: 'arm64', name: 'c-arm.dmg', size: 80769307, sha256: 'f'.repeat(64), url: 'https://example.test/c-arm.dmg' },
+        { platform: 'linux', arch: 'amd64', name: 'c.deb', size: 103408266, sha256: 'd'.repeat(64), url: 'https://example.test/c.deb' },
+        { platform: 'android', arch: 'universal', name: 'v.apk', size: 71869421, sha256: '9'.repeat(64), url: 'https://example.test/v.apk' },
+      ],
+    }],
+  }));
   await writeFile(
     join(work, 'data', 'published.json'),
     JSON.stringify({ at: new Date().toISOString(), epoch: Math.floor(Date.now() / 1000) })
@@ -131,6 +147,30 @@ try {
   btn.dispatchEvent(new Event('click', { bubbles: true }));
   check(btn.textContent === '已复制', '连点后提示应保持已复制');
   check(btn.dataset.done === '1', '连点后仍应是已复制态');
+
+  // 安装包区：复制按钮带自己的词条键，不能错拿内核区的，也不能漏绑
+  const clCopy = [...document.querySelectorAll('.cli-copy')];
+  check(clCopy.length === 4, `安装包复制按钮应为 4 个，实际 ${clCopy.length}`);
+  const clBtn = clCopy[0];
+  check(clBtn.textContent === '复制', `安装包按钮初始应为「复制」，实际 ${clBtn.textContent}`);
+  clBtn.dispatchEvent(new Event('click', { bubbles: true }));
+  check(copied === clBtn.dataset.sum, '安装包复制内容应为该行校验值');
+  check(clBtn.textContent === '已复制', `安装包复制后应为「已复制」，实际 ${clBtn.textContent}`);
+  // 两个区互不串台：内核按钮早先已被点过，仍应是它自己的已复制态
+  check(document.querySelector('.kern-copy').textContent === '已复制', '内核按钮不该被安装包复制影响');
+
+  // 语言切换：下载按钮文字、平台提示、覆盖率徽章都得跟着走
+  en.dispatchEvent(new Event('click', { bubbles: true }));
+  check(clBtn.textContent === 'copied', `英文下安装包按钮应为 copied，实际 ${clBtn.textContent}`);
+  const clHint = document.querySelector('.cli-hint[data-hint-zh]');
+  check(clHint.textContent.includes('side-load'), `英文下平台提示应换英文，实际 ${clHint.textContent}`);
+  const clSum = document.querySelector('.cli-chip.ok span[data-i18n="cliSumOk"]');
+  check(clSum.textContent === 'every package carries an official SHA-256', `英文下覆盖率徽章应切换，实际 ${clSum.textContent}`);
+  const clDl = document.querySelector('.cli-dl span[data-i18n]');
+  check(clDl.textContent === 'download', `英文下下载按钮应为 download，实际 ${clDl.textContent}`);
+  zh.dispatchEvent(new Event('click', { bubbles: true }));
+  check(clHint.textContent.includes('APK 直接装'), '中文下平台提示应切回');
+  check(clSum.textContent === '每个包都带官方 SHA-256', '中文下覆盖率徽章应切回');
 
   if (fail.length) {
     console.error('失败：');

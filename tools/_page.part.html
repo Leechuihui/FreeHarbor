@@ -173,6 +173,36 @@
   .kern-copy { border:1px solid var(--line); background:#11161d; color:var(--dim); border-radius:6px;
                padding:4px 9px; font-size:11px; font-family:inherit; cursor:pointer; margin-left:6px; }
   .kern-copy:hover { color:var(--fg); }
+  .cli-top { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:0 0 14px; }
+  .cli-chip { font-size:12px; padding:3px 10px; border-radius:20px; border:1px solid var(--line);
+              background:#11161d; color:var(--dim); font-family:ui-monospace,monospace; }
+  .cli-chip.ok { border-color:#3fb95055; color:var(--acc); background:#3fb95011; }
+  .cli-chip a { font-family:inherit; }
+  .cli-app { border:1px solid var(--line); border-radius:10px; overflow:hidden; background:#0e131a; margin:0 0 12px; }
+  .cli-head { display:flex; flex-wrap:wrap; gap:8px; align-items:baseline; padding:9px 12px;
+              border-bottom:1px solid var(--line); background:#11161d; }
+  .cli-name { font-size:13px; color:var(--fg); font-weight:600; }
+  .cli-ver { font-family:ui-monospace,monospace; font-size:11px; color:var(--dim); }
+  .cli-origin { font-size:11px; margin-left:auto; }
+  .cli-row { display:grid; grid-template-columns:minmax(96px,1fr) minmax(0,2.4fr) auto;
+             gap:10px; align-items:center; padding:9px 12px; border-bottom:1px solid var(--line); }
+  .cli-row:last-child { border-bottom:0; }
+  .cli-row:hover { background:#141b24; }
+  .cli-pf { font-family:ui-monospace,monospace; font-size:12px; color:var(--fg); }
+  .cli-hint { font-size:11px; color:var(--dim); }
+  .cli-sum { font-family:ui-monospace,monospace; font-size:11px; color:var(--dim);
+             overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .cli-dl { border:1px solid #3fb95055; background:#3fb95015; color:var(--acc); border-radius:6px;
+            padding:4px 11px; font-size:12px; white-space:nowrap; text-decoration:none; }
+  .cli-dl:hover { background:#3fb95026; }
+  .cli-copy { border:1px solid var(--line); background:#11161d; color:var(--dim); border-radius:6px;
+              padding:4px 9px; font-size:11px; font-family:inherit; cursor:pointer; margin-left:6px; }
+  .cli-copy:hover { color:var(--fg); }
+  /* 窄屏：校验值太长，单独占一行，别把下载按钮挤出视口 */
+  @media (max-width: 560px) {
+    .cli-row { grid-template-columns:minmax(0,1fr) auto; row-gap:4px; }
+    .cli-sum { grid-column:1 / -1; order:3; }
+  }
   .guides { display:grid; gap:18px; margin-top:16px; }
   .guide { border:1px solid var(--line); border-radius:12px; overflow:hidden; background:#11161d; }
   .guide img { width:100%; display:block; }
@@ -273,6 +303,16 @@
   </div>
 
   <h2 data-i18n="h4client">④ 客户端下载</h2>
+  <p class="sub" data-i18n="cliHint">装包直接下这里，上游在国内经常拉不动。全部是官方原包转存，不改名、不重打包，每个都附 SHA-256，下完先比对。</p>
+  <div id="clisec" %%CL_HIDDEN%%>
+    <div class="cli-top">
+      <span class="cli-chip ok">%%CL_COUNT%% <span data-i18n="cliCount">个平台安装包</span></span>
+      <span class="cli-chip%%CL_SUM_CLASS%%"><b>%%CL_SUM_COUNT%%</b> <span data-i18n="%%CL_SUM_KEY%%">每个包都带官方 SHA-256</span></span>
+      <span class="cli-chip"><a href="%%CL_RELEASE%%" rel="nofollow" data-i18n="cliRelease">release 页</a></span>
+    </div>
+%%CL_APPS%%
+  </div>
+  <p class="sub" data-i18n="cliUsage">装好之后这样加节点：</p>
   <ul class="steps">
     <li><b>Android</b> — <a href="https://github.com/2dust/v2rayNG/releases/latest">v2rayNG</a><span data-i18n="cAndroid">，加号 → 剪贴板导入</span></li>
     <li><b>Windows</b> — <a href="https://github.com/2dust/v2rayN/releases/latest">v2rayN</a><span data-i18n="cWindows">，订阅设置里添加</span></li>
@@ -340,6 +380,11 @@
       thProto: '协议', thAddr: '地址', thLat: '延迟', thStatus: '状态',
       h3guide: '③ 图文教程', guideHint: '选你的系统，照着点就行。',
       h4client: '④ 客户端下载',
+      cliHint: '装包直接下这里，上游在国内经常拉不动。全部是官方原包转存，不改名、不重打包，每个都附 SHA-256，下完先比对。',
+      cliCount: '个平台安装包', cliSumNote: '每个包都带 SHA-256', cliRelease: 'release 页',
+      cliUsage: '装好之后这样加节点：', cliOrigin: '上游原页', cliPending: 'SHA-256 待补', cliCopy: '复制', cliCopied: '已复制', cliDl: '下载',
+      cliSumOk: '每个包都带官方 SHA-256', cliSumPartial: '个包带官方 SHA-256（其余待补）', cliSecure: '下完对一下 SHA-256 再装。',
+      cliSecure: '下完对一下 SHA-256 再装，别用来源不明的同名包顶替。',
       cAndroid: '，加号 → 剪贴板导入',
       cWindows: '，订阅设置里添加',
       cIOS: '（美区，付费），扫码即加',
@@ -383,6 +428,11 @@
       thProto: 'Protocol', thAddr: 'Address', thLat: 'Latency', thStatus: 'Status',
       h3guide: '3. Step-by-step guides', guideHint: 'Pick your system and follow along.',
       h4client: '4. Download a client',
+      cliHint: 'Grab the installers here: upstream is often unreachable from mainland China. Each one is the official original archive, mirrored as-is and listed with its SHA-256 - verify before installing.',
+      cliCount: 'platform packages', cliSumNote: 'every package carries a SHA-256', cliRelease: 'release page',
+      cliUsage: 'Once installed, add nodes like this:', cliOrigin: 'upstream', cliPending: 'SHA-256 pending', cliCopy: 'copy', cliCopied: 'copied', cliDl: 'download',
+      cliSumOk: 'every package carries an official SHA-256', cliSumPartial: 'packages carry an official SHA-256 (rest pending)', cliSecure: 'Check the SHA-256 before installing.',
+      cliSecure: 'Check the SHA-256 before installing; do not substitute a same-named archive from an unknown source.',
       cAndroid: '. Tap + and import from clipboard.',
       cWindows: '. Add it under Subscription settings.',
       cIOS: ' (US store, paid), scan to add.',
@@ -476,9 +526,16 @@
       var key = 'pf' + p.charAt(0).toUpperCase() + p.slice(1);
       if (dict(key)) t.textContent = dict(key);
     });
-    document.querySelectorAll('.kern-copy').forEach(function (b) {
-      b.setAttribute('data-done', b.dataset.done === '1' ? '1' : '0');
-      b.textContent = b.dataset.done === '1' ? dict('kernCopied') : dict('kernCopy');
+    // syncKernel 是从 applyLang 里调的，拿不到它的入参，语言从文档上读
+    var cur = document.documentElement.lang === 'en' ? 'en' : 'zh';
+    document.querySelectorAll('.cli-hint[data-hint-zh]').forEach(function (h) {
+      h.textContent = ' · ' + (cur === 'en' ? h.dataset.hintEn : h.dataset.hintZh);
+    });
+    [['.kern-copy', 'kernCopied', 'kernCopy'], ['.cli-copy', 'cliCopied', 'cliCopy']].forEach(function (row) {
+      document.querySelectorAll(row[0]).forEach(function (b) {
+        b.setAttribute('data-done', b.dataset.done === '1' ? '1' : '0');
+        b.textContent = b.dataset.done === '1' ? dict(row[1]) : dict(row[2]);
+      });
     });
   }
   function selectTab(tab, focus) {
@@ -504,33 +561,41 @@
   });
   if (ktabs.length) selectTab(ktabs[0], false);
 
-  document.querySelectorAll('.kern-copy').forEach(function (b) {
-    b.onclick = function () {
-      var text = b.dataset.sum || '';
-      var timer = null;
-      var done = function () {
-        b.dataset.done = '1';
-        b.textContent = dict('kernCopied');
-        // 连点会各排一个定时器，不取消的话上一个会提前把后一次的提示抹掉
-        clearTimeout(timer);
-        timer = setTimeout(function () {
-          b.dataset.done = '0';
-          b.textContent = dict('kernCopy');
-        }, 1600);
+  // 校验值复制：内核区和安装包区共用，文案键由按钮自带，免得两处各写一遍
+  function bindCopy(sel) {
+    document.querySelectorAll(sel).forEach(function (b) {
+      b.onclick = function () {
+        var text = b.dataset.sum || '';
+        // 内核按钮没带键，回落默认；安装包按钮各自带上自己的键
+        var labelKey = b.dataset.labelKey || 'kernCopy';
+        var copyKey = b.dataset.copyKey || 'kernCopied';
+        var timer = null;
+        var done = function () {
+          b.dataset.done = '1';
+          b.textContent = dict(copyKey);
+          // 连点会各排一个定时器，不取消的话上一个会提前把后一次的提示抹掉
+          clearTimeout(timer);
+          timer = setTimeout(function () {
+            b.dataset.done = '0';
+            b.textContent = dict(labelKey);
+          }, 1600);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, done);
+        } else {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta);
+          done();
+        }
       };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done, done);
-      } else {
-        var ta = document.createElement('textarea');
-        ta.value = text;
-        document.body.appendChild(ta);
-        ta.select();
-        try { document.execCommand('copy'); } catch (e) {}
-        document.body.removeChild(ta);
-        done();
-      }
-    };
-  });
+    });
+  }
+  bindCopy('.kern-copy');
+  bindCopy('.cli-copy');
   // 全部定义就位后再初始化：applyLang 会同时碰词条、内核 tab 与新鲜度条
   var saved = null;
   try { saved = localStorage.getItem('fh-lang'); } catch (e) {}
