@@ -102,11 +102,11 @@ https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/verified.txt
 
 ### 当前节点
 
-- 已验证出网：**387**
+- 已验证出网：**373**
 - 未验证（协议不支持 / 连不通 / 超出验证名额）：**0**
-- 最快延迟：**74 ms**
-- 协议分布：vmess 68 · vless 306 · trojan 13
-- 更新时间：2026-12-14 11:24:25 UTC
+- 最快延迟：**35 ms**
+- 协议分布：vmess 64 · vless 296 · trojan 13
+- 更新时间：2026-12-14 12:33:08 UTC
 
 ### 工具
 
@@ -222,11 +222,11 @@ Every node here was really dialled with this core. The version is pinned and nev
 
 ### Current nodes
 
-- Verified online: **387**
+- Verified online: **373**
 - Unverified (unsupported protocol / unreachable / over the quota): **0**
-- Fastest latency: **74 ms**
-- By protocol: vmess 68 · vless 306 · trojan 13
-- Updated: 2026-12-14 11:24:25 UTC
+- Fastest latency: **35 ms**
+- By protocol: vmess 64 · vless 296 · trojan 13
+- Updated: 2026-12-14 12:33:08 UTC
 
 ### Tooling
 
