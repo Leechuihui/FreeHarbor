@@ -268,6 +268,13 @@
     padding:18px; text-align:center; max-width:340px;
   }
   #modal img { width:100%; }
+  footer .disclaimer {
+    display: inline-block;
+    margin-top: 6px;
+    opacity: 0.62;
+    line-height: 1.5;
+  }
+
   footer {
     margin-top:64px; color:var(--dim); font-size:11px; letter-spacing:.12em;
     text-transform:uppercase; border-top:1px solid var(--line); padding-top:18px; text-align:center;
@@ -651,6 +658,7 @@
     <span data-i18n="footLeft">解析 / 探测 / 二维码全本地生成 · </span>
     <a href="https://blog.bgcbuilding.com/freeharbor/sub/all.txt" rel="nofollow">订阅全文</a> ·
     <a href="https://github.com/Leechuihui/FreeHarbor" data-i18n="footRepo">仓库源码</a>
+    <br><small class="disclaimer" data-i18n="footNote">本站仅聚合公开来源的订阅链接，不托管、不运营任何代理服务；实际连接由各节点所有者提供。</small>
   </footer>
 </div>
 
@@ -704,7 +712,7 @@
       noteNoVerify: '这轮没跑出网验证，只按 TCP 探测排序，能连不等于能用',
       noteAuto: 'GitHub 每 3 小时自动刷新',
       noteHost: '同一机房最多 2 条',
-      footLeft: '解析 / 探测 / 二维码全本地生成 · ', footRepo: '仓库源码',
+      footLeft: '解析 / 探测 / 二维码全本地生成 · ', footRepo: '仓库源码', footNote: '本站仅聚合公开来源的订阅链接，不托管、不运营任何代理服务；实际连接由各节点所有者提供。',
       modalHint: '用客户端扫码添加', qrBtn: '二维码'
     },
     en: {
@@ -754,7 +762,7 @@
       noteNoVerify: 'No egress check this round; TCP probes only, reachable does not mean usable',
       noteAuto: 'GitHub auto-refreshes every 3 hours',
       noteHost: 'Max 2 nodes per host',
-      footLeft: 'Parsing / probing / QR all generated locally · ', footRepo: 'Source',
+      footLeft: 'Parsing / probing / QR all generated locally · ', footRepo: 'Source', footNote: "This page only aggregates public subscription links. It hosts and operates no proxy service; connections are provided by each node's owner.",
       modalHint: 'Scan with your client to add', qrBtn: 'QR'
     }
   };
