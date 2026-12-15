@@ -155,11 +155,11 @@ https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/verified.txt
 
 ### 节点账簿
 
-- 已验证出网：**399**
+- 已验证出网：**410**
 - 未验证（协议不支持 / 连不通 / 超出验证名额）：**0**
-- 最快延迟：**119 ms**
-- 协议分布：vless 290 · vmess 101 · trojan 8
-- 更新时间：2026-12-15 18:54:47 UTC
+- 最快延迟：**69 ms**
+- 协议分布：vless 306 · vmess 100 · trojan 4
+- 更新时间：2026-12-15 19:07:19 UTC
 
 <img src="assets/brand/divider.svg" width="100%" alt="">
 
@@ -355,11 +355,11 @@ Every node here was really dialled with this core. The version is pinned and nev
 
 ### Current nodes
 
-- Verified online: **399**
+- Verified online: **410**
 - Unverified (unsupported protocol / unreachable / over the quota): **0**
-- Fastest latency: **119 ms**
-- By protocol: vless 290 · vmess 101 · trojan 8
-- Updated: 2026-12-15 18:54:47 UTC
+- Fastest latency: **69 ms**
+- By protocol: vless 306 · vmess 100 · trojan 4
+- Updated: 2026-12-15 19:07:19 UTC
 
 <img src="assets/brand/divider.svg" width="100%" alt="">
 
