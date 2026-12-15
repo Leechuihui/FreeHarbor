@@ -72,10 +72,10 @@ https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/verified.txt
 |---|---|---|---|
 | v2rayNG | android | [v2rayNG_2.3.15-fdroid_universal.apk](https://github.com/Leechuihui/FreeHarbor/releases/download/clients/v2rayNG_2.3.15-fdroid_universal.apk) | `db42c51aa83f2bb31011adc6118fe9826ab3f395e502c928f00f553a993bbd80` |
 | v2rayN | windows | [v2rayN-windows-64.zip](https://github.com/Leechuihui/FreeHarbor/releases/download/clients/v2rayN-windows-64.zip) | `9b94718c2a214a246b04dec84b9a27f1f0ced8489c2dd25eb80a0fbb806bd13f` |
-| Clash Verge Rev | windows | [Clash.Verge_2.5.10_x64-setup.exe](https://github.com/Leechuihui/FreeHarbor/releases/download/clients/Clash.Verge_2.5.10_x64-setup.exe) | `929da9303b643b80ce309ab29f618e37a5562f515d1fa55ebf5b86c822504450` |
-| Clash Verge Rev | macos | [Clash.Verge_2.5.10_x64.dmg](https://github.com/Leechuihui/FreeHarbor/releases/download/clients/Clash.Verge_2.5.10_x64.dmg) | `b1d6938680f3e411b5961e56591faaa92c95e9676f54ebfdfa98b7eab374023e` |
-| Clash Verge Rev | macos | [Clash.Verge_2.5.10_aarch64.dmg](https://github.com/Leechuihui/FreeHarbor/releases/download/clients/Clash.Verge_2.5.10_aarch64.dmg) | `40d4a7da4543d75f573a5cfcc31543b0b4bf7e02caa122a9ca50654859585839` |
-| Clash Verge Rev | linux | [Clash.Verge_2.5.10_amd64.deb](https://github.com/Leechuihui/FreeHarbor/releases/download/clients/Clash.Verge_2.5.10_amd64.deb) | `add8564811ba4d2305da443288d23a26c5ed19674b676a0bb58b99ec4f7d13cf` |
+| Clash Verge Rev | windows | [Clash.Verge_2.6.0_x64-setup.exe](https://github.com/Leechuihui/FreeHarbor/releases/download/clients/Clash.Verge_2.6.0_x64-setup.exe) | `11c0acb973993910d49c85a6f8d3039372f4c88ddb64417005afc056656e93c0` |
+| Clash Verge Rev | macos | [Clash.Verge_2.6.0_x64.dmg](https://github.com/Leechuihui/FreeHarbor/releases/download/clients/Clash.Verge_2.6.0_x64.dmg) | `bae56dc12ee370f5ed1871fe84dc9fba0a77b13edf75aaf367f0b9811baf57b5` |
+| Clash Verge Rev | macos | [Clash.Verge_2.6.0_aarch64.dmg](https://github.com/Leechuihui/FreeHarbor/releases/download/clients/Clash.Verge_2.6.0_aarch64.dmg) | `e0360833025103b036bd9b2f3480290f977046139e97f82926602da943c13bd4` |
+| Clash Verge Rev | linux | [Clash.Verge_2.6.0_amd64.deb](https://github.com/Leechuihui/FreeHarbor/releases/download/clients/Clash.Verge_2.6.0_amd64.deb) | `0b2f77abbb1fd0c4bbf9069b5caa537e43fc78511175da7fbfc6de6de3d46e6d` |
 
 
 ## 内核下载（Xray-core v26.11.9）
@@ -118,11 +118,11 @@ https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/verified.txt
 
 ## 当前节点
 
-- 已验证出网：**370**
+- 已验证出网：**364**
 - 未验证（协议不支持 / 连不通 / 超出验证名额）：**0**
-- 最快延迟：**32 ms**
-- 协议分布：vmess 63 · vless 298 · trojan 9
-- 更新时间：2026-12-15 09:42:15 UTC
+- 最快延迟：**63 ms**
+- 协议分布：vless 275 · vmess 80 · trojan 9
+- 更新时间：2026-12-15 12:53:34 UTC
 
 ## 工具
 
