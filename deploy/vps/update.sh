@@ -44,7 +44,7 @@ if [ ! -x "$BIN/xray" ]; then
   retry 3 10 bash -c "curl -fsSL --retry 3 'https://github.com/XTLS/Xray-core/releases/download/${XRAY_TAG}/Xray-linux-64.zip' -o /tmp/xray.zip && unzip -o /tmp/xray.zip xray -d '$BIN'"
   chmod +x "$BIN/xray"
 fi
-"$BIN/xray" version | head -1
+"$BIN/xray" version >/dev/null 2>&1 || true
 
 if [ ! -d node_modules ] || [ package-lock.json -nt node_modules/.package-lock.json ]; then
   log "installing npm deps"
