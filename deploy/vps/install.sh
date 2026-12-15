@@ -37,12 +37,17 @@ if [ ! -x .bin/xray ]; then
   chmod +x .bin/xray
 fi
 
-npm ci --omit=dev --no-audit --no-fund
-chmod +x deploy/vps/update.sh
+npm ci --no-audit --no-fund  # 含 devDeps：VPS 上要跑 npm test 替代 CI
+chmod +x deploy/vps/update.sh deploy/vps/test.sh
 
 touch /var/log/freeharbor.log
 CRON_LINE="17 */3 * * * /usr/bin/flock -n $ROOT/.cron.lock env DEPLOY_DIR=/var/www/blog/freeharbor $ROOT/deploy/vps/update.sh >> /var/log/freeharbor.log 2>&1"
-( crontab -l 2>/dev/null | grep -v 'freeharbor/deploy/vps/update.sh' || true; echo "$CRON_LINE" ) | crontab -
+( crontab -l 2>/dev/null \
+    | grep -v 'freeharbor/deploy/vps/update.sh' \
+    | grep -v 'freeharbor/deploy/vps/test.sh' || true
+  echo "$CRON_LINE"
+  echo "43 */6 * * * /usr/bin/flock -n $ROOT/.cron-test.lock $ROOT/deploy/vps/test.sh >> /var/log/freeharbor-test.log 2>&1"
+) | crontab -
 
 echo "installed. cron entry:"
 crontab -l | grep freeharbor

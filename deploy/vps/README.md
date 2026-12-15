@@ -40,6 +40,16 @@ Tunables:
 Logs: `/var/log/freeharbor.log`. A failed round leaves the previous data in
 place; the next cron round retries.
 
+## Tests (replaces CI)
+
+```
+43 */6 * * * /usr/bin/flock -n /opt/freeharbor/.cron-test.lock /opt/freeharbor/deploy/vps/test.sh >> /var/log/freeharbor-test.log 2>&1
+```
+
+`test.sh` runs `npm test` (parse / clash / kernel / export / page / clients
+regressions). It performs no outbound dialing, so it is safe to keep on any
+machine.
+
 ## GitHub Actions
 
 Schedules were removed from `update` / `chain` / `self-heal` /
