@@ -8,7 +8,7 @@
 <br>
 
 [![Live Site](https://img.shields.io/badge/LIVE-blog.bgcbuilding.com%2Ffreeharbor-1C2A23?style=flat-square&labelColor=B48C4F)](https://blog.bgcbuilding.com/freeharbor/)
-[![Auto update](https://img.shields.io/badge/AUTO--UPDATE-every_3_hours-1C2A23?style=flat-square&labelColor=B48C4F)](https://github.com/Leechuihui/FreeHarbor/actions)
+[![Auto update](https://img.shields.io/badge/AUTO--UPDATE-every_3_hours-1C2A23?style=flat-square&labelColor=B48C4F)](#刷新节律)
 [![Egress verified](https://img.shields.io/badge/EGRESS-verified_by_xray-1C2A23?style=flat-square&labelColor=B48C4F)](#节点账簿)
 [![License](https://img.shields.io/badge/LICENSE-MIT-1C2A23?style=flat-square&labelColor=B48C4F)](LICENSE)
 
