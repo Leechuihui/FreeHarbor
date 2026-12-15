@@ -18,7 +18,7 @@
 <meta property="og:image" content="https://leechuihui.github.io/FreeHarbor/qr/pages.png">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="FreeHarbor">
-<meta property="og:updated_time" content="2026-12-16 02:42">
+<meta property="og:updated_time" content="2026-12-16 02:53">
 <meta property="og:ttl" content="3600">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="FreeHarbor 自由港 · 永久免费 VPN 节点">
@@ -48,6 +48,16 @@
   img.hero, img.rule, img.quote { display:block; width:100%; height:auto; margin:0; }
   img.rule { margin: 26px 0 18px; opacity:.9; }
   img.quote { margin: 40px 0 0; }
+  img.plate { display:block; width:100%; height:auto; margin: 28px 0 0; }
+  .kicker {
+    margin: 40px 0 0; font-family:var(--sans); font-size:10px; letter-spacing:.28em;
+    text-transform:uppercase; color:var(--dim);
+  }
+  .kicker span {
+    font-family:var(--serif); font-size:13px; letter-spacing:.1em;
+    color:var(--brassDeep); margin-right:10px;
+  }
+  .kicker em { font-style:normal; }
   .topbar { display:flex; justify-content:space-between; align-items:flex-start; gap:18px; }
   h1 {
     font-family: var(--serif); font-weight:400; font-size:clamp(26px,4.4vw,38px);
@@ -60,7 +70,7 @@
   }
   h2 {
     position:relative; font-family:var(--serif); font-weight:400; font-size:22px;
-    letter-spacing:.1em; margin:54px 0 6px; padding:0 0 14px;
+    letter-spacing:.1em; margin:6px 0 6px; padding:0 0 14px;
     border-bottom:1px solid var(--line);
   }
   h2::before {
@@ -299,13 +309,17 @@
     <div><b>41 ms</b><span data-i18n="statFast">最快延迟</span></div>
     <div data-skip-card ><b>0</b><span data-i18n="statSkip">未验证</span></div>
     <div><b>3</b><span data-i18n="statProto">协议类型</span></div>
-    <div><b>2026-12-16 02:42</b><span data-i18n="statTime">更新时间</span></div>
+    <div><b>2026-12-16 02:53</b><span data-i18n="statTime">更新时间</span></div>
   </div>
 
   <div class="fresh" id="fresh" data-epoch="1797350470" >
     <span class="dot"></span><span id="fresh-text">正在读取…</span>
   </div>
 
+  <img class="rule" src="assets/brand/divider.svg" width="2400" height="140" alt="">
+  <img class="plate" src="assets/brand/triptych.svg" width="2000" height="820" alt="每三小时自动刷新 · 真实出网验证 · 中英双语">
+
+  <p class="kicker"><span>Ⅱ</span><em data-i18n="kickFeed">订 阅</em></p>
   <h2 data-i18n="h1sub">① 一键订阅（推荐）</h2>
   <p class="sub" data-i18n="subHint">把下面的地址粘进客户端订阅，节点自动同步。</p>
   <div class="qrgrid">
@@ -337,6 +351,7 @@
   <p style="margin-top:10px"></p>
   <div class="url">https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/best.txt</div>
 
+  <p class="kicker"><span>Ⅲ</span><em data-i18n="kickNodes">节 点</em></p>
   <h2 data-i18n="h2direct">② 直接扫节点（不装订阅）</h2>
   <p class="sub" data-i18n="directHint">按延迟从低到高，扫一条连一条。</p>
   <table>
@@ -825,6 +840,7 @@
     </tbody>
   </table>
 
+  <p class="kicker"><span>Ⅳ</span><em data-i18n="kickGuides">教 程</em></p>
   <h2 data-i18n="h3guide">③ 图文教程</h2>
   <p class="sub" data-i18n="guideHint">选你的系统，照着点就行。</p>
   <div class="guides">
@@ -834,6 +850,7 @@
     <div class="guide"><img class="guide-img" width="1000" height="1250" loading="lazy" decoding="async" data-zh="assets/guide-mac-zh.png" data-en="assets/guide-mac-en.png" src="assets/guide-mac-zh.png" alt="macOS guide"></div>
   </div>
 
+  <p class="kicker"><span>Ⅴ</span><em data-i18n="kickClients">客 户 端</em></p>
   <h2 data-i18n="h4client">④ 客户端下载</h2>
   <p class="sub" data-i18n="cliHint">装包直接下这里，上游在国内经常拉不动。全部是官方原包转存，不改名、不重打包，每个都附 SHA-256，下完先比对。</p>
   <div id="clisec" >
@@ -868,6 +885,7 @@
   </ul>
   <p class="sub" data-i18n="clientFiles">仓库里也放好了 Clash / Sing-box 配置，可直接下载导入。</p>
 
+  <p class="kicker" ><span>Ⅵ</span><em data-i18n="kickCore">内 核</em></p>
   <h2 data-i18n="h6kernel" >⑤ 内核下载（Xray-core）</h2>
   <div id="kernsec" >
     <p class="sub" data-i18n="kernelHint">上表每个节点都是这个内核真实拨号验证的。版本锁死、不自动跟 latest，因为新内核会改判配置合规性，一漂移整轮验证就可能崩。这里直接给官方原始包，不转存、不改名、不重打包。</p>
@@ -935,6 +953,7 @@
     <p class="sub" style="margin:12px 0 0" data-i18n="kernelVerify">下完对一下 SHA-256 再解压，别用来源不明的同名包顶替。校验值点「复制」即可，与上面每一行一一对应。</p>
   </div>
 
+  <p class="kicker"><span>Ⅶ</span><em data-i18n="kickNotes">须 知</em></p>
   <h2 data-i18n="h5note">说明</h2>
   <p class="warn" data-i18n="warn">节点都是公开免费源，不保证稳定。连不上就换一条或等下次刷新，别传敏感数据。</p>
   <ul class="steps">
@@ -960,6 +979,8 @@
   var I18N = {
     zh: {
       badge: '永久免费', brandSub: '自由港 · 免费 VPN 节点',
+      kickFeed: '订 阅', kickNodes: '节 点', kickGuides: '教 程',
+      kickClients: '客 户 端', kickCore: '内 核', kickNotes: '须 知',
       tagline: '免费 VPN 节点 · 每 3 小时自动刷新',
       quickStart: '快速上手',
       step1: '复制下方订阅链接',
@@ -1008,6 +1029,8 @@
     },
     en: {
       badge: 'ALWAYS FREE', brandSub: 'The Free Port · Free VPN nodes',
+      kickFeed: 'THE FEED', kickNodes: 'THE NODES', kickGuides: 'THE GUIDES',
+      kickClients: 'THE CLIENTS', kickCore: 'THE CORE', kickNotes: 'THE FINE PRINT',
       tagline: 'Free VPN nodes · Auto-refreshed every 3 hours',
       quickStart: 'Quick Start',
       step1: 'Copy the subscription link below',
