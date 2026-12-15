@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # 在自有 VPS 上安装 FreeHarbor 的刷新管线（一次性执行）。
-# 前提：git / curl / unzip / node >= 22 / flock 已就绪；已为本机配置可写仓库的 deploy key。
+# 前提：git / curl / unzip / node >= 22 / flock 已就绪；
+# 二选一：GITHUB_TOKEN=... 走 HTTPS，或事先配好可写 deploy key。
 set -euo pipefail
 
 ROOT=${ROOT:-/opt/freeharbor}
@@ -9,6 +10,16 @@ XRAY_TAG=${XRAY_TAG:-v26.11.9}
 
 command -v node >/dev/null || { echo "node >= 22 required"; exit 1; }
 node -e "if (+process.versions.node.split('.')[0] < 22) process.exit(1)" || { echo "node too old"; exit 1; }
+
+if [ -n "${GITHUB_TOKEN:-}" ]; then
+  # 个人账号被风控时 deploy key 可能被拒，退回 HTTPS + token
+  REPO="https://github.com/Leechuihui/FreeHarbor.git"
+  git config --global credential.helper store
+  printf 'https://x-access-token:%s@github.com\n' "$GITHUB_TOKEN" > /root/.git-credentials
+  chmod 600 /root/.git-credentials
+else
+  git config --global url."git@github.com:Leechuihui/FreeHarbor.git".insteadOf "$REPO" 2>/dev/null || true
+fi
 
 if [ ! -d "$ROOT/.git" ]; then
   echo "cloning into $ROOT"

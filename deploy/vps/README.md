@@ -7,12 +7,12 @@ every node through Xray) never happens on GitHub's runners.
 ## One-time setup
 
 ```bash
-# on the VPS, with a deploy key that can push to this repository
-ssh-keygen -t ed25519 -f /root/.ssh/freeharbor_deploy -N ''
-# add /root/.ssh/freeharbor_deploy.pub to the repository as a write-enabled deploy key
-git config --global url."git@github.com:Leechuihui/FreeHarbor.git".insteadOf "https://github.com/Leechuihui/FreeHarbor.git"
-ROOT=/opt/freeharbor deploy/vps/install.sh
+# on the VPS; either a write-enabled deploy key, or a token:
+GITHUB_TOKEN=<token with repo scope> ROOT=/opt/freeharbor deploy/vps/install.sh
 ```
+
+With a token the installer stores it in `/root/.git-credentials` (mode 600)
+and uses HTTPS. A deploy key works too if the account allows it.
 
 `install.sh` clones (or fast-forwards) the repository, installs node
 dependencies, downloads the pinned Xray core into `.bin/`, and adds this cron
