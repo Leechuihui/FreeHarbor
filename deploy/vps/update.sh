@@ -12,7 +12,8 @@ export REPO_OWNER="Leechuihui"
 export REPO_NAME="FreeHarbor"
 # 保守默认：探测规模小、并发低，减少被上游当成扫描的概率
 PROBE_LIMIT="${PROBE_LIMIT:-1500}"
-VERIFY_CONCURRENCY="${VERIFY_CONCURRENCY:-8}"
+VERIFY_CONCURRENCY="${VERIFY_CONCURRENCY:-6}"
+NODE_LIMIT="${NODE_LIMIT:-20}"
 
 log() { printf '[freeharbor %s] %s\n' "$(date -u '+%F %T UTC')" "$*"; }
 
@@ -75,6 +76,18 @@ if ! retry 2 30 env VERIFY_CONCURRENCY="$VERIFY_CONCURRENCY" node tools/verify.m
   log "egress verification failed twice, degraded mode (tcp only)"
 fi
 
+# 全站上限：只保留延迟最低的 NODE_LIMIT 条已出网节点，其余不参与导出
+if [ "${NODE_LIMIT:-0}" -gt 0 ]; then
+  NODE_LIMIT="$NODE_LIMIT" node -e '
+    const fs = require("fs");
+    const p = "data/verified.json";
+    const list = JSON.parse(fs.readFileSync(p, "utf8"));
+    const ok = list.filter((n) => n.verified === "ok").slice(0, +process.env.NODE_LIMIT);
+    fs.writeFileSync(p, JSON.stringify(ok, null, 2));
+    console.log("kept", ok.length, "verified nodes (limit", process.env.NODE_LIMIT + ")");
+  '
+fi
+
 log "quality gate ($MODE)"
 if [ "$MODE" = degraded ]; then
   node tools/quality-gate.mjs --degraded
@@ -92,8 +105,8 @@ test -s index.html
 test -s sub/all.txt
 test -s sub/verified.txt
 test -s clients/clash.yaml
-if [ "$(grep -c . sub/verified.txt || true)" -lt 30 ]; then
-  log "verified.txt has fewer than 30 nodes, refuse to publish"
+if [ "$(grep -c . sub/verified.txt || true)" -lt 10 ]; then
+  log "verified.txt has fewer than 10 nodes, refuse to publish"
   exit 1
 fi
 
