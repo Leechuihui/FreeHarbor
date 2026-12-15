@@ -11,8 +11,8 @@ export PATH="$BIN:$PATH"
 export REPO_OWNER="Leechuihui"
 export REPO_NAME="FreeHarbor"
 # 保守默认：探测规模小、并发低，减少被上游当成扫描的概率
-PROBE_LIMIT="${PROBE_LIMIT:-1500}"
-VERIFY_CONCURRENCY="${VERIFY_CONCURRENCY:-6}"
+PROBE_LIMIT="${PROBE_LIMIT:-300}"
+VERIFY_CONCURRENCY="${VERIFY_CONCURRENCY:-4}"
 NODE_LIMIT="${NODE_LIMIT:-20}"
 
 log() { printf '[freeharbor %s] %s\n' "$(date -u '+%F %T UTC')" "$*"; }
@@ -39,6 +39,7 @@ retry() {
 }
 
 # 随机延迟 0..JITTER 秒，避开固定整点节奏
+JITTER="${JITTER:-1200}"
 if [ "${JITTER:-0}" -gt 0 ]; then
   delay=$(( RANDOM % JITTER ))
   log "jitter sleep ${delay}s"

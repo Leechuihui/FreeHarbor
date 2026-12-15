@@ -32,10 +32,10 @@ Tunables:
 
 | variable | default | meaning |
 |---|---|---|
-| `PROBE_LIMIT` | 1500 | max nodes to TCP-probe per round |
+| `PROBE_LIMIT` | 300 | max nodes to TCP-probe per round |
 | `NODE_LIMIT` | 20 | published nodes, lowest latency wins |
-| `VERIFY_CONCURRENCY` | 6 | parallel egress dials |
-| `JITTER` | 0 | random startup delay in seconds |
+| `VERIFY_CONCURRENCY` | 4 | parallel egress dials |
+| `JITTER` | 1200 | random startup delay in seconds |
 
 Logs: `/var/log/freeharbor.log`. A failed round leaves the previous data in
 place; the next cron round retries.
