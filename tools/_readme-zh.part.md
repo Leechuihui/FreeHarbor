@@ -1,63 +1,95 @@
-[English](README.md) | **简体中文**
+<div align="center">
 
-# 🌊 FreeHarbor 自由港 · 永久免费 VPN 节点订阅
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/hero-dark.svg">
+  <img src="assets/brand/hero-light.svg" width="100%" alt="FreeHarbor 自由港 —— 永久免费、每三小时自动刷新的已验证节点订阅">
+</picture>
 
-[![Live Site](https://img.shields.io/badge/🌐_Live_Site-leechuihui.github.io%2FFreeHarbor-3fb950?style=for-the-badge)](%%PAGES%%)
-[![Auto Update](https://img.shields.io/badge/🔄_Auto_Update-every_3h-58a6ff?style=for-the-badge)](https://github.com/Leechuihui/FreeHarbor/actions)
-[![Verified Nodes](https://img.shields.io/badge/✅_Egress_Verified-xray_core-8b5cf6?style=for-the-badge)](#工具)
-[![License](https://img.shields.io/badge/📄_Use_at_your_own_risk-MIT-yellow?style=for-the-badge)](#说明)
+<br>
 
-**FreeHarbor / The Free Port** — 永久免费、自动更新的 VPN 节点订阅站。抓取公开免费节点，经真实出网验证后按延迟排序，生成订阅与二维码；每 3 小时由 GitHub Actions 自动刷新，零服务器成本。
+[![Live Site](https://img.shields.io/badge/LIVE-leechuihui.github.io%2FFreeHarbor-1C2A23?style=flat-square&labelColor=B48C4F)](%%PAGES%%)
+[![Auto update](https://img.shields.io/badge/AUTO--UPDATE-every_3_hours-1C2A23?style=flat-square&labelColor=B48C4F)](https://github.com/Leechuihui/FreeHarbor/actions)
+[![Egress verified](https://img.shields.io/badge/EGRESS-verified_by_xray-1C2A23?style=flat-square&labelColor=B48C4F)](#节点账簿)
+[![License](https://img.shields.io/badge/LICENSE-MIT-1C2A23?style=flat-square&labelColor=B48C4F)](LICENSE)
 
-> **关键词：** 免费VPN、免费节点、VPN订阅、免费科学上网、翻墙工具、梯子、加速器、代理节点、小火箭、Clash、Xray、v2ray、vless、vmess、trojan、代理、科学上网、翻墙工具、VPN代理、免费VPN节点、永久免费VPN、每日更新VPN、实时更新VPN、3小时更新VPN、全网最低延迟VPN、稳定免费节点。
+[English](README.md) &nbsp;·&nbsp; **简体中文** &nbsp;·&nbsp; [在线页面](%%PAGES%%) &nbsp;·&nbsp; [已验证订阅](%%RAW%%sub/verified.txt)
 
-> **SEO 描述：** FreeHarbor 自由港 — 永久免费的 VPN 节点订阅，每 3 小时自动刷新，扫码即连。已验证出网节点实时排序，按延迟从低到高，零服务器成本。
+</div>
 
-**在线页面：** %%PAGES%%
+<img src="assets/brand/divider.svg" width="100%" alt="">
 
-> 首次使用需在仓库 Settings → Pages 里把 Source 设为 **GitHub Actions**，之后每次刷新会自动发布。
+<p align="center"><sub>Ⅰ &nbsp;·&nbsp; 港 口 简 志</sub></p>
 
-> 页面顶部有一条新鲜度指示，按最近一次成功发布的时刻计算。绿色=新鲜，黄色=开始变旧，红色=偏旧该换客户端配置了。数据超过 8 小时没更新，看门狗会自动补跑并升级成 issue。
+## 港口简志
 
----
+**FreeHarbor / The Free Port** —— 永久免费、自动更新的 VPN 节点订阅港。只做四件事：抓取公开免费节点、逐个真实拨号验证、按延迟排出一张干净的名单、生成订阅与二维码。全程 GitHub Actions，零服务器成本。
+
+<img src="assets/brand/triptych.svg" width="100%" alt="每三小时自动刷新 · 真实出网验证 · 中英双语">
+
+|  |  |
+|:--|:--|
+| **在线页面** | [leechuihui.github.io/FreeHarbor](%%PAGES%%) |
+| **刷新节律** | 每 3 小时，由 GitHub Actions 自动完成 |
+| **出网验证** | 每个节点经 Xray-core 真实拨号后才上榜 |
+| **运行成本** | 零服务器，全靠公开源与公开 CI |
+
+> 首次部署：仓库 Settings → Pages → Source 设为 **GitHub Actions**，此后每次刷新自动发布。
+>
+> 页面顶部有一条新鲜度细线，按最近一次成功发布的时刻计算：绿色=新鲜，黄色=开始变旧，红色=该换客户端配置了。数据超过 8 小时没更新，看门狗会自动补跑并升级成 issue。
+
+> **关键词：** 免费VPN、免费节点、VPN订阅、免费科学上网、翻墙工具、梯子、加速器、代理节点、小火箭、Clash、Xray、v2ray、vless、vmess、trojan、代理、科学上网、VPN代理、免费VPN节点、永久免费VPN、每日更新VPN、实时更新VPN、3小时更新VPN、稳定免费节点。
+
+<img src="assets/brand/divider.svg" width="100%" alt="">
+
+<p align="center"><sub>Ⅱ &nbsp;·&nbsp; 一 键 订 阅</sub></p>
 
 ## 一键订阅
+
+**全部节点 · 明文**
 
 ```
 %%RAW%%sub/all.txt
 ```
 
-base64 格式（v2rayN / Shadowrocket 兼容更好）：
+**全部节点 · Base64**（v2rayN / Shadowrocket 兼容更好）
 
 ```
 %%RAW%%sub/all.base64.txt
 ```
 
-只要最快的一批（前 20 条）：
+**最快 20 条**
 
 ```
 %%RAW%%sub/best.txt
 ```
 
-只要真实验证出网的（推荐，不会有导入即失效的节点）：
+**已验证出网 · 推荐**（不会有导入即失效的节点）
 
 ```
 %%RAW%%sub/verified.txt
 ```
 
-## 使用教程（图文）
+<img src="assets/brand/divider.svg" width="100%" alt="">
 
-| 平台 | 教程 |
-|---|---|
-| Android | ![Android 中文教程](assets/guide-android-zh.png) |
-| iPhone / iPad | ![iOS 中文教程](assets/guide-ios-zh.png) |
-| Windows | ![Windows 中文教程](assets/guide-windows-zh.png) |
-| macOS | ![macOS 中文教程](assets/guide-mac-zh.png) |
+<p align="center"><sub>Ⅲ &nbsp;·&nbsp; 图 文 教 程</sub></p>
+
+## 使用教程
+
+|  |  |
+|:--:|:--:|
+| <img src="assets/guide-android-zh.png" width="420" alt="Android 中文教程"> | <img src="assets/guide-ios-zh.png" width="420" alt="iPhone / iPad 中文教程"> |
+| <sub><b>ANDROID</b> &nbsp;·&nbsp; v2rayNG</sub> | <sub><b>IPHONE / IPAD</b> &nbsp;·&nbsp; Shadowrocket</sub> |
+| <img src="assets/guide-windows-zh.png" width="420" alt="Windows 中文教程"> | <img src="assets/guide-mac-zh.png" width="420" alt="macOS 中文教程"> |
+| <sub><b>WINDOWS</b> &nbsp;·&nbsp; v2rayN</sub> | <sub><b>MACOS</b> &nbsp;·&nbsp; Clash Verge Rev</sub> |
+
+<img src="assets/brand/divider.svg" width="100%" alt="">
+
+<p align="center"><sub>Ⅳ &nbsp;·&nbsp; 客 户 端</sub></p>
 
 ## 客户端
 
-| 平台 | 客户端 | 方式 |
-|---|---|---|
+| 平台 | 客户端 | 接入方式 |
+|:--|:--|:--|
 | Android | [v2rayNG](https://github.com/2dust/v2rayNG/releases/latest) | 扫码 / 订阅 |
 | Windows | [v2rayN](https://github.com/2dust/v2rayN/releases/latest) | 订阅 |
 | iOS / macOS | [Shadowrocket](https://apps.apple.com/app/shadowrocket/id932747118) | 扫码 |
@@ -67,16 +99,25 @@ base64 格式（v2rayN / Shadowrocket 兼容更好）：
 %%CL_SECTION_ZH%%
 
 %%KERNEL_SECTION_ZH%%
-## 当前节点
+
+<img src="assets/brand/divider.svg" width="100%" alt="">
+
+<p align="center"><sub>Ⅴ &nbsp;·&nbsp; 节 点 账 簿</sub></p>
+
+## 节点账簿
 
 %%OK_LINE%%
 - 最快延迟：**%%FASTEST%% ms**
 - 协议分布：%%PROTO_LINE%%
 - 更新时间：%%NOW%% UTC
 
-## 工具
+<img src="assets/brand/divider.svg" width="100%" alt="">
 
-七个 Node 脚本，纯标准库 + `qrcode`；教程图由 `tools/guides.py`（Pillow）生成：
+<p align="center"><sub>Ⅵ &nbsp;·&nbsp; 工 作 台</sub></p>
+
+## 工作台
+
+七个 Node 脚本（纯标准库 + `qrcode`），外加两个 Python 辅助脚本：教程图出自 `tools/guides.py`（Pillow），宣传图出自 `tools/brand.py`（只吐 SVG，不装依赖）。
 
 ```bash
 npm install
@@ -88,33 +129,50 @@ node tools/kernel.mjs     # 锁死的内核版本 → data/kernel.json（包直�
 node tools/clients.mjs    # 各客户端官方安装包镜像到本仓库 release → data/clients.json（直链 + SHA-256）
 node tools/export.mjs     # 生成订阅、二维码、客户端配置、页面、README
 python3 tools/guides.py   # 重新生成双语教程图 → assets/
+python3 tools/brand.py    # 重新生成宣传图 → assets/brand/
 ```
 
 要加自己的源，往 `tools/sources.txt` 追加一行 URL 就行，支持明文列表、base64 订阅、Clash YAML 三种格式。
 
-## 说明
+<img src="assets/brand/divider.svg" width="100%" alt="">
 
-节点来自公开免费源，稳定性不保证。通过验证只代表当下这一刻能出网。别拿它传敏感数据。
+<p align="center"><sub>Ⅶ &nbsp;·&nbsp; 登 船 须 知</sub></p>
+
+## 登船须知
+
+节点来自公开免费源，稳定性不保证。通过验证只代表当下这一刻能出网。**别拿它传敏感数据。**
 
 hysteria2 / tuic / ssr 无法用 xray 验证，Shadowsocks 则是 xray 26 起整个移除，这几类原样保留并排在末尾。
 
-## 🌟 星标历史
+<div align="center">
+<img src="assets/brand/quote.svg" width="92%" alt="港不记舟，只留灯">
+</div>
+
+<p align="center"><sub>Ⅷ &nbsp;·&nbsp; 星 标 与 同 行</sub></p>
+
+## 星标历史
 
 如果这个项目为你节省了时间，欢迎点一个 Star ⭐ —— 这能让更多人找到免费、已验证的节点。
 
 [![Star History Chart](https://api.star-history.com/svg?repos=Leechuihui/FreeHarbor&type=Date)](https://star-history.com/#Leechuihui/FreeHarbor&Date)
 
-## 🔗 相关项目
+## 相关项目
 
-- [v2rayNG](https://github.com/2dust/v2rayNG) · [v2rayN](https://github.com/2dust/v2rayN) — 本站订阅所测试使用的客户端
-- [sing-box](https://github.com/SagerNet/sing-box) — 通用代理平台
-- [Xray-core](https://github.com/XTLS/Xray-core) — 出网验证背后的验证引擎
+- [v2rayNG](https://github.com/2dust/v2rayNG) · [v2rayN](https://github.com/2dust/v2rayN) —— 本站订阅所测试使用的客户端
+- [sing-box](https://github.com/SagerNet/sing-box) —— 通用代理平台
+- [Xray-core](https://github.com/XTLS/Xray-core) —— 出网验证背后的验证引擎
 
----
+## 订阅更新（RSS）
 
-### 订阅更新（RSS）
+**已验证订阅：** %%PAGES%%sub/verified.txt
 
-**中文订阅：** https://leechuihui.github.io/FreeHarbor/sub/verified.txt  
-**英文订阅：** https://leechuihui.github.io/FreeHarbor/sub/verified.txt
+[订阅源全文（含未验证）](%%PAGES%%sub/all.txt) · [RSS feed](%%PAGES%%sub/all.txt)
 
-[订阅源全文（含未验证）](https://leechuihui.github.io/FreeHarbor/sub/all.txt) · [RSS feed](https://leechuihui.github.io/FreeHarbor/sub/all.txt)
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/footer-dark.svg">
+  <img src="assets/brand/footer-light.svg" width="100%" alt="愿风常顺，愿网常通">
+</picture>
+
+</div>

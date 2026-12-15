@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 1200" width="2400" height="1200" role="img" aria-label="FreeHarbor 自由港">
+<defs>
+  <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#18241D"/>
+    <stop offset="0.6" stop-color="#18241D"/>
+    <stop offset="1" stop-color="#0B120E"/>
+  </linearGradient>
+  <radialGradient id="sunGlow" cx="0.5" cy="0.5" r="0.5">
+    <stop offset="0" stop-color="#C9A96F" stop-opacity="0.55"/>
+    <stop offset="0.55" stop-color="#C9A96F" stop-opacity="0.16"/>
+    <stop offset="1" stop-color="#C9A96F" stop-opacity="0"/>
+  </radialGradient>
+  <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="7" result="n"/><feColorMatrix in="n" type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer></filter>
+</defs>
+<rect width="2400" height="1200" fill="url(#paper)"/>
+<rect width="2400" height="1200" filter="url(#grain)" opacity="1"/>
+
+<!-- 右上角罗盘环 -->
+<g opacity="0.22" fill="none" stroke="#C9A96F" stroke-width="1.2">
+  <circle cx="2200" cy="120" r="430"/>
+  <circle cx="2200" cy="120" r="378"/>
+  <circle cx="2200" cy="120" r="300" stroke-dasharray="1 9"/>
+</g>
+
+<circle cx="1200" cy="1010" r="300" fill="url(#sunGlow)" opacity="0.3"/><path d="M 1200 1004 L 1206 1010 L 1200 1016 L 1194 1010 Z" fill="#C9A96F" opacity="0.9"/>
+<line x1="130" y1="1010" x2="2270" y2="1010" stroke="#F2E9D8" stroke-width="1" opacity="0.28"/>
+<path d="M 130 1032 C 520 1022.0, 860 1044.0, 1200 1032 S 1880 1020.0, 2270 1032" fill="none" stroke="#F2E9D8" stroke-width="1" opacity="0.160"/><path d="M 130 1056 C 520 1056.0, 860 1058.0, 1200 1056 S 1880 1054.0, 2270 1056" fill="none" stroke="#F2E9D8" stroke-width="1" opacity="0.136"/><path d="M 130 1080 C 520 1070.0, 860 1092.0, 1200 1080 S 1880 1068.0, 2270 1080" fill="none" stroke="#F2E9D8" stroke-width="1" opacity="0.112"/><path d="M 130 1104 C 520 1104.0, 860 1106.0, 1200 1104 S 1880 1102.0, 2270 1104" fill="none" stroke="#F2E9D8" stroke-width="1" opacity="0.088"/><path d="M 130 1128 C 520 1118.0, 860 1140.0, 1200 1128 S 1880 1116.0, 2270 1128" fill="none" stroke="#F2E9D8" stroke-width="1" opacity="0.064"/>
+
+<g><path d="M 303 1010 L 315 674 L 345 674 L 357 1010 Z" fill="none" stroke="#F2E9D8" stroke-width="2.4"/><path d="M 322 1010 L 322 968 Q 330 956 338 968 L 338 1010 Z" fill="none" stroke="#F2E9D8" stroke-width="1.6" opacity="0.7"/><line x1="305.4" y1="942.8" x2="354.6" y2="942.8" stroke="#C9A96F" stroke-width="1.4" opacity="0.85"/><line x1="307.8" y1="875.6" x2="352.2" y2="875.6" stroke="#C9A96F" stroke-width="1.4" opacity="0.85"/><line x1="310.2" y1="808.4" x2="349.8" y2="808.4" stroke="#C9A96F" stroke-width="1.4" opacity="0.85"/><line x1="312.6" y1="741.2" x2="347.4" y2="741.2" stroke="#C9A96F" stroke-width="1.4" opacity="0.85"/><line x1="298" y1="674" x2="362" y2="674" stroke="#F2E9D8" stroke-width="2.4"/><line x1="298" y1="674" x2="298" y2="688" stroke="#F2E9D8" stroke-width="1.6"/><line x1="362" y1="674" x2="362" y2="688" stroke="#F2E9D8" stroke-width="1.6"/><line x1="298" y1="688" x2="362" y2="688" stroke="#F2E9D8" stroke-width="1.6"/><rect x="313" y="636" width="34" height="38" fill="none" stroke="#F2E9D8" stroke-width="2.2"/><line x1="325" y1="636" x2="325" y2="674" stroke="#F2E9D8" stroke-width="1" opacity="0.6"/><line x1="335" y1="636" x2="335" y2="674" stroke="#F2E9D8" stroke-width="1" opacity="0.6"/><circle cx="330" cy="655" r="4.5" fill="#C9A96F"/><path d="M 306 636 L 330 604 L 354 636 Z" fill="none" stroke="#F2E9D8" stroke-width="2.2"/><line x1="330" y1="604" x2="330" y2="590" stroke="#F2E9D8" stroke-width="1.6"/><line x1="330" y1="1020" x2="330" y2="1068" stroke="#F2E9D8" stroke-width="1" stroke-dasharray="3 7" opacity="0.35"/><line x1="303" y1="1080" x2="357" y2="1080" stroke="#F2E9D8" stroke-width="1" opacity="0.18"/></g>
+<g><path d="M 1760 1010 Q 1790 1025 1820 1010 Z" fill="none" stroke="#F2E9D8" stroke-width="2"/><line x1="1790" y1="1008" x2="1790" y2="914" stroke="#F2E9D8" stroke-width="1.8"/><path d="M 1792 918 L 1792 996 L 1824 996 Z" fill="none" stroke="#F2E9D8" stroke-width="1.6"/><path d="M 1788 926 L 1788 996 L 1764 996 Z" fill="none" stroke="#F2E9D8" stroke-width="1.6"/><line x1="1790" y1="914" x2="1802" y2="906" stroke="#C9A96F" stroke-width="1.6"/><line x1="1772" y1="1022" x2="1808" y2="1022" stroke="#C9A96F" stroke-width="1" opacity="0.5"/></g>
+
+<text x="1200" y="208" font-family="'Avenir Next', Avenir, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="25" font-weight="400" letter-spacing="15" fill="#C9A96F" text-anchor="middle">THE FREE PORT · ESTABLISHED MMXXVI</text>
+<text x="1200" y="442" font-family="Didot, 'Bodoni 72', 'Playfair Display', Georgia, 'Times New Roman', serif" font-size="200" font-weight="400" letter-spacing="22" fill="#F2E9D8" text-anchor="middle">FREEHARBOR</text>
+<g opacity="0.8" stroke="#C9A96F" stroke-width="1"><line x1="990" y1="520" x2="1174" y2="520"/><line x1="1226" y1="520" x2="1410" y2="520"/><circle cx="990" cy="520" r="1.6" fill="#C9A96F" stroke="none"/><circle cx="1410" cy="520" r="1.6" fill="#C9A96F" stroke="none"/></g><path d="M 1200 513 L 1207 520 L 1200 527 L 1193 520 Z" fill="#C9A96F" opacity="0.8"/><path d="M 1200 517 L 1203 520 L 1200 523 L 1197 520 Z" fill="none" stroke="#C9A96F" stroke-width="1.0" opacity="0.8"/>
+<text x="1200" y="620" font-family="'Songti SC', 'STSong', 'Noto Serif CJK SC', 'Source Han Serif SC', 'SimSun', serif" font-size="52" font-weight="400" letter-spacing="8" fill="#F2E9D8" text-anchor="middle">自由港 · 永久免费的节点订阅</text>
+<text x="1200" y="694" font-family="Didot, 'Bodoni 72', 'Playfair Display', Georgia, 'Times New Roman', serif" font-size="34" font-weight="400" font-style="italic" letter-spacing="0.5" fill="#BFB6A1" text-anchor="middle">A quietly self-refreshing harbour of verified nodes.</text>
+<text x="1200" y="764" font-family="'Songti SC', 'STSong', 'Noto Serif CJK SC', 'Source Han Serif SC', 'SimSun', serif" font-size="23" font-weight="400" letter-spacing="3" fill="#BFB6A1" text-anchor="middle">每三小时自动刷新 · 真实出网验证 · 按延迟排序 · 零服务器成本</text>
+<text x="800" y="862" font-family="'Avenir Next', Avenir, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="22" font-weight="400" letter-spacing="6" fill="#BFB6A1" text-anchor="middle">EVERY THREE HOURS</text><text x="1200" y="862" font-family="'Avenir Next', Avenir, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="22" font-weight="400" letter-spacing="6" fill="#BFB6A1" text-anchor="middle">REAL EGRESS CHECKS</text><text x="1610" y="862" font-family="'Avenir Next', Avenir, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="22" font-weight="400" letter-spacing="6" fill="#BFB6A1" text-anchor="middle">ZERO SERVER COST</text><line x1="1002" y1="838" x2="1002" y2="872" stroke="#C9A96F" stroke-width="1" opacity="0.5"/><line x1="1408" y1="838" x2="1408" y2="872" stroke="#C9A96F" stroke-width="1" opacity="0.5"/>
+
+<rect x="64" y="64" width="2272" height="1072" fill="none" stroke="#C9A96F" stroke-width="1.6" opacity="0.55"/><rect x="92" y="92" width="2216" height="1016" fill="none" stroke="#C9A96F" stroke-width="1" opacity="0.24750000000000003"/><path d="M 64 59 L 69 64 L 64 69 L 59 64 Z" fill="#C9A96F" opacity="0.55"/><path d="M 2336 59 L 2341 64 L 2336 69 L 2331 64 Z" fill="#C9A96F" opacity="0.55"/><path d="M 64 1131 L 69 1136 L 64 1141 L 59 1136 Z" fill="#C9A96F" opacity="0.55"/><path d="M 2336 1131 L 2341 1136 L 2336 1141 L 2331 1136 Z" fill="#C9A96F" opacity="0.55"/>
+</svg>
