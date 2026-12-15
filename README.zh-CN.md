@@ -7,12 +7,12 @@
 
 <br>
 
-[![Live Site](https://img.shields.io/badge/LIVE-leechuihui.github.io%2FFreeHarbor-1C2A23?style=flat-square&labelColor=B48C4F)](https://leechuihui.github.io/FreeHarbor/)
+[![Live Site](https://img.shields.io/badge/LIVE-blog.bgcbuilding.com%2Ffreeharbor-1C2A23?style=flat-square&labelColor=B48C4F)](https://blog.bgcbuilding.com/freeharbor/)
 [![Auto update](https://img.shields.io/badge/AUTO--UPDATE-every_3_hours-1C2A23?style=flat-square&labelColor=B48C4F)](https://github.com/Leechuihui/FreeHarbor/actions)
 [![Egress verified](https://img.shields.io/badge/EGRESS-verified_by_xray-1C2A23?style=flat-square&labelColor=B48C4F)](#节点账簿)
 [![License](https://img.shields.io/badge/LICENSE-MIT-1C2A23?style=flat-square&labelColor=B48C4F)](LICENSE)
 
-[English](README.md) &nbsp;·&nbsp; **简体中文** &nbsp;·&nbsp; [在线页面](https://leechuihui.github.io/FreeHarbor/) &nbsp;·&nbsp; [已验证订阅](https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/verified.txt)
+[English](README.md) &nbsp;·&nbsp; **简体中文** &nbsp;·&nbsp; [在线页面](https://blog.bgcbuilding.com/freeharbor/) &nbsp;·&nbsp; [已验证订阅](https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/verified.txt)
 
 </div>
 
@@ -28,7 +28,7 @@
 
 |  |  |
 |:--|:--|
-| **在线页面** | [leechuihui.github.io/FreeHarbor](https://leechuihui.github.io/FreeHarbor/) |
+| **在线页面** | [blog.bgcbuilding.com/freeharbor](https://blog.bgcbuilding.com/freeharbor/) |
 | **刷新节律** | 每 3 小时，由自有 VPS 的 cron 自动完成 |
 | **出网验证** | 每个节点经 Xray-core 真实拨号后才上榜 |
 | **运行成本** | 一台自有 VPS + 公开源，无额外服务支出 |
@@ -212,9 +212,9 @@ hysteria2 / tuic / ssr 无法用 xray 验证，Shadowsocks 则是 xray 26 起整
 
 ## 订阅更新（RSS）
 
-**已验证订阅：** https://leechuihui.github.io/FreeHarbor/sub/verified.txt
+**已验证订阅：** https://blog.bgcbuilding.com/freeharbor/sub/verified.txt
 
-[订阅源全文（含未验证）](https://leechuihui.github.io/FreeHarbor/sub/all.txt) · [RSS feed](https://leechuihui.github.io/FreeHarbor/sub/all.txt)
+[订阅源全文（含未验证）](https://blog.bgcbuilding.com/freeharbor/sub/all.txt) · [RSS feed](https://blog.bgcbuilding.com/freeharbor/sub/all.txt)
 
 <div align="center">
 

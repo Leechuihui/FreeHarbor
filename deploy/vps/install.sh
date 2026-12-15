@@ -41,7 +41,7 @@ npm ci --omit=dev --no-audit --no-fund
 chmod +x deploy/vps/update.sh
 
 touch /var/log/freeharbor.log
-CRON_LINE="17 */3 * * * /usr/bin/flock -n $ROOT/.cron.lock $ROOT/deploy/vps/update.sh >> /var/log/freeharbor.log 2>&1"
+CRON_LINE="17 */3 * * * /usr/bin/flock -n $ROOT/.cron.lock env DEPLOY_DIR=/var/www/blog/freeharbor $ROOT/deploy/vps/update.sh >> /var/log/freeharbor.log 2>&1"
 ( crontab -l 2>/dev/null | grep -v 'freeharbor/deploy/vps/update.sh' || true; echo "$CRON_LINE" ) | crontab -
 
 echo "installed. cron entry:"

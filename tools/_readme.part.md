@@ -7,7 +7,7 @@
 
 <br>
 
-[![Live Site](https://img.shields.io/badge/LIVE-leechuihui.github.io%2FFreeHarbor-1C2A23?style=flat-square&labelColor=B48C4F)](%%PAGES%%)
+[![Live Site](https://img.shields.io/badge/LIVE-blog.bgcbuilding.com%2Ffreeharbor-1C2A23?style=flat-square&labelColor=B48C4F)](%%PAGES%%)
 [![Auto update](https://img.shields.io/badge/AUTO--UPDATE-every_3_hours-1C2A23?style=flat-square&labelColor=B48C4F)](https://github.com/Leechuihui/FreeHarbor/actions)
 [![Egress verified](https://img.shields.io/badge/EGRESS-verified_by_xray-1C2A23?style=flat-square&labelColor=B48C4F)](#节点账簿)
 [![License](https://img.shields.io/badge/LICENSE-MIT-1C2A23?style=flat-square&labelColor=B48C4F)](LICENSE)
@@ -30,7 +30,7 @@
 
 |  |  |
 |:--|:--|
-| **在线页面** | [leechuihui.github.io/FreeHarbor](%%PAGES%%) |
+| **在线页面** | [blog.bgcbuilding.com/freeharbor](%%PAGES%%) |
 | **刷新节律** | 每 3 小时，由自有 VPS 的 cron 自动完成 |
 | **出网验证** | 每个节点经 Xray-core 真实拨号后才上榜 |
 | **运行成本** | 一台自有 VPS + 公开源，无额外服务支出 |
@@ -178,7 +178,7 @@ hysteria2 / tuic / ssr 无法用 xray 验证，Shadowsocks 则是 xray 26 起整
 
 |  |  |
 |:--|:--|
-| **Live page** | [leechuihui.github.io/FreeHarbor](%%PAGES%%) |
+| **Live page** | [blog.bgcbuilding.com/freeharbor](%%PAGES%%) |
 | **Cadence** | every 3 hours, by cron on our own VPS |
 | **Egress check** | every node is dialled through Xray-core before it may board |
 | **Cost** | one small VPS, public sources, no extra services |

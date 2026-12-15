@@ -26,7 +26,7 @@ import { usernameOf } from './util.mjs';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OWNER = process.env.REPO_OWNER || 'Leechuihui';
 const REPO = process.env.REPO_NAME || 'FreeHarbor';
-const PAGES = `https://${OWNER.toLowerCase()}.github.io/${REPO}/`;
+const PAGES = process.env.PAGES_URL || 'https://blog.bgcbuilding.com/freeharbor/';
 const RAW = `https://raw.githubusercontent.com/${OWNER}/${REPO}/main/`;
 
 const TOP_N = 200;

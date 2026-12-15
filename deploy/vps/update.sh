@@ -88,6 +88,14 @@ if [ "$(grep -c . sub/verified.txt || true)" -lt 30 ]; then
   exit 1
 fi
 
+# 静态站点同步到 nginx 目录（GitHub Actions 停用期间由本站直接发布）
+if [ -n "${DEPLOY_DIR:-}" ]; then
+  mkdir -p "$DEPLOY_DIR"
+  rsync -a --delete index.html "$DEPLOY_DIR"/
+  rsync -a --delete assets qr sub clients "$DEPLOY_DIR"/
+  log "site synced to $DEPLOY_DIR"
+fi
+
 git add -A
 if git diff --cached --quiet; then
   log "no changes"
