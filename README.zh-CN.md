@@ -155,11 +155,11 @@ https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/verified.txt
 
 ## 节点账簿
 
-- 已验证出网：**403**
+- 已验证出网：**399**
 - 未验证（协议不支持 / 连不通 / 超出验证名额）：**0**
-- 最快延迟：**41 ms**
-- 协议分布：vmess 100 · vless 294 · trojan 9
-- 更新时间：2026-12-15 16:01:11 UTC
+- 最快延迟：**119 ms**
+- 协议分布：vless 290 · vmess 101 · trojan 8
+- 更新时间：2026-12-15 18:54:47 UTC
 
 <img src="assets/brand/divider.svg" width="100%" alt="">
 
