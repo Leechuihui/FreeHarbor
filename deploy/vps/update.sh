@@ -10,6 +10,9 @@ mkdir -p "$BIN"
 export PATH="$BIN:$PATH"
 export REPO_OWNER="Leechuihui"
 export REPO_NAME="FreeHarbor"
+# 保守默认：探测规模小、并发低，减少被上游当成扫描的概率
+PROBE_LIMIT="${PROBE_LIMIT:-1500}"
+VERIFY_CONCURRENCY="${VERIFY_CONCURRENCY:-8}"
 
 log() { printf '[freeharbor %s] %s\n' "$(date -u '+%F %T UTC')" "$*"; }
 
@@ -34,6 +37,12 @@ retry() {
   done
 }
 
+# 随机延迟 0..JITTER 秒，避开固定整点节奏
+if [ "${JITTER:-0}" -gt 0 ]; then
+  delay=$(( RANDOM % JITTER ))
+  log "jitter sleep ${delay}s"
+  sleep "$delay"
+fi
 log "start"
 git pull --rebase --autostash -q origin main || log "pull failed, continuing with local tree"
 
@@ -56,12 +65,12 @@ retry 3 20 node tools/fetch.mjs
 node tools/parse.mjs
 
 log "probe"
-retry 3 20 node tools/probe.mjs --limit="${PROBE_LIMIT:-6000}"
+retry 3 20 node tools/probe.mjs --limit="$PROBE_LIMIT"
 
 log "verify egress"
 rm -f data/verified.json
 MODE=verified
-if ! retry 2 30 env VERIFY_CONCURRENCY="${VERIFY_CONCURRENCY:-24}" node tools/verify.mjs; then
+if ! retry 2 30 env VERIFY_CONCURRENCY="$VERIFY_CONCURRENCY" node tools/verify.mjs; then
   MODE=degraded
   log "egress verification failed twice, degraded mode (tcp only)"
 fi
