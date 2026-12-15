@@ -35,8 +35,6 @@
 | **出网验证** | 每个节点经 Xray-core 真实拨号后才上榜 |
 | **运行成本** | 零服务器，全靠公开源与公开 CI |
 
-> 首次部署：仓库 Settings → Pages → Source 设为 **GitHub Actions**，此后每次刷新自动发布。
->
 > 页面顶部有一条新鲜度细线，按最近一次成功发布的时刻计算：绿色=新鲜，黄色=开始变旧，红色=该换客户端配置了。数据超过 8 小时没更新，看门狗会自动补跑并升级成 issue。
 
 <img src="assets/brand/divider.svg" width="100%" alt="">
@@ -235,8 +233,6 @@ hysteria2 / tuic / ssr 无法用 xray 验证，Shadowsocks 则是 xray 26 起整
 | **Egress check** | every node is dialled through Xray-core before it may board |
 | **Cost** | zero servers, public sources and public CI |
 
-> First time only: set Settings → Pages → Source to **GitHub Actions**. Every later refresh publishes itself.
->
 > The thin freshness bar at the top of the page follows the last successful publish: green = fresh, amber = ageing, red = time to re-import. If the data goes eight hours without an update, a watchdog re-runs the pipeline and escalates to an issue.
 
 <img src="assets/brand/divider.svg" width="100%" alt="">
