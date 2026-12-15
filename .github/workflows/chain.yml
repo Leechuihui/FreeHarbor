@@ -17,9 +17,6 @@ name: chain
 # self-heal 触发的 update 也都能部署到（这些路径同样不触发 workflow_run）。
 # gh workflow run 本身可靠（能创建运行），不可靠的只是「完成后自动触发下一个」。
 on:
-  schedule:
-    # 低频兜底：接力断了把链条拉回来。低频整点在这里才是能落地的形态。
-    - cron: '41 */6 * * *'
   workflow_dispatch:
     inputs:
       target_age_seconds:

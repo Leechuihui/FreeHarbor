@@ -1,0 +1,126 @@
+#!/usr/bin/env bash
+# FreeHarbor 刷新一轮：抓取 → 解析 → 探测 → 真实出网验证 → 质量闸 → 导出 → 推送。
+# 由 cron 每 3 小时调用（见 install.sh），flock 防止两轮重叠。
+set -euo pipefail
+
+cd "$(dirname "$0")/../.."
+ROOT=$PWD
+BIN="$ROOT/.bin"
+mkdir -p "$BIN"
+export PATH="$BIN:$PATH"
+export REPO_OWNER="Leechuihui"
+export REPO_NAME="FreeHarbor"
+
+log() { printf '[freeharbor %s] %s\n' "$(date -u '+%F %T UTC')" "$*"; }
+
+# 上一轮万一没跑完，本轮直接跳过，记忆留给下一班
+exec 9>"$ROOT/.update.lock"
+if ! flock -n 9; then
+  log "another round is still running, skip"
+  exit 0
+fi
+
+retry() {
+  local tries=$1 delay=$2
+  shift 2
+  local i=1
+  until "$@"; do
+    if [ "$i" -ge "$tries" ]; then
+      return 1
+    fi
+    log "retry $i/$tries in ${delay}s: $*"
+    sleep "$delay"
+    i=$((i + 1))
+  done
+}
+
+log "start"
+git pull --rebase --autostash -q origin main || log "pull failed, continuing with local tree"
+
+# 内核锁版本：与 update.yml 保持同一个 tag，避免配置类别漂移
+XRAY_TAG="v26.11.9"
+if [ ! -x "$BIN/xray" ]; then
+  log "installing xray $XRAY_TAG"
+  retry 3 10 bash -c "curl -fsSL --retry 3 'https://github.com/XTLS/Xray-core/releases/download/${XRAY_TAG}/Xray-linux-64.zip' -o /tmp/xray.zip && unzip -o /tmp/xray.zip xray -d '$BIN'"
+  chmod +x "$BIN/xray"
+fi
+"$BIN/xray" version | head -1
+
+if [ ! -d node_modules ] || [ package-lock.json -nt node_modules/.package-lock.json ]; then
+  log "installing npm deps"
+  npm ci --omit=dev --no-audit --no-fund
+fi
+
+log "fetch"
+retry 3 20 node tools/fetch.mjs
+node tools/parse.mjs
+
+log "probe"
+retry 3 20 node tools/probe.mjs --limit="${PROBE_LIMIT:-6000}"
+
+log "verify egress"
+rm -f data/verified.json
+MODE=verified
+if ! retry 2 30 env VERIFY_CONCURRENCY="${VERIFY_CONCURRENCY:-24}" node tools/verify.mjs; then
+  MODE=degraded
+  log "egress verification failed twice, degraded mode (tcp only)"
+fi
+
+log "quality gate ($MODE)"
+if [ "$MODE" = degraded ]; then
+  node tools/quality-gate.mjs --degraded
+else
+  node tools/quality-gate.mjs
+fi
+
+retry 3 15 node tools/kernel.mjs || log "kernel index failed, keeping previous data/kernel.json"
+
+node tools/stamp.mjs
+node tools/export.mjs
+
+# 产物兜底校验：导出链路静默截断也要挡住
+test -s index.html
+test -s sub/all.txt
+test -s sub/verified.txt
+test -s clients/clash.yaml
+if [ "$(grep -c . sub/verified.txt || true)" -lt 30 ]; then
+  log "verified.txt has fewer than 30 nodes, refuse to publish"
+  exit 1
+fi
+
+git add -A
+if git diff --cached --quiet; then
+  log "no changes"
+else
+  git -c user.name='FreeHarbor VPS' -c user.email='freeharbor-vps@users.noreply.github.com' \
+    commit -q -m "chore: refresh nodes $(date -u '+%Y-%m-%d %H:%M UTC')"
+  pushed=0
+  for i in 1 2 3; do
+    if git push -q origin HEAD:main; then
+      log "pushed (attempt $i)"
+      pushed=1
+      break
+    fi
+    log "push failed (attempt $i), rebasing"
+    if ! git pull --rebase --autostash -X theirs -q origin main; then
+      git rebase --abort 2>/dev/null || true
+    fi
+    sleep $((i * 10))
+  done
+  [ "$pushed" -eq 1 ] || { log "push failed three times"; exit 1; }
+fi
+
+# 基线等数据真上线后再记；退化模式不记，免得把正常水位拉低
+if [ "$MODE" = verified ]; then
+  node tools/quality-gate.mjs --save
+  git add data/baseline.json
+  if git diff --cached --quiet; then
+    log "baseline unchanged"
+  else
+    git -c user.name='FreeHarbor VPS' -c user.email='freeharbor-vps@users.noreply.github.com' \
+      commit -q -m "chore: record verified baseline $(date -u '+%Y-%m-%d %H:%M UTC')"
+    git push -q origin HEAD:main || log "baseline push failed, data already live"
+  fi
+fi
+
+log "done"

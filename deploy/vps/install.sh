@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# 在自有 VPS 上安装 FreeHarbor 的刷新管线（一次性执行）。
+# 前提：git / curl / unzip / node >= 22 / flock 已就绪；已为本机配置可写仓库的 deploy key。
+set -euo pipefail
+
+ROOT=${ROOT:-/opt/freeharbor}
+REPO=${REPO:-git@github.com:Leechuihui/FreeHarbor.git}
+XRAY_TAG=${XRAY_TAG:-v26.11.9}
+
+command -v node >/dev/null || { echo "node >= 22 required"; exit 1; }
+node -e "if (+process.versions.node.split('.')[0] < 22) process.exit(1)" || { echo "node too old"; exit 1; }
+
+if [ ! -d "$ROOT/.git" ]; then
+  echo "cloning into $ROOT"
+  git clone "$REPO" "$ROOT"
+fi
+
+cd "$ROOT"
+git remote set-url origin "$REPO"
+git pull --rebase --autostash -q origin main || true
+
+mkdir -p .bin
+if [ ! -x .bin/xray ]; then
+  curl -fsSL --retry 3 "https://github.com/XTLS/Xray-core/releases/download/${XRAY_TAG}/Xray-linux-64.zip" -o /tmp/xray.zip
+  unzip -o /tmp/xray.zip xray -d .bin
+  chmod +x .bin/xray
+fi
+
+npm ci --omit=dev --no-audit --no-fund
+chmod +x deploy/vps/update.sh
+
+touch /var/log/freeharbor.log
+CRON_LINE="17 */3 * * * /usr/bin/flock -n $ROOT/.cron.lock $ROOT/deploy/vps/update.sh >> /var/log/freeharbor.log 2>&1"
+( crontab -l 2>/dev/null | grep -v 'freeharbor/deploy/vps/update.sh' || true; echo "$CRON_LINE" ) | crontab -
+
+echo "installed. cron entry:"
+crontab -l | grep freeharbor
+echo "manual test: $ROOT/deploy/vps/update.sh"

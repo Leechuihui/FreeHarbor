@@ -24,18 +24,18 @@
 
 ### 港口简志
 
-**FreeHarbor / The Free Port** —— 永久免费、自动更新的 VPN 节点订阅港。只做四件事：抓取公开免费节点、逐个真实拨号验证、按延迟排出一张干净的名单、生成订阅与二维码。全程 GitHub Actions，零服务器成本。
+**FreeHarbor / The Free Port** —— 永久免费、自动更新的 VPN 节点订阅港。只做四件事：抓取公开免费节点、逐个真实拨号验证、按延迟排出一张干净的名单、生成订阅与二维码。整条流水线跑在一台自有 VPS 的 cron 上。
 
 <img src="assets/brand/triptych.svg" width="100%" alt="每三小时自动刷新 · 真实出网验证 · 中英双语">
 
 |  |  |
 |:--|:--|
 | **在线页面** | [leechuihui.github.io/FreeHarbor](https://leechuihui.github.io/FreeHarbor/) |
-| **刷新节律** | 每 3 小时，由 GitHub Actions 自动完成 |
+| **刷新节律** | 每 3 小时，由自有 VPS 的 cron 自动完成 |
 | **出网验证** | 每个节点经 Xray-core 真实拨号后才上榜 |
-| **运行成本** | 零服务器，全靠公开源与公开 CI |
+| **运行成本** | 一台自有 VPS + 公开源，无额外服务支出 |
 
-> 页面顶部有一条新鲜度细线，按最近一次成功发布的时刻计算：绿色=新鲜，黄色=开始变旧，红色=该换客户端配置了。数据超过 8 小时没更新，看门狗会自动补跑并升级成 issue。
+> 页面顶部有一条新鲜度细线，按最近一次成功发布的时刻计算：绿色=新鲜，黄色=开始变旧，红色=该换客户端配置了。数据超过 8 小时没更新，细线会停在红色，提醒该更新接入配置了。
 
 <img src="assets/brand/divider.svg" width="100%" alt="">
 
@@ -224,16 +224,16 @@ hysteria2 / tuic / ssr 无法用 xray 验证，Shadowsocks 则是 xray 26 起整
 
 ### The port
 
-**FreeHarbor / The Free Port** — a permanently free, auto-updating VPN node subscription harbour. It does four things: scrape public free nodes, dial each one for real, keep a clean list sorted by latency, and publish subscriptions plus QR codes. GitHub Actions runs the whole thing every three hours at zero server cost.
+**FreeHarbor / The Free Port** — a permanently free, auto-updating VPN node subscription harbour. It does four things: scrape public free nodes, dial each one for real, keep a clean list sorted by latency, and publish subscriptions plus QR codes. A cron job on our own VPS runs the whole thing every three hours.
 
 |  |  |
 |:--|:--|
 | **Live page** | [leechuihui.github.io/FreeHarbor](https://leechuihui.github.io/FreeHarbor/) |
-| **Cadence** | every 3 hours, by GitHub Actions |
+| **Cadence** | every 3 hours, by cron on our own VPS |
 | **Egress check** | every node is dialled through Xray-core before it may board |
-| **Cost** | zero servers, public sources and public CI |
+| **Cost** | one small VPS, public sources, no extra services |
 
-> The thin freshness bar at the top of the page follows the last successful publish: green = fresh, amber = ageing, red = time to re-import. If the data goes eight hours without an update, a watchdog re-runs the pipeline and escalates to an issue.
+> The thin freshness bar at the top of the page follows the last successful publish: green = fresh, amber = ageing, red = time to re-import. If the data goes eight hours without an update, the freshness bar stays red to remind you to refresh your client config.
 
 <img src="assets/brand/divider.svg" width="100%" alt="">
 

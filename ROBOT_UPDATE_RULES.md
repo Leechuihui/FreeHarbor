@@ -4,21 +4,24 @@ This document describes the automated update rules for the FreeHarbor project.
 
 ## Update Schedule
 
-The project is automatically updated every 3 hours using GitHub Actions:
+A cron job on our own VPS refreshes the project every three hours:
 
-- Main workflow: `.github/workflows/update.yml`
-- Scheduled trigger: Every hour at :07 and :37 (to avoid congestion at :00)
-- Actual update frequency: Approximately every 3-3.5 hours due to GitHub cron limitations
+- Runner: `deploy/vps/update.sh` on a single VPS, driven by cron
+- Schedule: `17 */3 * * *` (three-hourly, offset from the hour)
+- Concurrency: guarded by `flock`, so a slow round never overlaps the next
+- Logs: `/var/log/freeharbor.log`
+
+GitHub Actions no longer performs network egress. The repository only stores
+results; the pipeline that scrapes and dials nodes runs on the VPS.
 
 ## Freshness Monitoring
 
-A watchdog system ensures updates happen even if the main schedule fails:
+The freshness bar at the top of the page follows the last successful publish:
 
-- Watchdog workflow: `.github/workflows/stale-watchdog.yml`
-- Check interval: Every hour at :47
-- Thresholds:
-  - Normal update window: 3.5 hours maximum between updates
-  - Escalation threshold: 8 hours (opens issue if exceeded)
+- Normal window: under 3.5 hours between updates
+- Stale reminder: the bar stays red past 8 hours
+- Failed rounds are logged and skipped by the quality gate, so a bad round
+  never overwrites the previous good data
 
 ## Update Process
 
@@ -66,12 +69,10 @@ A watchdog system ensures updates happen even if the main schedule fails:
 
 ## Failure Handling
 
-Automatic recovery mechanisms:
-
-- Self-healing workflow: `.github/workflows/self-heal.yml`
-- Retries failed updates up to 3 times
-- Opens GitHub issues for persistent failures
-- Automatically closes issues when service recovers
+- `deploy/vps/update.sh` retries the fetch/probe stages with backoff
+- The quality gate refuses to publish results that are too thin
+- Every round is logged to `/var/log/freeharbor.log`; a failed round leaves
+  the previous data in place and the next cron round tries again
 
 ## Adding New Sources
 
