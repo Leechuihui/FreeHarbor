@@ -34,6 +34,7 @@
 | **刷新节律** | 每 3 小时，由自有 VPS 的 cron 自动完成 |
 | **出网验证** | 每个节点经 Xray-core 真实拨号后才上榜 |
 | **运行成本** | 一台自有 VPS + 公开源，无额外服务支出 |
+| **发布规模** | 每轮只保留延迟最低的 **20 条**已出网节点 |
 
 > 页面顶部有一条新鲜度细线，按最近一次成功发布的时刻计算：绿色=新鲜，黄色=开始变旧，红色=该换客户端配置了。数据超过 8 小时没更新，细线会停在红色，提醒该更新接入配置了。
 
@@ -182,6 +183,7 @@ hysteria2 / tuic / ssr 无法用 xray 验证，Shadowsocks 则是 xray 26 起整
 | **Cadence** | every 3 hours, by cron on our own VPS |
 | **Egress check** | every node is dialled through Xray-core before it may board |
 | **Cost** | one small VPS, public sources, no extra services |
+| **Pool** | only the **20** lowest-latency verified nodes are published |
 
 > The thin freshness bar at the top of the page follows the last successful publish: green = fresh, amber = ageing, red = time to re-import. If the data goes eight hours without an update, the freshness bar stays red to remind you to refresh your client config.
 
