@@ -50,6 +50,27 @@ for (const arr of bySrc.values()) {
 }
 const queues = [...bySrc.values()].filter((a) => a.length);
 const sample = [];
+
+// 新加坡候选优先探测：免费源里 SG 节点数量少、又分散在多个源里，
+// 纯轮询很容易一条都抽不到（18783 条抽 300 个，162 个 SG 只中 4 个）。
+// 这里先把所有名字/URI 带新加坡标记的节点挑出来直接进样本，
+// 给它们一次公平的验证机会（通不通由 TCP 探测和Xray验证说了算）。
+const SG_PAT = /(singapore|新加坡|sg-|-sg|_sg|🇸🇬|\bsg\b)/i;
+const isSgNode = (n) =>
+  SG_PAT.test(String(n.name || '')) ||
+  SG_PAT.test(String((n.raw || n.uri || '').slice(0, 200)));
+const sgSeen = new Set();
+let sgCount = 0;
+for (const n of nodes) {
+  if (sample.length >= LIMIT) break;
+  if (!isSgNode(n)) continue;
+  if (sgSeen.has(n.id) || picked.has(n.id)) continue;
+  sgSeen.add(n.id);
+  picked.add(n.id);
+  sample.push(n);
+  sgCount++;
+}
+if (sgCount) console.error(`新加坡优先进样本: ${sgCount} 条`);
 // 一个节点现在可能挂在多个源的队列里，必须按 id 去重，否则同一节点
 // 会被反复取到，白烧探测名额、还让 LIMIT 提前被重复项填满。
 const picked = new Set();
