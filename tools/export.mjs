@@ -5,7 +5,7 @@
  * 产出：
  *   sub/all.txt          明文订阅（全部存活节点，按延迟排序）
  *   sub/all.base64.txt   base64 订阅（v2rayN / Shadowrocket 通用导入格式）
- *   sub/best.txt         最快 20 条
+ *   sub/best.txt         最快 40 条
  *   sub/<proto>.txt      按协议拆分
  *   qr/*.png             每条节点一个二维码 + 订阅总码 + 单节点聚合页用码
  *   clients/clash.yaml   Clash / Mihomo 配置
@@ -126,7 +126,7 @@ await writeFile(
   join(ROOT, 'sub', 'all.base64.txt'),
   Buffer.from(allTxt).toString('base64') + '\n'
 );
-await writeFile(join(ROOT, 'sub', 'best.txt'), nodes.slice(0, 20).map((n) => n.uri).join('\n') + '\n');
+await writeFile(join(ROOT, 'sub', 'best.txt'), nodes.slice(0, 40).map((n) => n.uri).join('\n') + '\n');
 
 // 只含真实验证出网的节点：客户端导入这个，不会拿到「未验证」的垫底填充
 const okUris = nodes.filter((n) => n.verified === 'ok').map((n) => n.uri);
