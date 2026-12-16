@@ -53,6 +53,18 @@ const need = (ok, msg) => {
 
 need(at.token < at.kernel, '令牌必须在 kernel.mjs 之前 source，否则匿名配额一轮就跑干');
 need(at.token < at.clients, '令牌必须在 clients.mjs 之前 source，否则镜像上传必 403');
+
+// 令牌文件可能还没落盘（install.sh 只在首次安装时跑，VPS 不会自动重跑它），
+// 所以 update.sh 必须能从 origin 的 HTTPS 凭据里自举，否则升级上来的机器
+// 永远只有匿名配额。自举也必须发生在 source 之前。
+const tokens = lines.filter((l) => l.includes('.gh-token'));
+need(tokens.length >= 2, 'update.sh 应同时支持读取已有令牌与从 origin 自举');
+need(
+  lines.some((l) => l.includes('git remote get-url origin')),
+  'update.sh 应从 origin remote 自举令牌'
+);
+const bootstrapIdx = lines.findIndex((l) => l.includes('git remote get-url origin'));
+need(bootstrapIdx < at.token, '令牌自举必须在 source 之前');
 need(at.gate < at.kernel, '内核索引必须在质量闸门之后，闸门不过就别白花请求');
 need(at.kernel < at.export, '内核索引必须在 export 之前，否则页面渲染的是上一轮数据');
 need(at.clients < at.export, '安装包镜像必须在 export 之前，否则页面渲染的是上一轮数据');

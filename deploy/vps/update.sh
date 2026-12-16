@@ -12,6 +12,20 @@ export REPO_OWNER="Leechuihui"
 export REPO_NAME="FreeHarbor"
 # install.sh 落的令牌：clients.mjs / kernel.mjs 走 api.github.com 必须认证，
 # 否则一轮就撞上 60 次/时的匿名配额，安装包镜像静默失败、沿用旧数据。
+# 令牌可能还没落盘（install.sh 只在首次安装时跑，VPS 不会自动重跑它）：
+# 那就从 origin 的 HTTPS 凭据里取一次并补写。origin 形如
+# https://<user>:<token>@github.com/<owner>/<repo>.git
+if [ ! -r "$ROOT/.gh-token" ]; then
+  tok=$(git remote get-url origin 2>/dev/null \
+    | sed -n 's#^https://[^/:]*:\([^@]*\)@github\.com/.*#\1#p')
+  if [ -n "$tok" ]; then
+    printf 'GITHUB_TOKEN=%s\n' "$tok" > "$ROOT/.gh-token"
+    chmod 600 "$ROOT/.gh-token"
+    log "recovered GITHUB_TOKEN from origin remote into .gh-token"
+  else
+    log "no GITHUB_TOKEN available, github api calls stay anonymous (60/h)"
+  fi
+fi
 if [ -r "$ROOT/.gh-token" ]; then
   # shellcheck disable=SC1090
   . "$ROOT/.gh-token"
