@@ -187,6 +187,16 @@ try {
   check(readme.includes('Clash.Verge_2.5.10_amd64.deb'), 'README 缺少安装包直链');
   check(readme.includes('https://up.test/c.deb'), 'README 安装包主链应指向上游');
   check(readmeZh.includes('https://blog.bgcbuilding.com/freeharbor/sub/verified.txt'), 'README 订阅应指向站点');
+  // 「推荐」档必须排最前，和页面首屏一致；排在最后等于把含死节点的那份当默认
+  for (const [name, doc, head] of [
+    ['README.md 中文段', readme, '### 一键订阅'],
+    ['README.md 英文段', readme, '### One-tap subscription'],
+    ['README.zh-CN.md', readmeZh, '## 一键订阅'],
+  ]) {
+    const body = doc.slice(doc.indexOf(head));
+    const sec = body.slice(0, body.search(/\n\n<p align="center"><sub>[^<]*&nbsp;·&nbsp; (图 文 教 程|GUIDES)/));
+    check(sec.indexOf('sub/verified.txt') < sec.indexOf('sub/all.txt'), `${name} 的 verified 订阅应排在 all 之前`);
+  }
   check(readme.includes('d'.repeat(64)), 'README 缺少安装包 SHA-256');
   check(readmeZh.includes('v2rayNG_2.3.15-fdroid_universal.apk'), '中文 README 缺少安装包直链');
   check(/^### 客户端安装包/m.test(readme), '双语 README 的安装包标题应为三级');

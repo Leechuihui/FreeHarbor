@@ -44,6 +44,14 @@
 
 ## 一键订阅
 
+**已验证出网 · 推荐**（不会有导入即失效的节点）
+
+```
+https://blog.bgcbuilding.com/freeharbor/sub/verified.txt
+```
+
+打不开就换 GitHub 备份： `https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/verified.txt`
+
 **全部节点 · 明文**
 
 ```
@@ -67,14 +75,6 @@ https://blog.bgcbuilding.com/freeharbor/sub/best.txt
 ```
 
 打不开就换 GitHub 备份： `https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/best.txt`
-
-**已验证出网 · 推荐**（不会有导入即失效的节点）
-
-```
-https://blog.bgcbuilding.com/freeharbor/sub/verified.txt
-```
-
-打不开就换 GitHub 备份： `https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/verified.txt`
 
 <img src="assets/brand/divider.svg" width="100%" alt="">
 
@@ -166,7 +166,7 @@ https://blog.bgcbuilding.com/freeharbor/sub/verified.txt
 - 未验证（协议不支持 / 连不通 / 超出验证名额）：**0**
 - 最快延迟：**102 ms**
 - 协议分布：vmess 4 · trojan 1 · vless 15
-- 更新时间：2026-12-16 00:59:24 UTC
+- 更新时间：2026-12-16 01:07:41 UTC
 
 <img src="assets/brand/divider.svg" width="100%" alt="">
 

@@ -44,6 +44,14 @@
 
 ## 一键订阅
 
+**已验证出网 · 推荐**（不会有导入即失效的节点）
+
+```
+%%SUB_VERIFIED%%
+```
+
+打不开就换 GitHub 备份： `%%SUB_VERIFIED_MIRROR%%`
+
 **全部节点 · 明文**
 
 ```
@@ -67,14 +75,6 @@
 ```
 
 打不开就换 GitHub 备份： `%%SUB_BEST_MIRROR%%`
-
-**已验证出网 · 推荐**（不会有导入即失效的节点）
-
-```
-%%SUB_VERIFIED%%
-```
-
-打不开就换 GitHub 备份： `%%SUB_VERIFIED_MIRROR%%`
 
 <img src="assets/brand/divider.svg" width="100%" alt="">
 

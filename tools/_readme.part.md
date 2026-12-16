@@ -44,6 +44,14 @@
 
 ### 一键订阅
 
+**已验证出网 · 推荐**（不会有导入即失效的节点）
+
+```
+%%SUB_VERIFIED%%
+```
+
+If it is unreachable, use the GitHub backup: `%%SUB_VERIFIED_MIRROR%%`
+
 **全部节点 · 明文**
 
 ```
@@ -67,14 +75,6 @@ If it is unreachable, use the GitHub backup: `%%SUB_BASE64_MIRROR%%`
 ```
 
 If it is unreachable, use the GitHub backup: `%%SUB_BEST_MIRROR%%`
-
-**已验证出网 · 推荐**（不会有导入即失效的节点）
-
-```
-%%SUB_VERIFIED%%
-```
-
-If it is unreachable, use the GitHub backup: `%%SUB_VERIFIED_MIRROR%%`
 
 <img src="assets/brand/divider.svg" width="100%" alt="">
 
@@ -201,6 +201,14 @@ hysteria2 / tuic / ssr 无法用 xray 验证，Shadowsocks 则是 xray 26 起整
 
 ### One-tap subscription
 
+**Verified egress only** (recommended — nothing that dies on import)
+
+```
+%%SUB_VERIFIED%%
+```
+
+If it is unreachable, use the GitHub backup: `%%SUB_VERIFIED_MIRROR%%`
+
 **Everything, plain text**
 
 ```
@@ -224,14 +232,6 @@ If it is unreachable, use the GitHub backup: `%%SUB_BASE64_MIRROR%%`
 ```
 
 If it is unreachable, use the GitHub backup: `%%SUB_BEST_MIRROR%%`
-
-**Verified egress only** (recommended — nothing that dies on import)
-
-```
-%%SUB_VERIFIED%%
-```
-
-If it is unreachable, use the GitHub backup: `%%SUB_VERIFIED_MIRROR%%`
 
 <img src="assets/brand/divider.svg" width="100%" alt="">
 
