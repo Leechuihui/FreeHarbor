@@ -50,6 +50,8 @@ if [ -n "${GITHUB_TOKEN:-}" ]; then
 fi
 
 touch /var/log/freeharbor.log
+# cron 按宿主时区解释：本机是 UTC，所以 */3 落在 00/03/06/09/12/15/18/21 点，
+# 触发点是 03:17 UTC，没有 01:17 或 02:17。照 UTC+8 的钟点等会一直等空。
 CRON_LINE="17 */3 * * * /usr/bin/flock -n $ROOT/.cron.lock env DEPLOY_DIR=/var/www/blog/freeharbor $ROOT/deploy/vps/update.sh >> /var/log/freeharbor.log 2>&1"
 ( crontab -l 2>/dev/null \
     | grep -v 'freeharbor/deploy/vps/update.sh' \

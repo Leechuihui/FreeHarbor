@@ -93,6 +93,19 @@ need(
 const gitignore = await readFile(join(ROOT, '.gitignore'), 'utf8');
 need(/^\.gh-token$/m.test(gitignore), '.gh-token 必须在 .gitignore 里');
 
+// cron 按宿主时区解释，本机是 UTC：*/3 只有 00/03/06/… 点，没有 01/02 点。
+// 照 UTC+8 的钟点排期或等人，会一直等一个永远不来的触发。
+need(
+  /CRON_LINE="17 \*\/3 \* \* \* \//.test(install),
+  'cron 应保持 17 */3 的排期'
+);
+need(install.includes('cron 按宿主时区解释'), 'install.sh 必须注明 cron 按宿主时区解释');
+const vpsDoc = await readFile(join(ROOT, 'deploy', 'vps', 'README.md'), 'utf8');
+need(
+  vpsDoc.includes('cron reads the host time zone'),
+  'deploy/vps/README.md 必须写明 cron 时区坑，否则会照本地钟点等空'
+);
+
 if (fail.length) {
   console.error('deploy/vps/update.sh 顺序不对：');
   for (const f of fail) console.error('  - ' + f);
