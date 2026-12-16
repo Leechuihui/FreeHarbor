@@ -54,6 +54,14 @@ const need = (ok, msg) => {
 need(at.token < at.kernel, '令牌必须在 kernel.mjs 之前 source，否则匿名配额一轮就跑干');
 need(at.token < at.clients, '令牌必须在 clients.mjs 之前 source，否则镜像上传必 403');
 
+// log() 必须定义在第一次调用之前。令牌自举就是早期调用点，晚定义时
+// 未定义函数会返回 127，set -e 直接把整轮干掉——而这正好只发生在
+// 缺令牌、最需要自举的那条路径上。
+const logDef = lines.findIndex((l) => l.startsWith('log() {'));
+const logUse = lines.findIndex((l) => /(^|[^\w-])log "/.test(l) && !l.startsWith('log()'));
+need(logDef >= 0, 'update.sh 应有 log() 定义');
+need(logDef < logUse, 'log() 必须定义在第一次调用之前，否则 set -e 中断整轮');
+
 // 令牌文件可能还没落盘（install.sh 只在首次安装时跑，VPS 不会自动重跑它），
 // 所以 update.sh 必须能从 origin 的 HTTPS 凭据里自举，否则升级上来的机器
 // 永远只有匿名配额。自举也必须发生在 source 之前。

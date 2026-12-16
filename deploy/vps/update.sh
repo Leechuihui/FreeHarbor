@@ -10,6 +10,8 @@ mkdir -p "$BIN"
 export PATH="$BIN:$PATH"
 export REPO_OWNER="Leechuihui"
 export REPO_NAME="FreeHarbor"
+# 日志函数必须定义在最前：下面的令牌自举就会用到，晚一行在 set -e 下直接中断本轮
+log() { printf '[freeharbor %s] %s\n' "$(date -u '+%F %T UTC')" "$*"; }
 # install.sh 落的令牌：clients.mjs / kernel.mjs 走 api.github.com 必须认证，
 # 否则一轮就撞上 60 次/时的匿名配额，安装包镜像静默失败、沿用旧数据。
 # 令牌可能还没落盘（install.sh 只在首次安装时跑，VPS 不会自动重跑它）：
@@ -37,7 +39,6 @@ PROBE_LIMIT="${PROBE_LIMIT:-300}"
 VERIFY_CONCURRENCY="${VERIFY_CONCURRENCY:-4}"
 NODE_LIMIT="${NODE_LIMIT:-20}"
 
-log() { printf '[freeharbor %s] %s\n' "$(date -u '+%F %T UTC')" "$*"; }
 
 # 上一轮万一没跑完，本轮直接跳过，记忆留给下一班
 exec 9>"$ROOT/.update.lock"
