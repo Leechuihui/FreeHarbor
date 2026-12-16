@@ -10,6 +10,9 @@ __pycache__/
 # （nodes.json 单轮 2MB+，每 3 小时提交一次会白白撑大仓库）
 data/nodes.json
 data/checked.json
+# 新加坡节点运行时缓存：验证通过的 SG 节点，动态刷新，不入库
+data/sg-cache.json
+data/sg-only.json
 # published.json 例外：它是发布戳，必须入库，页面和看门狗都读它
 
 # VPS 上的令牌文件（install.sh 写入，含明文 token）
