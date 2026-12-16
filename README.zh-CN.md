@@ -164,9 +164,9 @@ https://blog.bgcbuilding.com/freeharbor/sub/best.txt
 
 - 已验证出网：**20**
 - 未验证（协议不支持 / 连不通 / 超出验证名额）：**0**
-- 最快延迟：**102 ms**
-- 协议分布：vmess 4 · trojan 1 · vless 15
-- 更新时间：2026-12-16 02:07:45 UTC
+- 最快延迟：**75 ms**
+- 协议分布：vless 16 · vmess 3 · trojan 1
+- 更新时间：2026-12-16 03:21:55 UTC
 
 <img src="assets/brand/divider.svg" width="100%" alt="">
 
