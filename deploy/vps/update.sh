@@ -15,15 +15,23 @@ log() { printf '[freeharbor %s] %s\n' "$(date -u '+%F %T UTC')" "$*"; }
 # install.sh 落的令牌：clients.mjs / kernel.mjs 走 api.github.com 必须认证，
 # 否则一轮就撞上 60 次/时的匿名配额，安装包镜像静默失败、沿用旧数据。
 # 令牌可能还没落盘（install.sh 只在首次安装时跑，VPS 不会自动重跑它）：
-# 那就从 origin 的 HTTPS 凭据里取一次并补写。origin 形如
-# https://<user>:<token>@github.com/<owner>/<repo>.git
+# 那就自举一次补写。两条路，缺一不可：
+#   1) origin 里内嵌的凭据 https://<user>:<token>@github.com/...（install.sh 落的形式）
+#   2) git 的 credential helper（credential.helper=store）。VPS 上 origin 常被改成
+#      不带凭据的裸 URL，只认第 1 条会永远取到空值、匿名撞 60/h 配额，
+#      客户端镜像于是每轮 401 静默失败（data/clients.json 停在旧时间）。
 if [ ! -r "$ROOT/.gh-token" ]; then
   tok=$(git remote get-url origin 2>/dev/null \
     | sed -n 's#^https://[^/:]*:\([^@]*\)@github\.com/.*#\1#p')
+  if [ -z "$tok" ]; then
+    tok=$(printf 'protocol=https\nhost=github.com\n\n' \
+      | git credential fill 2>/dev/null \
+      | sed -n 's/^password=//p')
+  fi
   if [ -n "$tok" ]; then
     printf 'GITHUB_TOKEN=%s\n' "$tok" > "$ROOT/.gh-token"
     chmod 600 "$ROOT/.gh-token"
-    log "recovered GITHUB_TOKEN from origin remote into .gh-token"
+    log "recovered GITHUB_TOKEN into .gh-token"
   else
     log "no GITHUB_TOKEN available, github api calls stay anonymous (60/h)"
   fi
@@ -100,7 +108,16 @@ if ! retry 2 30 env VERIFY_CONCURRENCY="$VERIFY_CONCURRENCY" node tools/verify.m
   log "egress verification failed twice, degraded mode (tcp only)"
 fi
 
-# 全站上限：只保留延迟最低的 NODE_LIMIT 条已出网节点，其余不参与导出
+log "quality gate ($MODE)"
+if [ "$MODE" = degraded ]; then
+  node tools/quality-gate.mjs --degraded
+else
+  node tools/quality-gate.mjs
+fi
+
+# 全站上限：只保留延迟最低的 NODE_LIMIT 条已出网节点，其余不参与导出。
+# 必须排在质量闸门之后：闸门按 verified.json 的 ok 条数计，MIN_OK 默认 25，
+# 若先削到 20 条，非退化轮就会以「仅 20 条 < 25」被闸门直接卡死。
 if [ "${NODE_LIMIT:-0}" -gt 0 ]; then
   NODE_LIMIT="$NODE_LIMIT" node -e '
     const fs = require("fs");
@@ -110,13 +127,6 @@ if [ "${NODE_LIMIT:-0}" -gt 0 ]; then
     fs.writeFileSync(p, JSON.stringify(ok, null, 2));
     console.log("kept", ok.length, "verified nodes (limit", process.env.NODE_LIMIT + ")");
   '
-fi
-
-log "quality gate ($MODE)"
-if [ "$MODE" = degraded ]; then
-  node tools/quality-gate.mjs --degraded
-else
-  node tools/quality-gate.mjs
 fi
 
 retry 3 15 node tools/kernel.mjs || log "kernel index failed, keeping previous data/kernel.json"
