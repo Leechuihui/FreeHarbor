@@ -119,13 +119,25 @@ fi
 # 必须排在质量闸门之后：闸门按 verified.json 的 ok 条数计，MIN_OK 默认 25，
 # 若先削到 20 条，非退化轮就会以「仅 20 条 < 25」被闸门直接卡死。
 if [ "${NODE_LIMIT:-0}" -gt 0 ]; then
-  NODE_LIMIT="$NODE_LIMIT" node -e '
+  NODE_LIMIT="$NODE_LIMIT" SG_MIN="${SG_MIN:-2}" node -e '
     const fs = require("fs");
     const p = "data/verified.json";
     const list = JSON.parse(fs.readFileSync(p, "utf8"));
-    const ok = list.filter((n) => n.verified === "ok").slice(0, +process.env.NODE_LIMIT);
-    fs.writeFileSync(p, JSON.stringify(ok, null, 2));
-    console.log("kept", ok.length, "verified nodes (limit", process.env.NODE_LIMIT + ")");
+    const limit = +process.env.NODE_LIMIT;
+    const sgMin = +process.env.SG_MIN;
+    const pat = /(singapore|新加坡|sg-|-sg|_sg|\bsg\b|🇸🇬)/i;
+    const isSg = (n) => pat.test(String(n.name || "")) || pat.test(String((n.raw || n.uri || "").slice(0, 200)));
+    const ok = list.filter((n) => n.verified === "ok"); // 已按延迟升序
+    const picked = [];
+    const seen = new Set();
+    const add = (n) => { const k = n.uri || n.raw || n.host + ":" + n.port; if (seen.has(k)) return; seen.add(k); picked.push(n); };
+    // 1) 新加坡保底：延迟最低的 sgMin 条
+    const sgPicked = [];
+    for (const n of ok) { if (isSg(n)) { add(n); sgPicked.push(n); if (sgPicked.length >= sgMin) break; } }
+    // 2) 其余用全球最快补齐到 limit
+    for (const n of ok) { if (picked.length >= limit) break; add(n); }
+    fs.writeFileSync(p, JSON.stringify(picked.slice(0, limit), null, 2));
+    console.log("kept", picked.length, "verified nodes (limit", limit + ", sg", sgPicked.length + ")");
   '
 fi
 
