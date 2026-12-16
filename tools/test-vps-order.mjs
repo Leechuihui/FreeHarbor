@@ -39,7 +39,7 @@ const at = {
   kernel: lineOf('node tools/kernel.mjs'),
   clients: lineOf('node tools/clients.mjs'),
   gate: lineOf('node tools/quality-gate.mjs'),
-  limit: lineOf('slice(0, +process.env.NODE_LIMIT)'),
+  limit: lineOf('.slice(0, limit)'),
   stamp: lineOf('node tools/stamp.mjs'),
   export: lineOf('node tools/export.mjs'),
   guard: lineOf('test -s index.html'),
@@ -84,6 +84,10 @@ need(
 // MIN_OK 默认 25，而 NODE_LIMIT 默认 20。先削后闸的话，非退化轮会
 // 以「仅 20 条 < 25」被闸门卡死，只能靠验证降级成 degraded 才走得通。
 need(at.gate < at.limit, '节点上限截断必须在质量闸门之后，否则闸门恒不通过');
+need(
+  text.includes('.sort((a, b) =>') && text.includes('la - lb'),
+  '截断后必须按延迟升序排序，否则慢速的保底节点会污染榜首'
+);
 need(at.gate < at.kernel, '内核索引必须在质量闸门之后，闸门不过就别白花请求');
 need(at.kernel < at.export, '内核索引必须在 export 之前，否则页面渲染的是上一轮数据');
 need(at.clients < at.export, '安装包镜像必须在 export 之前，否则页面渲染的是上一轮数据');
