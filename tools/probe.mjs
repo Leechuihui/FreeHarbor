@@ -48,6 +48,7 @@ for (const arr of bySrc.values()) {
     [arr[i], arr[j]] = [arr[j], arr[i]];
   }
 }
+const picked = new Set();
 const queues = [...bySrc.values()].filter((a) => a.length);
 const sample = [];
 
@@ -64,7 +65,7 @@ let sgCount = 0;
 for (const n of nodes) {
   if (sample.length >= LIMIT) break;
   if (!isSgNode(n)) continue;
-  if (sgSeen.has(n.id) || picked.has(n.id)) continue;
+  if (sgSeen.has(n.id)) continue;
   sgSeen.add(n.id);
   picked.add(n.id);
   sample.push(n);
@@ -73,7 +74,6 @@ for (const n of nodes) {
 if (sgCount) console.error(`新加坡优先进样本: ${sgCount} 条`);
 // 一个节点现在可能挂在多个源的队列里，必须按 id 去重，否则同一节点
 // 会被反复取到，白烧探测名额、还让 LIMIT 提前被重复项填满。
-const picked = new Set();
 while (sample.length < LIMIT) {
   let took = false;
   for (const q of queues) {
