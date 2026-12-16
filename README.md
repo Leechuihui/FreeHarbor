@@ -12,7 +12,7 @@
 [![Egress verified](https://img.shields.io/badge/EGRESS-verified_by_xray-1C2A23?style=flat-square&labelColor=B48C4F)](#节点账簿)
 [![License](https://img.shields.io/badge/LICENSE-MIT-1C2A23?style=flat-square&labelColor=B48C4F)](LICENSE)
 
-**[简体中文](#中文)** &nbsp;·&nbsp; [English](#english) &nbsp;·&nbsp; [在线页面](https://blog.bgcbuilding.com/freeharbor/) &nbsp;·&nbsp; [已验证订阅](https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/verified.txt)
+**[简体中文](#中文)** &nbsp;·&nbsp; [English](#english) &nbsp;·&nbsp; [在线页面](https://blog.bgcbuilding.com/freeharbor/) &nbsp;·&nbsp; [已验证订阅](https://blog.bgcbuilding.com/freeharbor/sub/verified.txt)
 
 </div>
 
@@ -47,26 +47,34 @@
 **全部节点 · 明文**
 
 ```
-https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/all.txt
+https://blog.bgcbuilding.com/freeharbor/sub/all.txt
 ```
+
+If it is unreachable, use the GitHub backup: `https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/all.txt`
 
 **全部节点 · Base64**（v2rayN / Shadowrocket 兼容更好）
 
 ```
-https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/all.base64.txt
+https://blog.bgcbuilding.com/freeharbor/sub/all.base64.txt
 ```
+
+If it is unreachable, use the GitHub backup: `https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/all.base64.txt`
 
 **最快 20 条**
 
 ```
-https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/best.txt
+https://blog.bgcbuilding.com/freeharbor/sub/best.txt
 ```
+
+If it is unreachable, use the GitHub backup: `https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/best.txt`
 
 **已验证出网 · 推荐**（不会有导入即失效的节点）
 
 ```
-https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/verified.txt
+https://blog.bgcbuilding.com/freeharbor/sub/verified.txt
 ```
+
+If it is unreachable, use the GitHub backup: `https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/verified.txt`
 
 <img src="assets/brand/divider.svg" width="100%" alt="">
 
@@ -97,16 +105,16 @@ https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/verified.txt
 
 ### 客户端安装包
 
-上游在国内经常拉不动，这里全部转存到本仓库的 release，官方原包不改名，全部带 SHA-256。
+上游在国内经常拉不动，这里全部转存到本仓库的 release，官方原包不改名，全部带 SHA-256；本账号的 GitHub 被风控打不开时，主链直接给上游官方地址，旁边「备份」才走本仓库。
 
 | 客户端 | 平台 | 包 | SHA-256 |
 |---|---|---|---|
-| v2rayNG | android | [v2rayNG_2.3.15-fdroid_universal.apk](https://github.com/Leechuihui/FreeHarbor/releases/download/clients/v2rayNG_2.3.15-fdroid_universal.apk) | `db42c51aa83f2bb31011adc6118fe9826ab3f395e502c928f00f553a993bbd80` |
-| v2rayN | windows | [v2rayN-windows-64.zip](https://github.com/Leechuihui/FreeHarbor/releases/download/clients/v2rayN-windows-64.zip) | `9b94718c2a214a246b04dec84b9a27f1f0ced8489c2dd25eb80a0fbb806bd13f` |
-| Clash Verge Rev | windows | [Clash.Verge_2.6.0_x64-setup.exe](https://github.com/Leechuihui/FreeHarbor/releases/download/clients/Clash.Verge_2.6.0_x64-setup.exe) | `11c0acb973993910d49c85a6f8d3039372f4c88ddb64417005afc056656e93c0` |
-| Clash Verge Rev | macos | [Clash.Verge_2.6.0_x64.dmg](https://github.com/Leechuihui/FreeHarbor/releases/download/clients/Clash.Verge_2.6.0_x64.dmg) | `bae56dc12ee370f5ed1871fe84dc9fba0a77b13edf75aaf367f0b9811baf57b5` |
-| Clash Verge Rev | macos | [Clash.Verge_2.6.0_aarch64.dmg](https://github.com/Leechuihui/FreeHarbor/releases/download/clients/Clash.Verge_2.6.0_aarch64.dmg) | `e0360833025103b036bd9b2f3480290f977046139e97f82926602da943c13bd4` |
-| Clash Verge Rev | linux | [Clash.Verge_2.6.0_amd64.deb](https://github.com/Leechuihui/FreeHarbor/releases/download/clients/Clash.Verge_2.6.0_amd64.deb) | `0b2f77abbb1fd0c4bbf9069b5caa537e43fc78511175da7fbfc6de6de3d46e6d` |
+| v2rayNG | android | [v2rayNG_2.3.15-fdroid_universal.apk](https://github.com/2dust/v2rayNG/releases/download/2.3.15/v2rayNG_2.3.15-fdroid_universal.apk) | `db42c51aa83f2bb31011adc6118fe9826ab3f395e502c928f00f553a993bbd80` |
+| v2rayN | windows | [v2rayN-windows-64.zip](https://github.com/2dust/v2rayN/releases/download/7.25.6/v2rayN-windows-64.zip) | `9b94718c2a214a246b04dec84b9a27f1f0ced8489c2dd25eb80a0fbb806bd13f` |
+| Clash Verge Rev | windows | [Clash.Verge_2.6.0_x64-setup.exe](https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.6.0/Clash.Verge_2.6.0_x64-setup.exe) | `11c0acb973993910d49c85a6f8d3039372f4c88ddb64417005afc056656e93c0` |
+| Clash Verge Rev | macos | [Clash.Verge_2.6.0_x64.dmg](https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.6.0/Clash.Verge_2.6.0_x64.dmg) | `bae56dc12ee370f5ed1871fe84dc9fba0a77b13edf75aaf367f0b9811baf57b5` |
+| Clash Verge Rev | macos | [Clash.Verge_2.6.0_aarch64.dmg](https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.6.0/Clash.Verge_2.6.0_aarch64.dmg) | `e0360833025103b036bd9b2f3480290f977046139e97f82926602da943c13bd4` |
+| Clash Verge Rev | linux | [Clash.Verge_2.6.0_amd64.deb](https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.6.0/Clash.Verge_2.6.0_amd64.deb) | `0b2f77abbb1fd0c4bbf9069b5caa537e43fc78511175da7fbfc6de6de3d46e6d` |
 
 
 ### 内核下载（Xray-core v26.11.9）
@@ -158,7 +166,7 @@ https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/verified.txt
 - 未验证（协议不支持 / 连不通 / 超出验证名额）：**0**
 - 最快延迟：**102 ms**
 - 协议分布：vmess 4 · trojan 1 · vless 15
-- 更新时间：2026-12-16 00:23:24 UTC
+- 更新时间：2026-12-16 00:59:24 UTC
 
 <img src="assets/brand/divider.svg" width="100%" alt="">
 
@@ -246,26 +254,34 @@ hysteria2 / tuic / ssr 无法用 xray 验证，Shadowsocks 则是 xray 26 起整
 **Everything, plain text**
 
 ```
-https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/all.txt
+https://blog.bgcbuilding.com/freeharbor/sub/all.txt
 ```
+
+If it is unreachable, use the GitHub backup: `https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/all.txt`
 
 **Everything, Base64** (better compatibility with v2rayN / Shadowrocket)
 
 ```
-https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/all.base64.txt
+https://blog.bgcbuilding.com/freeharbor/sub/all.base64.txt
 ```
+
+If it is unreachable, use the GitHub backup: `https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/all.base64.txt`
 
 **The fastest twenty**
 
 ```
-https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/best.txt
+https://blog.bgcbuilding.com/freeharbor/sub/best.txt
 ```
+
+If it is unreachable, use the GitHub backup: `https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/best.txt`
 
 **Verified egress only** (recommended — nothing that dies on import)
 
 ```
-https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/verified.txt
+https://blog.bgcbuilding.com/freeharbor/sub/verified.txt
 ```
+
+If it is unreachable, use the GitHub backup: `https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/verified.txt`
 
 <img src="assets/brand/divider.svg" width="100%" alt="">
 
@@ -296,16 +312,16 @@ https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/verified.txt
 
 ### Client installers
 
-Upstream is often unreachable from mainland China, so every package is mirrored to this repo's release — official originals, renamed nowhere, all carrying a SHA-256.
+Upstream is often unreachable from mainland China, so every package is mirrored to this repo's release — official originals, renamed nowhere, all carrying a SHA-256. When this account's GitHub is rate-limited, the main link points straight at the upstream original and only the backup goes through the mirror.
 
 | Client | Platform | Package | SHA-256 |
 |---|---|---|---|
-| v2rayNG | android | [v2rayNG_2.3.15-fdroid_universal.apk](https://github.com/Leechuihui/FreeHarbor/releases/download/clients/v2rayNG_2.3.15-fdroid_universal.apk) | `db42c51aa83f2bb31011adc6118fe9826ab3f395e502c928f00f553a993bbd80` |
-| v2rayN | windows | [v2rayN-windows-64.zip](https://github.com/Leechuihui/FreeHarbor/releases/download/clients/v2rayN-windows-64.zip) | `9b94718c2a214a246b04dec84b9a27f1f0ced8489c2dd25eb80a0fbb806bd13f` |
-| Clash Verge Rev | windows | [Clash.Verge_2.6.0_x64-setup.exe](https://github.com/Leechuihui/FreeHarbor/releases/download/clients/Clash.Verge_2.6.0_x64-setup.exe) | `11c0acb973993910d49c85a6f8d3039372f4c88ddb64417005afc056656e93c0` |
-| Clash Verge Rev | macos | [Clash.Verge_2.6.0_x64.dmg](https://github.com/Leechuihui/FreeHarbor/releases/download/clients/Clash.Verge_2.6.0_x64.dmg) | `bae56dc12ee370f5ed1871fe84dc9fba0a77b13edf75aaf367f0b9811baf57b5` |
-| Clash Verge Rev | macos | [Clash.Verge_2.6.0_aarch64.dmg](https://github.com/Leechuihui/FreeHarbor/releases/download/clients/Clash.Verge_2.6.0_aarch64.dmg) | `e0360833025103b036bd9b2f3480290f977046139e97f82926602da943c13bd4` |
-| Clash Verge Rev | linux | [Clash.Verge_2.6.0_amd64.deb](https://github.com/Leechuihui/FreeHarbor/releases/download/clients/Clash.Verge_2.6.0_amd64.deb) | `0b2f77abbb1fd0c4bbf9069b5caa537e43fc78511175da7fbfc6de6de3d46e6d` |
+| v2rayNG | android | [v2rayNG_2.3.15-fdroid_universal.apk](https://github.com/2dust/v2rayNG/releases/download/2.3.15/v2rayNG_2.3.15-fdroid_universal.apk) | `db42c51aa83f2bb31011adc6118fe9826ab3f395e502c928f00f553a993bbd80` |
+| v2rayN | windows | [v2rayN-windows-64.zip](https://github.com/2dust/v2rayN/releases/download/7.25.6/v2rayN-windows-64.zip) | `9b94718c2a214a246b04dec84b9a27f1f0ced8489c2dd25eb80a0fbb806bd13f` |
+| Clash Verge Rev | windows | [Clash.Verge_2.6.0_x64-setup.exe](https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.6.0/Clash.Verge_2.6.0_x64-setup.exe) | `11c0acb973993910d49c85a6f8d3039372f4c88ddb64417005afc056656e93c0` |
+| Clash Verge Rev | macos | [Clash.Verge_2.6.0_x64.dmg](https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.6.0/Clash.Verge_2.6.0_x64.dmg) | `bae56dc12ee370f5ed1871fe84dc9fba0a77b13edf75aaf367f0b9811baf57b5` |
+| Clash Verge Rev | macos | [Clash.Verge_2.6.0_aarch64.dmg](https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.6.0/Clash.Verge_2.6.0_aarch64.dmg) | `e0360833025103b036bd9b2f3480290f977046139e97f82926602da943c13bd4` |
+| Clash Verge Rev | linux | [Clash.Verge_2.6.0_amd64.deb](https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.6.0/Clash.Verge_2.6.0_amd64.deb) | `0b2f77abbb1fd0c4bbf9069b5caa537e43fc78511175da7fbfc6de6de3d46e6d` |
 
 
 ### Download the core (Xray-core v26.11.9)
@@ -357,7 +373,7 @@ Every node here was really dialled with this core. The version is pinned and nev
 - Unverified (unsupported protocol / unreachable / over the quota): **0**
 - Fastest latency: **102 ms**
 - By protocol: vmess 4 · trojan 1 · vless 15
-- Updated: 2026-12-16 00:23:24 UTC
+- Updated: 2026-12-16 00:59:24 UTC
 
 <img src="assets/brand/divider.svg" width="100%" alt="">
 

@@ -40,6 +40,15 @@ fi
 npm ci --no-audit --no-fund  # 含 devDeps：VPS 上要跑 npm test 替代 CI
 chmod +x deploy/vps/update.sh deploy/vps/test.sh
 
+# cron 不继承当前 shell 的环境变量，令牌必须单独落盘给 update.sh 读：
+# clients.mjs 的镜像上传和 kernel.mjs 的索引都走 api.github.com，
+# 未认证只有 60 次/时，一轮就跑干，安装包区会静默冻在旧数据上。
+if [ -n "${GITHUB_TOKEN:-}" ]; then
+  printf 'GITHUB_TOKEN=%s\n' "$GITHUB_TOKEN" > "$ROOT/.gh-token"
+  chmod 600 "$ROOT/.gh-token"
+  echo "token written to $ROOT/.gh-token (mode 600)"
+fi
+
 touch /var/log/freeharbor.log
 CRON_LINE="17 */3 * * * /usr/bin/flock -n $ROOT/.cron.lock env DEPLOY_DIR=/var/www/blog/freeharbor $ROOT/deploy/vps/update.sh >> /var/log/freeharbor.log 2>&1"
 ( crontab -l 2>/dev/null \

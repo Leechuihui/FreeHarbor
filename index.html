@@ -18,7 +18,7 @@
 <meta property="og:image" content="https://blog.bgcbuilding.com/freeharbor/qr/pages.png">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="FreeHarbor">
-<meta property="og:updated_time" content="2026-12-16 08:23">
+<meta property="og:updated_time" content="2026-12-16 08:59">
 <meta property="og:ttl" content="3600">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="FreeHarbor 自由港 · 永久免费 VPN 节点">
@@ -78,6 +78,8 @@
     background:var(--brass); transform:rotate(45deg);
   }
   .sub { color:var(--dim); margin:0 0 22px; font-size:13px; letter-spacing:.03em; }
+  /* 地址块之间的兜底提示：贴着上下两块，不要 .sub 的 22px 底边距 */
+  .subnote { color:var(--dim); margin:8px 0 6px; font-size:12px; letter-spacing:.03em; }
   .badge {
     display:inline-block; vertical-align:middle; margin-left:12px; font-family:var(--sans);
     font-size:10px; font-weight:600; letter-spacing:.18em; text-transform:uppercase;
@@ -242,6 +244,8 @@
   .cli-name { font-family:var(--serif); font-size:14px; letter-spacing:.04em; color:var(--ink); }
   .cli-ver { font-family:var(--mono); font-size:11px; color:var(--dim); }
   .cli-origin { font-size:11px; margin-left:auto; }
+  .cli-mirror { display:inline-block; vertical-align:middle; font-family:var(--mono); font-size:10px; color:var(--dim); margin-left:8px; border-bottom:1px dotted var(--line); }
+  .cli-mirror:hover { color:var(--brass); }
   .cli-row {
     display:grid; grid-template-columns:minmax(96px,1fr) minmax(0,2.4fr) auto;
     gap:10px; align-items:center; padding:10px 14px; border-bottom:1px solid var(--line);
@@ -316,7 +320,7 @@
     <div><b>102 ms</b><span data-i18n="statFast">最快延迟</span></div>
     <div data-skip-card ><b>0</b><span data-i18n="statSkip">未验证</span></div>
     <div><b>3</b><span data-i18n="statProto">协议类型</span></div>
-    <div><b>2026-12-16 08:23</b><span data-i18n="statTime">更新时间</span></div>
+    <div><b>2026-12-16 08:59</b><span data-i18n="statTime">更新时间</span></div>
   </div>
 
   <div class="fresh" id="fresh" data-epoch="1797380604" >
@@ -352,10 +356,21 @@
     </div>
   </div>
   <p style="margin-top:14px"></p>
+  <div class="url">https://blog.bgcbuilding.com/freeharbor/sub/verified.txt</div>
+  <p class="subnote" data-i18n="qrVerifiedHint">导入即用，没有死节点</p>
+  <p class="subnote" data-i18n="subMirror">打不开就换 GitHub 备份：</p>
+  <div class="url">https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/verified.txt</div>
+  <p style="margin-top:10px"></p>
+  <div class="url">https://blog.bgcbuilding.com/freeharbor/sub/all.txt</div>
+  <p class="subnote" data-i18n="subMirror">打不开就换 GitHub 备份：</p>
   <div class="url">https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/all.txt</div>
   <p style="margin-top:10px"></p>
+  <div class="url">https://blog.bgcbuilding.com/freeharbor/sub/all.base64.txt</div>
+  <p class="subnote" data-i18n="subMirror">打不开就换 GitHub 备份：</p>
   <div class="url">https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/all.base64.txt</div>
   <p style="margin-top:10px"></p>
+  <div class="url">https://blog.bgcbuilding.com/freeharbor/sub/best.txt</div>
+  <p class="subnote" data-i18n="subMirror">打不开就换 GitHub 备份：</p>
   <div class="url">https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/best.txt</div>
 
   <p class="kicker"><span>Ⅲ</span><em data-i18n="kickNodes">节 点</em></p>
@@ -548,18 +563,18 @@
     </div>
     <div class="cli-app">
       <div class="cli-head"><span class="cli-name">v2rayNG</span><span class="cli-ver">2.3.15</span><span class="cli-origin"><a href="https://github.com/2dust/v2rayNG/releases/tag/2.3.15" rel="nofollow" data-i18n="cliOrigin">上游原页</a></span></div>
-      <div class="cli-row"><span class="cli-pf"><span data-i18n="pfAndroid">android</span><span class="cli-hint"> · universal</span><span class="cli-hint" data-hint-zh="APK 直接装，认准 v2rayNG" data-hint-en="side-load the APK (v2rayNG)"> · APK 直接装，认准 v2rayNG</span></span><span class="cli-sum" title="SHA-256 db42c51aa83f2bb31011adc6118fe9826ab3f395e502c928f00f553a993bbd80">SHA-256 db42c51aa83f2bb31011adc6118fe9826ab3f395e502c928f00f553a993bbd80</span><span><a class="cli-dl" href="https://github.com/Leechuihui/FreeHarbor/releases/download/clients/v2rayNG_2.3.15-fdroid_universal.apk" rel="nofollow">APK · 68.5 MB</a><button class="cli-copy" data-sum="db42c51aa83f2bb31011adc6118fe9826ab3f395e502c928f00f553a993bbd80" data-label-key="cliCopy" data-copy-key="cliCopied" data-done="0">复制</button></span></div>
+      <div class="cli-row"><span class="cli-pf"><span data-i18n="pfAndroid">android</span><span class="cli-hint"> · universal</span><span class="cli-hint" data-hint-zh="APK 直接装，认准 v2rayNG" data-hint-en="side-load the APK (v2rayNG)"> · APK 直接装，认准 v2rayNG</span></span><span class="cli-sum" title="SHA-256 db42c51aa83f2bb31011adc6118fe9826ab3f395e502c928f00f553a993bbd80">SHA-256 db42c51aa83f2bb31011adc6118fe9826ab3f395e502c928f00f553a993bbd80</span><span><a class="cli-dl" href="https://github.com/2dust/v2rayNG/releases/download/2.3.15/v2rayNG_2.3.15-fdroid_universal.apk" rel="nofollow">APK · 68.5 MB</a><a class="cli-mirror" href="https://github.com/Leechuihui/FreeHarbor/releases/download/clients/v2rayNG_2.3.15-fdroid_universal.apk" rel="nofollow" data-i18n="cliMirror">备份</a><button class="cli-copy" data-sum="db42c51aa83f2bb31011adc6118fe9826ab3f395e502c928f00f553a993bbd80" data-label-key="cliCopy" data-copy-key="cliCopied" data-done="0">复制</button></span></div>
     </div>
     <div class="cli-app">
       <div class="cli-head"><span class="cli-name">v2rayN</span><span class="cli-ver">7.25.6</span><span class="cli-origin"><a href="https://github.com/2dust/v2rayN/releases/tag/7.25.6" rel="nofollow" data-i18n="cliOrigin">上游原页</a></span></div>
-      <div class="cli-row"><span class="cli-pf"><span data-i18n="pfWindows">windows</span><span class="cli-hint"> · x64</span><span class="cli-hint" data-hint-zh="装完用「添加订阅」导入" data-hint-en="add the subscription after installing"> · 装完用「添加订阅」导入</span></span><span class="cli-sum" title="SHA-256 9b94718c2a214a246b04dec84b9a27f1f0ced8489c2dd25eb80a0fbb806bd13f">SHA-256 9b94718c2a214a246b04dec84b9a27f1f0ced8489c2dd25eb80a0fbb806bd13f</span><span><a class="cli-dl" href="https://github.com/Leechuihui/FreeHarbor/releases/download/clients/v2rayN-windows-64.zip" rel="nofollow"><span data-i18n="cliDl">下载</span> · 160.9 MB</a><button class="cli-copy" data-sum="9b94718c2a214a246b04dec84b9a27f1f0ced8489c2dd25eb80a0fbb806bd13f" data-label-key="cliCopy" data-copy-key="cliCopied" data-done="0">复制</button></span></div>
+      <div class="cli-row"><span class="cli-pf"><span data-i18n="pfWindows">windows</span><span class="cli-hint"> · x64</span><span class="cli-hint" data-hint-zh="装完用「添加订阅」导入" data-hint-en="add the subscription after installing"> · 装完用「添加订阅」导入</span></span><span class="cli-sum" title="SHA-256 9b94718c2a214a246b04dec84b9a27f1f0ced8489c2dd25eb80a0fbb806bd13f">SHA-256 9b94718c2a214a246b04dec84b9a27f1f0ced8489c2dd25eb80a0fbb806bd13f</span><span><a class="cli-dl" href="https://github.com/2dust/v2rayN/releases/download/7.25.6/v2rayN-windows-64.zip" rel="nofollow"><span data-i18n="cliDl">下载</span> · 160.9 MB</a><a class="cli-mirror" href="https://github.com/Leechuihui/FreeHarbor/releases/download/clients/v2rayN-windows-64.zip" rel="nofollow" data-i18n="cliMirror">备份</a><button class="cli-copy" data-sum="9b94718c2a214a246b04dec84b9a27f1f0ced8489c2dd25eb80a0fbb806bd13f" data-label-key="cliCopy" data-copy-key="cliCopied" data-done="0">复制</button></span></div>
     </div>
     <div class="cli-app">
       <div class="cli-head"><span class="cli-name">Clash Verge Rev</span><span class="cli-ver">2.6.0</span><span class="cli-origin"><a href="https://github.com/clash-verge-rev/clash-verge-rev/releases/tag/v2.6.0" rel="nofollow" data-i18n="cliOrigin">上游原页</a></span></div>
-      <div class="cli-row"><span class="cli-pf"><span data-i18n="pfWindows">windows</span><span class="cli-hint"> · x64</span><span class="cli-hint" data-hint-zh="装完用「添加订阅」导入" data-hint-en="add the subscription after installing"> · 装完用「添加订阅」导入</span></span><span class="cli-sum" title="SHA-256 11c0acb973993910d49c85a6f8d3039372f4c88ddb64417005afc056656e93c0">SHA-256 11c0acb973993910d49c85a6f8d3039372f4c88ddb64417005afc056656e93c0</span><span><a class="cli-dl" href="https://github.com/Leechuihui/FreeHarbor/releases/download/clients/Clash.Verge_2.6.0_x64-setup.exe" rel="nofollow"><span data-i18n="cliDl">下载</span> · 57.8 MB</a><button class="cli-copy" data-sum="11c0acb973993910d49c85a6f8d3039372f4c88ddb64417005afc056656e93c0" data-label-key="cliCopy" data-copy-key="cliCopied" data-done="0">复制</button></span></div>
-      <div class="cli-row"><span class="cli-pf"><span data-i18n="pfMacos">macos</span><span class="cli-hint"> · x64</span><span class="cli-hint" data-hint-zh="按芯片选：Apple 芯片选 arm64" data-hint-en="pick by chip: arm64 for Apple silicon"> · 按芯片选：Apple 芯片选 arm64</span></span><span class="cli-sum" title="SHA-256 bae56dc12ee370f5ed1871fe84dc9fba0a77b13edf75aaf367f0b9811baf57b5">SHA-256 bae56dc12ee370f5ed1871fe84dc9fba0a77b13edf75aaf367f0b9811baf57b5</span><span><a class="cli-dl" href="https://github.com/Leechuihui/FreeHarbor/releases/download/clients/Clash.Verge_2.6.0_x64.dmg" rel="nofollow"><span data-i18n="cliDl">下载</span> · 83.0 MB</a><button class="cli-copy" data-sum="bae56dc12ee370f5ed1871fe84dc9fba0a77b13edf75aaf367f0b9811baf57b5" data-label-key="cliCopy" data-copy-key="cliCopied" data-done="0">复制</button></span></div>
-      <div class="cli-row"><span class="cli-pf"><span data-i18n="pfMacos">macos</span><span class="cli-hint"> · arm64</span><span class="cli-hint" data-hint-zh="按芯片选：Apple 芯片选 arm64" data-hint-en="pick by chip: arm64 for Apple silicon"> · 按芯片选：Apple 芯片选 arm64</span></span><span class="cli-sum" title="SHA-256 e0360833025103b036bd9b2f3480290f977046139e97f82926602da943c13bd4">SHA-256 e0360833025103b036bd9b2f3480290f977046139e97f82926602da943c13bd4</span><span><a class="cli-dl" href="https://github.com/Leechuihui/FreeHarbor/releases/download/clients/Clash.Verge_2.6.0_aarch64.dmg" rel="nofollow"><span data-i18n="cliDl">下载</span> · 77.5 MB</a><button class="cli-copy" data-sum="e0360833025103b036bd9b2f3480290f977046139e97f82926602da943c13bd4" data-label-key="cliCopy" data-copy-key="cliCopied" data-done="0">复制</button></span></div>
-      <div class="cli-row"><span class="cli-pf"><span data-i18n="pfLinux">linux</span><span class="cli-hint"> · amd64</span><span class="cli-hint" data-hint-zh="deb 包，amd64" data-hint-en="deb package, amd64"> · deb 包，amd64</span></span><span class="cli-sum" title="SHA-256 0b2f77abbb1fd0c4bbf9069b5caa537e43fc78511175da7fbfc6de6de3d46e6d">SHA-256 0b2f77abbb1fd0c4bbf9069b5caa537e43fc78511175da7fbfc6de6de3d46e6d</span><span><a class="cli-dl" href="https://github.com/Leechuihui/FreeHarbor/releases/download/clients/Clash.Verge_2.6.0_amd64.deb" rel="nofollow"><span data-i18n="cliDl">下载</span> · 100.7 MB</a><button class="cli-copy" data-sum="0b2f77abbb1fd0c4bbf9069b5caa537e43fc78511175da7fbfc6de6de3d46e6d" data-label-key="cliCopy" data-copy-key="cliCopied" data-done="0">复制</button></span></div>
+      <div class="cli-row"><span class="cli-pf"><span data-i18n="pfWindows">windows</span><span class="cli-hint"> · x64</span><span class="cli-hint" data-hint-zh="装完用「添加订阅」导入" data-hint-en="add the subscription after installing"> · 装完用「添加订阅」导入</span></span><span class="cli-sum" title="SHA-256 11c0acb973993910d49c85a6f8d3039372f4c88ddb64417005afc056656e93c0">SHA-256 11c0acb973993910d49c85a6f8d3039372f4c88ddb64417005afc056656e93c0</span><span><a class="cli-dl" href="https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.6.0/Clash.Verge_2.6.0_x64-setup.exe" rel="nofollow"><span data-i18n="cliDl">下载</span> · 57.8 MB</a><a class="cli-mirror" href="https://github.com/Leechuihui/FreeHarbor/releases/download/clients/Clash.Verge_2.6.0_x64-setup.exe" rel="nofollow" data-i18n="cliMirror">备份</a><button class="cli-copy" data-sum="11c0acb973993910d49c85a6f8d3039372f4c88ddb64417005afc056656e93c0" data-label-key="cliCopy" data-copy-key="cliCopied" data-done="0">复制</button></span></div>
+      <div class="cli-row"><span class="cli-pf"><span data-i18n="pfMacos">macos</span><span class="cli-hint"> · x64</span><span class="cli-hint" data-hint-zh="按芯片选：Apple 芯片选 arm64" data-hint-en="pick by chip: arm64 for Apple silicon"> · 按芯片选：Apple 芯片选 arm64</span></span><span class="cli-sum" title="SHA-256 bae56dc12ee370f5ed1871fe84dc9fba0a77b13edf75aaf367f0b9811baf57b5">SHA-256 bae56dc12ee370f5ed1871fe84dc9fba0a77b13edf75aaf367f0b9811baf57b5</span><span><a class="cli-dl" href="https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.6.0/Clash.Verge_2.6.0_x64.dmg" rel="nofollow"><span data-i18n="cliDl">下载</span> · 83.0 MB</a><a class="cli-mirror" href="https://github.com/Leechuihui/FreeHarbor/releases/download/clients/Clash.Verge_2.6.0_x64.dmg" rel="nofollow" data-i18n="cliMirror">备份</a><button class="cli-copy" data-sum="bae56dc12ee370f5ed1871fe84dc9fba0a77b13edf75aaf367f0b9811baf57b5" data-label-key="cliCopy" data-copy-key="cliCopied" data-done="0">复制</button></span></div>
+      <div class="cli-row"><span class="cli-pf"><span data-i18n="pfMacos">macos</span><span class="cli-hint"> · arm64</span><span class="cli-hint" data-hint-zh="按芯片选：Apple 芯片选 arm64" data-hint-en="pick by chip: arm64 for Apple silicon"> · 按芯片选：Apple 芯片选 arm64</span></span><span class="cli-sum" title="SHA-256 e0360833025103b036bd9b2f3480290f977046139e97f82926602da943c13bd4">SHA-256 e0360833025103b036bd9b2f3480290f977046139e97f82926602da943c13bd4</span><span><a class="cli-dl" href="https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.6.0/Clash.Verge_2.6.0_aarch64.dmg" rel="nofollow"><span data-i18n="cliDl">下载</span> · 77.5 MB</a><a class="cli-mirror" href="https://github.com/Leechuihui/FreeHarbor/releases/download/clients/Clash.Verge_2.6.0_aarch64.dmg" rel="nofollow" data-i18n="cliMirror">备份</a><button class="cli-copy" data-sum="e0360833025103b036bd9b2f3480290f977046139e97f82926602da943c13bd4" data-label-key="cliCopy" data-copy-key="cliCopied" data-done="0">复制</button></span></div>
+      <div class="cli-row"><span class="cli-pf"><span data-i18n="pfLinux">linux</span><span class="cli-hint"> · amd64</span><span class="cli-hint" data-hint-zh="deb 包，amd64" data-hint-en="deb package, amd64"> · deb 包，amd64</span></span><span class="cli-sum" title="SHA-256 0b2f77abbb1fd0c4bbf9069b5caa537e43fc78511175da7fbfc6de6de3d46e6d">SHA-256 0b2f77abbb1fd0c4bbf9069b5caa537e43fc78511175da7fbfc6de6de3d46e6d</span><span><a class="cli-dl" href="https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.6.0/Clash.Verge_2.6.0_amd64.deb" rel="nofollow"><span data-i18n="cliDl">下载</span> · 100.7 MB</a><a class="cli-mirror" href="https://github.com/Leechuihui/FreeHarbor/releases/download/clients/Clash.Verge_2.6.0_amd64.deb" rel="nofollow" data-i18n="cliMirror">备份</a><button class="cli-copy" data-sum="0b2f77abbb1fd0c4bbf9069b5caa537e43fc78511175da7fbfc6de6de3d46e6d" data-label-key="cliCopy" data-copy-key="cliCopied" data-done="0">复制</button></span></div>
     </div>
   </div>
   <p class="sub" data-i18n="cliUsage">装好之后这样加节点：</p>
@@ -688,9 +703,9 @@
       thProto: '协议', thAddr: '地址', thLat: '延迟', thStatus: '状态',
       h3guide: '③ 图文教程', guideHint: '选你的系统，照着点就行。',
       h4client: '④ 客户端下载',
-      cliHint: '装包直接下这里，上游在国内经常拉不动。全部是官方原包转存，不改名、不重打包，每个都附 SHA-256，下完先比对。',
+      cliHint: '主链给上游官方地址，本账号 GitHub 被风控时也能下；「备份」走本仓库转存。全部是官方原包，不改名、不重打包，每个都附 SHA-256，下完先比对。',
       cliCount: '个平台安装包', cliSumNote: '每个包都带 SHA-256', cliRelease: 'release 页',
-      cliUsage: '装好之后这样加节点：', cliOrigin: '上游原页', cliPending: 'SHA-256 待补', cliCopy: '复制', cliCopied: '已复制', cliDl: '下载',
+      cliUsage: '装好之后这样加节点：', cliOrigin: '上游原页', cliPending: 'SHA-256 待补', cliCopy: '复制', cliCopied: '已复制', cliDl: '下载', cliMirror: '备份', subMirror: '打不开就换 GitHub 备份：',
       cliSumOk: '每个包都带官方 SHA-256', cliSumPartial: '个包带官方 SHA-256（其余待补）', cliSecure: '下完对一下 SHA-256 再装。',
       cliSecure: '下完对一下 SHA-256 再装，别用来源不明的同名包顶替。',
       cAndroid: '，加号 → 剪贴板导入',
@@ -738,9 +753,9 @@
       thProto: 'Protocol', thAddr: 'Address', thLat: 'Latency', thStatus: 'Status',
       h3guide: '3. Step-by-step guides', guideHint: 'Pick your system and follow along.',
       h4client: '4. Download a client',
-      cliHint: 'Grab the installers here: upstream is often unreachable from mainland China. Each one is the official original archive, mirrored as-is and listed with its SHA-256 - verify before installing.',
+      cliHint: 'The main link goes straight to the upstream original, so it still works when this account is rate-limited; "backup" goes through this repo. Each one is the official original archive, renamed nowhere, listed with its SHA-256 - verify before installing.',
       cliCount: 'platform packages', cliSumNote: 'every package carries a SHA-256', cliRelease: 'release page',
-      cliUsage: 'Once installed, add nodes like this:', cliOrigin: 'upstream', cliPending: 'SHA-256 pending', cliCopy: 'copy', cliCopied: 'copied', cliDl: 'download',
+      cliUsage: 'Once installed, add nodes like this:', cliOrigin: 'upstream', cliPending: 'SHA-256 pending', cliCopy: 'copy', cliCopied: 'copied', cliDl: 'download', cliMirror: 'backup', subMirror: 'If it will not open, use the GitHub backup:',
       cliSumOk: 'every package carries an official SHA-256', cliSumPartial: 'packages carry an official SHA-256 (rest pending)', cliSecure: 'Check the SHA-256 before installing.',
       cliSecure: 'Check the SHA-256 before installing; do not substitute a same-named archive from an unknown source.',
       cAndroid: '. Tap + and import from clipboard.',

@@ -12,7 +12,7 @@
 [![Egress verified](https://img.shields.io/badge/EGRESS-verified_by_xray-1C2A23?style=flat-square&labelColor=B48C4F)](#节点账簿)
 [![License](https://img.shields.io/badge/LICENSE-MIT-1C2A23?style=flat-square&labelColor=B48C4F)](LICENSE)
 
-**[简体中文](#中文)** &nbsp;·&nbsp; [English](#english) &nbsp;·&nbsp; [在线页面](%%PAGES%%) &nbsp;·&nbsp; [已验证订阅](%%RAW%%sub/verified.txt)
+**[简体中文](#中文)** &nbsp;·&nbsp; [English](#english) &nbsp;·&nbsp; [在线页面](%%PAGES%%) &nbsp;·&nbsp; [已验证订阅](%%SUB_VERIFIED%%)
 
 </div>
 
@@ -47,26 +47,34 @@
 **全部节点 · 明文**
 
 ```
-%%RAW%%sub/all.txt
+%%SUB_ALL%%
 ```
+
+If it is unreachable, use the GitHub backup: `%%SUB_ALL_MIRROR%%`
 
 **全部节点 · Base64**（v2rayN / Shadowrocket 兼容更好）
 
 ```
-%%RAW%%sub/all.base64.txt
+%%SUB_BASE64%%
 ```
+
+If it is unreachable, use the GitHub backup: `%%SUB_BASE64_MIRROR%%`
 
 **最快 20 条**
 
 ```
-%%RAW%%sub/best.txt
+%%SUB_BEST%%
 ```
+
+If it is unreachable, use the GitHub backup: `%%SUB_BEST_MIRROR%%`
 
 **已验证出网 · 推荐**（不会有导入即失效的节点）
 
 ```
-%%RAW%%sub/verified.txt
+%%SUB_VERIFIED%%
 ```
+
+If it is unreachable, use the GitHub backup: `%%SUB_VERIFIED_MIRROR%%`
 
 <img src="assets/brand/divider.svg" width="100%" alt="">
 
@@ -196,26 +204,34 @@ hysteria2 / tuic / ssr 无法用 xray 验证，Shadowsocks 则是 xray 26 起整
 **Everything, plain text**
 
 ```
-%%RAW%%sub/all.txt
+%%SUB_ALL%%
 ```
+
+If it is unreachable, use the GitHub backup: `%%SUB_ALL_MIRROR%%`
 
 **Everything, Base64** (better compatibility with v2rayN / Shadowrocket)
 
 ```
-%%RAW%%sub/all.base64.txt
+%%SUB_BASE64%%
 ```
+
+If it is unreachable, use the GitHub backup: `%%SUB_BASE64_MIRROR%%`
 
 **The fastest twenty**
 
 ```
-%%RAW%%sub/best.txt
+%%SUB_BEST%%
 ```
+
+If it is unreachable, use the GitHub backup: `%%SUB_BEST_MIRROR%%`
 
 **Verified egress only** (recommended — nothing that dies on import)
 
 ```
-%%RAW%%sub/verified.txt
+%%SUB_VERIFIED%%
 ```
+
+If it is unreachable, use the GitHub backup: `%%SUB_VERIFIED_MIRROR%%`
 
 <img src="assets/brand/divider.svg" width="100%" alt="">
 

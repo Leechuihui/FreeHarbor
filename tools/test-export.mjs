@@ -169,10 +169,24 @@ try {
   check(clPfs.join(',') === 'Windows,Macos,Linux', `块内平台序不对：${clPfs.join(',')}`);
   check(clRows.every((r) => r.includes('SHA-256')), '每行都该列出 SHA-256');
   check((html.match(/class="cli-copy"/g) || []).length === 4, '每个带校验值的包都该有复制按钮');
-  check(html.includes('releases/download/clients/'), '直链应指向本仓库 release');
+  // 主链走上游官方地址：账号被风控时本仓库 release 会整段 404
+  check(html.includes('https://up.test/c.deb'), '安装包主链应指向上游官方地址');
+  check((html.match(/class="cli-mirror"/g) || []).length === 4, '每个包都该有本仓库备份链接');
+  // 订阅正文必须给站点地址，GitHub raw 只作为备份摆在旁边
+  check(html.includes('https://blog.bgcbuilding.com/freeharbor/sub/all.txt'), '订阅正文应指向站点');
+  check(html.includes('https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/all.txt'), '订阅应保留 GitHub 备份地址');
+  // 首推档是 verified，明文地址必须排在 all 之前，否则首屏给出的是含死节点的那份
+  check(
+    html.indexOf('sub/verified.txt') < html.indexOf('sub/all.txt'),
+    'verified 订阅地址应排在 all 之前'
+  );
+  // 页脚「订阅全文」走占位符，PAGES_URL 换域名时不能留硬编码
+  check(/<a href="https:\/\/blog\.bgcbuilding\.com\/freeharbor\/sub\/all\.txt" rel="nofollow">订阅全文<\/a>/.test(html), '页脚订阅全文应指向站点');
   check(html.includes('68.5 MB'), '体积应按 MB 渲染');
   check(/cli-chip ok"><b>4<\/b> <span data-i18n="cliSumOk"/.test(html), '全部带校验值时覆盖率徽章应为成功态且计数为 4');
   check(readme.includes('Clash.Verge_2.5.10_amd64.deb'), 'README 缺少安装包直链');
+  check(readme.includes('https://up.test/c.deb'), 'README 安装包主链应指向上游');
+  check(readmeZh.includes('https://blog.bgcbuilding.com/freeharbor/sub/verified.txt'), 'README 订阅应指向站点');
   check(readme.includes('d'.repeat(64)), 'README 缺少安装包 SHA-256');
   check(readmeZh.includes('v2rayNG_2.3.15-fdroid_universal.apk'), '中文 README 缺少安装包直链');
   check(/^### 客户端安装包/m.test(readme), '双语 README 的安装包标题应为三级');

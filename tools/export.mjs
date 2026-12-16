@@ -27,7 +27,35 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OWNER = process.env.REPO_OWNER || 'Leechuihui';
 const REPO = process.env.REPO_NAME || 'FreeHarbor';
 const PAGES = process.env.PAGES_URL || 'https://blog.bgcbuilding.com/freeharbor/';
+// 站点根（带斜杠）。订阅和二维码都走这里（安装包见下方 cliLinks）：
+// raw.githubusercontent.com 与 github.com/releases 在匿名访问被风控时整段 404，
+// 静态站由 VPS 自己发布，不经过 GitHub，所以它才是可靠的那一路。
+const SITE = PAGES.replace(/\/*$/, '/');
+// raw 只留作兜底：GitHub 恢复匿名访问后仍能直接用这一行。
 const RAW = `https://raw.githubusercontent.com/${OWNER}/${REPO}/main/`;
+
+/** 订阅地址：站点为主，raw 作为镜像（页面上两者同时给出，让读者自行切换）。 */
+const subLinks = (path) => ({
+  url: SITE + path,
+  mirror: RAW + path,
+});
+/**
+ * 安装包链接：主链走上游官方 release，本仓库 release 作备份。
+ * 账号被风控时 github.com/<OWNER> 的 release 页和资产直链会整段 404，
+ * 而上游仓库（2dust / clash-verge-rev）照常可匿名下载，所以主链必须给上游。
+ * 站点目前不落安装包（VPS 只同步 index.html / assets / qr / sub / clients），
+ * 所以这里不走 SITE。
+ */
+const cliLinks = (name, origin) => ({
+  url: origin || `https://github.com/${OWNER}/${REPO}/releases/download/${process.env.CLIENTS_TAG || 'clients'}/${name}`,
+  mirror: `https://github.com/${OWNER}/${REPO}/releases/download/${process.env.CLIENTS_TAG || 'clients'}/${name}`,
+});
+const SUBS = {
+  all: subLinks('sub/all.txt'),
+  base64: subLinks('sub/all.base64.txt'),
+  best: subLinks('sub/best.txt'),
+  verified: subLinks('sub/verified.txt'),
+};
 
 const TOP_N = 200;
 const QR_N = 60;
@@ -122,10 +150,11 @@ async function qr(file, text) {
   await QRCode.toFile(join(ROOT, 'qr', file), text, QR_OPT);
 }
 
-await qr('subscribe-all.png', RAW + 'sub/all.txt');
-await qr('subscribe-base64.png', RAW + 'sub/all.base64.txt');
-await qr('subscribe-best.png', RAW + 'sub/best.txt');
-await qr('subscribe-verified.png', RAW + 'sub/verified.txt');
+// 二维码只编码一路地址，所以用站点：扫出来的是扫码那一刻就能打开的链接。
+await qr('subscribe-all.png', SUBS.all.url);
+await qr('subscribe-base64.png', SUBS.base64.url);
+await qr('subscribe-best.png', SUBS.best.url);
+await qr('subscribe-verified.png', SUBS.verified.url);
 await qr('pages.png', PAGES);
 
 for (let i = 0; i < Math.min(QR_N, nodes.length); i++) {
@@ -297,7 +326,7 @@ const clashDoc = {
 const clashHeader =
   '# 由 tools/export.mjs 自动生成，勿手改\n' +
   `# 节点数：${clashProxies.length}　更新：${new Date().toISOString()}\n` +
-  `# 订阅地址：${RAW}sub/all.txt\n\n`;
+  `# 订阅地址：${SUBS.all.url}\n# 镜像：${SUBS.all.mirror}\n\n`;
 
 const clash = clashHeader + yaml.dump(clashDoc, { lineWidth: 200, noRefs: true });
 await writeFile(join(ROOT, 'clients', 'clash.yaml'), clash);
@@ -561,8 +590,9 @@ const kernelSubs = kernel
     };
 
 // ---------- 客户端安装包区 ----------
-// 包已经由 clients.mjs 转存到本仓库自己的 release，页面只读 data/clients.json。
-// 上游在国内拉不动，所以给的是本站直链而不是 github.com/<上游>；
+// 包由 clients.mjs 转存到本仓库自己的 release，页面只读 data/clients.json。
+// 但本账号被风控时 github.com/<OWNER> 的 asset 直链同样 404，所以主链给上游
+// 官方地址（2dust / clash-verge-rev 匿名可用），本仓库 release 只当备份。
 // 文件仍是官方原包、不改名，校验值逐条列出。数据缺失时整区隐藏。
 const CL_PF_ORDER = ['android', 'windows', 'macos', 'linux'];
 const CL_HINT = {
@@ -603,13 +633,16 @@ const CL_APPS = clients
           .map((r) => {
             const sum = esc(r.sha256 || '');
             const hint = CL_HINT[r.platform] || { zh: '', en: '' };
+            // 主按钮走上游官方直链，次链接指向本仓库 release：本账号被风控 404 时主按钮仍可用。
+            const link = cliLinks(r.name, r.origin);
             return `      <div class="cli-row">` +
               `<span class="cli-pf"><span data-i18n="${esc(pfKey(r.platform))}">${esc(r.platform)}</span>` +
               (r.arch ? `<span class="cli-hint"> · ${esc(r.arch)}</span>` : '') +
               (hint.zh ? `<span class="cli-hint" data-hint-zh="${esc(hint.zh)}" data-hint-en="${esc(hint.en)}"> · ${esc(hint.zh)}</span>` : '') +
               `</span>` +
               `<span class="cli-sum" title="SHA-256 ${sum}">${sum ? 'SHA-256 ' + sum : '<span data-i18n="cliPending">SHA-256 待补</span>'}</span>` +
-              `<span><a class="cli-dl" href="${esc(r.url)}" rel="nofollow">${r.platform === 'android' ? 'APK' : '<span data-i18n="cliDl">下载</span>'} · ${mb(r.size || 0)}</a>` +
+              `<span><a class="cli-dl" href="${esc(link.url)}" rel="nofollow">${r.platform === 'android' ? 'APK' : '<span data-i18n="cliDl">下载</span>'} · ${mb(r.size || 0)}</a>` +
+              `<a class="cli-mirror" href="${esc(link.mirror)}" rel="nofollow" data-i18n="cliMirror">备份</a>` +
               (sum ? `<button class="cli-copy" data-sum="${sum}" data-label-key="cliCopy" data-copy-key="cliCopied" data-done="0">复制</button>` : '') +
               `</span></div>`;
           })
@@ -628,20 +661,20 @@ const clientSectionMd = (level, heading, intro, cols) =>
   !clients || !clTotal
     ? ''
     : `${'#'.repeat(level)} ${heading}\n\n${intro}\n\n| ${cols} |\n|---|---|---|---|\n${clients.apps
-        .flatMap((a) => a.assets.map((r) => `| ${esc(a.label)} | ${esc(r.platform)} | [${esc(r.name)}](${esc(r.url)}) | \`${esc(r.sha256 || '待补')}\` |`))
+        .flatMap((a) => a.assets.map((r) => `| ${esc(a.label)} | ${esc(r.platform)} | [${esc(r.name)}](${esc(cliLinks(r.name, r.origin).url)}) | \`${esc(r.sha256 || '待补')}\` |`))
         .join('\n')}\n`;
 
 const clClaimZh = clAllSum ? '全部带 SHA-256' : `${clSumCount} / ${clTotal} 个包带 SHA-256`;
 const clClaimEn = clAllSum ? 'all carrying a SHA-256' : `only ${clSumCount} of ${clTotal} carrying a SHA-256`;
 
 const CL_SECTION = clients
-  ? clientSectionMd(3, '客户端安装包', `上游在国内经常拉不动，这里全部转存到本仓库的 release，官方原包不改名，${clClaimZh}。`, '客户端 | 平台 | 包 | SHA-256')
+  ? clientSectionMd(3, '客户端安装包', `上游在国内经常拉不动，这里全部转存到本仓库的 release，官方原包不改名，${clClaimZh}；本账号的 GitHub 被风控打不开时，主链直接给上游官方地址，旁边「备份」才走本仓库。`, '客户端 | 平台 | 包 | SHA-256')
   : '';
 const CL_SECTION_ZH = clients
-  ? clientSectionMd(2, '客户端安装包', `上游在国内经常拉不动，这里全部转存到本仓库的 release，官方原包不改名，${clClaimZh}。`, '客户端 | 平台 | 包 | SHA-256')
+  ? clientSectionMd(2, '客户端安装包', `上游在国内经常拉不动，这里全部转存到本仓库的 release，官方原包不改名，${clClaimZh}；本账号的 GitHub 被风控打不开时，主链直接给上游官方地址，旁边「备份」才走本仓库。`, '客户端 | 平台 | 包 | SHA-256')
   : '';
 const CL_SECTION_EN = clients
-  ? clientSectionMd(3, 'Client installers', `Upstream is often unreachable from mainland China, so every package is mirrored to this repo's release — official originals, renamed nowhere, ${clClaimEn}.`, 'Client | Platform | Package | SHA-256')
+  ? clientSectionMd(3, 'Client installers', `Upstream is often unreachable from mainland China, so every package is mirrored to this repo's release — official originals, renamed nowhere, ${clClaimEn}. When this account's GitHub is rate-limited, the main link points straight at the upstream original and only the backup goes through the mirror.`, 'Client | Platform | Package | SHA-256')
   : '';
 
 const clientSubs = clients
@@ -697,6 +730,15 @@ const subs = {
   FRESH_HIDDEN: PUB_EPOCH ? '' : 'hidden',
   QR_N: Math.min(QR_N, nodes.length),
   RAW,
+  // 正文用站点地址，GitHub 那一路只作为备份链接摆在旁边
+  SUB_ALL: SUBS.all.url,
+  SUB_ALL_MIRROR: SUBS.all.mirror,
+  SUB_BASE64: SUBS.base64.url,
+  SUB_BASE64_MIRROR: SUBS.base64.mirror,
+  SUB_BEST: SUBS.best.url,
+  SUB_BEST_MIRROR: SUBS.best.mirror,
+  SUB_VERIFIED: SUBS.verified.url,
+  SUB_VERIFIED_MIRROR: SUBS.verified.mirror,
   OWNER,
   REPO,
   PAGES,

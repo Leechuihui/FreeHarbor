@@ -1,0 +1,82 @@
+#!/usr/bin/env node
+/**
+ * test-vps-order.mjs — 守住 deploy/vps/update.sh 里几步的相对顺序
+ *
+ * Actions 停用后，VPS 脚本是唯一的发布路径，这些顺序改错了同样静默：
+ *
+ *   1. 令牌必须在调用 api.github.com 的步骤之前 source。晚一行就是匿名
+ *      60 次/时，安装包镜像和内核索引会以 403 收场，然后被软处理吞掉。
+ *   2. 安装包镜像必须在 export 之前——页面渲染的是它的结果，挪到后面
+ *      渲染到的永远是上一轮那份 data/clients.json。
+ *   3. 内核索引同理，且必须在质量闸门之后，闸门不过就别白花请求。
+ *   4. 导出之后必须先做产物校验再同步/推送，空产物不该上线。
+ *
+ * 断言同样用行号比较，不跑脚本、不依赖执行环境。
+ */
+import { readFile } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const UPDATE = join(ROOT, 'deploy', 'vps', 'update.sh');
+const INSTALL = join(ROOT, 'deploy', 'vps', 'install.sh');
+
+const text = await readFile(UPDATE, 'utf8');
+const lines = text.split('\n');
+
+/** 某段文本首次出现的行号；找不到直接报错，免得改名后断言静默失效 */
+function lineOf(needle) {
+  const idx = lines.findIndex((l) => l.includes(needle));
+  if (idx < 0) {
+    console.error(`update.sh 里找不到「${needle}」，断言失效`);
+    process.exit(1);
+  }
+  return idx;
+}
+
+const at = {
+  token: lineOf('. "$ROOT/.gh-token"'),
+  kernel: lineOf('node tools/kernel.mjs'),
+  clients: lineOf('node tools/clients.mjs'),
+  gate: lineOf('node tools/quality-gate.mjs'),
+  stamp: lineOf('node tools/stamp.mjs'),
+  export: lineOf('node tools/export.mjs'),
+  guard: lineOf('test -s index.html'),
+  sync: lineOf('rsync -a --delete index.html'),
+  push: lineOf('git push -q origin HEAD:main'),
+};
+
+const fail = [];
+const need = (ok, msg) => {
+  if (!ok) fail.push(msg);
+};
+
+need(at.token < at.kernel, '令牌必须在 kernel.mjs 之前 source，否则匿名配额一轮就跑干');
+need(at.token < at.clients, '令牌必须在 clients.mjs 之前 source，否则镜像上传必 403');
+need(at.gate < at.kernel, '内核索引必须在质量闸门之后，闸门不过就别白花请求');
+need(at.kernel < at.export, '内核索引必须在 export 之前，否则页面渲染的是上一轮数据');
+need(at.clients < at.export, '安装包镜像必须在 export 之前，否则页面渲染的是上一轮数据');
+need(at.clients < at.stamp, '安装包镜像必须在写发布戳之前');
+need(at.export < at.guard, '产物校验必须在 export 之后，否则守的是上一轮产物');
+need(at.guard < at.sync, '产物校验必须在同步站点之前');
+need(at.guard < at.push, '产物校验必须在推送之前');
+
+// 令牌文件本身：install.sh 必须落盘并收紧权限，否则密钥是世界里可读的
+const install = await readFile(INSTALL, 'utf8');
+need(install.includes('.gh-token'), 'install.sh 必须把令牌落盘，否则 cron 里读不到');
+need(
+  /chmod 600 "?\$ROOT\/\.gh-token"?/.test(install),
+  'install.sh 必须 chmod 600 .gh-token'
+);
+
+// 密钥不能进版本库
+const gitignore = await readFile(join(ROOT, '.gitignore'), 'utf8');
+need(/^\.gh-token$/m.test(gitignore), '.gh-token 必须在 .gitignore 里');
+
+if (fail.length) {
+  console.error('deploy/vps/update.sh 顺序不对：');
+  for (const f of fail) console.error('  - ' + f);
+  process.exit(1);
+}
+
+console.log('update.sh 步骤顺序通过（令牌 → 闸门 → 索引 → 镜像 → 写戳 → 导出 → 校验 → 同步/推送）');

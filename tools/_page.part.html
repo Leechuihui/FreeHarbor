@@ -78,6 +78,8 @@
     background:var(--brass); transform:rotate(45deg);
   }
   .sub { color:var(--dim); margin:0 0 22px; font-size:13px; letter-spacing:.03em; }
+  /* 地址块之间的兜底提示：贴着上下两块，不要 .sub 的 22px 底边距 */
+  .subnote { color:var(--dim); margin:8px 0 6px; font-size:12px; letter-spacing:.03em; }
   .badge {
     display:inline-block; vertical-align:middle; margin-left:12px; font-family:var(--sans);
     font-size:10px; font-weight:600; letter-spacing:.18em; text-transform:uppercase;
@@ -242,6 +244,8 @@
   .cli-name { font-family:var(--serif); font-size:14px; letter-spacing:.04em; color:var(--ink); }
   .cli-ver { font-family:var(--mono); font-size:11px; color:var(--dim); }
   .cli-origin { font-size:11px; margin-left:auto; }
+  .cli-mirror { display:inline-block; vertical-align:middle; font-family:var(--mono); font-size:10px; color:var(--dim); margin-left:8px; border-bottom:1px dotted var(--line); }
+  .cli-mirror:hover { color:var(--brass); }
   .cli-row {
     display:grid; grid-template-columns:minmax(96px,1fr) minmax(0,2.4fr) auto;
     gap:10px; align-items:center; padding:10px 14px; border-bottom:1px solid var(--line);
@@ -352,11 +356,22 @@
     </div>
   </div>
   <p style="margin-top:14px"></p>
-  <div class="url">%%RAW%%sub/all.txt</div>
+  <div class="url">%%SUB_VERIFIED%%</div>
+  <p class="subnote" data-i18n="qrVerifiedHint">导入即用，没有死节点</p>
+  <p class="subnote" data-i18n="subMirror">打不开就换 GitHub 备份：</p>
+  <div class="url">%%SUB_VERIFIED_MIRROR%%</div>
   <p style="margin-top:10px"></p>
-  <div class="url">%%RAW%%sub/all.base64.txt</div>
+  <div class="url">%%SUB_ALL%%</div>
+  <p class="subnote" data-i18n="subMirror">打不开就换 GitHub 备份：</p>
+  <div class="url">%%SUB_ALL_MIRROR%%</div>
   <p style="margin-top:10px"></p>
-  <div class="url">%%RAW%%sub/best.txt</div>
+  <div class="url">%%SUB_BASE64%%</div>
+  <p class="subnote" data-i18n="subMirror">打不开就换 GitHub 备份：</p>
+  <div class="url">%%SUB_BASE64_MIRROR%%</div>
+  <p style="margin-top:10px"></p>
+  <div class="url">%%SUB_BEST%%</div>
+  <p class="subnote" data-i18n="subMirror">打不开就换 GitHub 备份：</p>
+  <div class="url">%%SUB_BEST_MIRROR%%</div>
 
   <p class="kicker"><span>Ⅲ</span><em data-i18n="kickNodes">节 点</em></p>
   <h2 data-i18n="h2direct">② 直接扫节点（不装订阅）</h2>
@@ -433,7 +448,7 @@
 
   <footer>
     <span data-i18n="footLeft">解析 / 探测 / 二维码全本地生成 · </span>
-    <a href="https://blog.bgcbuilding.com/freeharbor/sub/all.txt" rel="nofollow">订阅全文</a> ·
+    <a href="%%SUB_ALL%%" rel="nofollow">订阅全文</a> ·
     <a href="https://github.com/%%OWNER%%/%%REPO%%" data-i18n="footRepo">仓库源码</a>
     <br><small class="disclaimer" data-i18n="footNote">本站仅聚合公开来源的订阅链接，不托管、不运营任何代理服务；实际连接由各节点所有者提供。</small>
   </footer>
@@ -465,9 +480,9 @@
       thProto: '协议', thAddr: '地址', thLat: '延迟', thStatus: '状态',
       h3guide: '③ 图文教程', guideHint: '选你的系统，照着点就行。',
       h4client: '④ 客户端下载',
-      cliHint: '装包直接下这里，上游在国内经常拉不动。全部是官方原包转存，不改名、不重打包，每个都附 SHA-256，下完先比对。',
+      cliHint: '主链给上游官方地址，本账号 GitHub 被风控时也能下；「备份」走本仓库转存。全部是官方原包，不改名、不重打包，每个都附 SHA-256，下完先比对。',
       cliCount: '个平台安装包', cliSumNote: '每个包都带 SHA-256', cliRelease: 'release 页',
-      cliUsage: '装好之后这样加节点：', cliOrigin: '上游原页', cliPending: 'SHA-256 待补', cliCopy: '复制', cliCopied: '已复制', cliDl: '下载',
+      cliUsage: '装好之后这样加节点：', cliOrigin: '上游原页', cliPending: 'SHA-256 待补', cliCopy: '复制', cliCopied: '已复制', cliDl: '下载', cliMirror: '备份', subMirror: '打不开就换 GitHub 备份：',
       cliSumOk: '每个包都带官方 SHA-256', cliSumPartial: '个包带官方 SHA-256（其余待补）', cliSecure: '下完对一下 SHA-256 再装。',
       cliSecure: '下完对一下 SHA-256 再装，别用来源不明的同名包顶替。',
       cAndroid: '，加号 → 剪贴板导入',
@@ -515,9 +530,9 @@
       thProto: 'Protocol', thAddr: 'Address', thLat: 'Latency', thStatus: 'Status',
       h3guide: '3. Step-by-step guides', guideHint: 'Pick your system and follow along.',
       h4client: '4. Download a client',
-      cliHint: 'Grab the installers here: upstream is often unreachable from mainland China. Each one is the official original archive, mirrored as-is and listed with its SHA-256 - verify before installing.',
+      cliHint: 'The main link goes straight to the upstream original, so it still works when this account is rate-limited; "backup" goes through this repo. Each one is the official original archive, renamed nowhere, listed with its SHA-256 - verify before installing.',
       cliCount: 'platform packages', cliSumNote: 'every package carries a SHA-256', cliRelease: 'release page',
-      cliUsage: 'Once installed, add nodes like this:', cliOrigin: 'upstream', cliPending: 'SHA-256 pending', cliCopy: 'copy', cliCopied: 'copied', cliDl: 'download',
+      cliUsage: 'Once installed, add nodes like this:', cliOrigin: 'upstream', cliPending: 'SHA-256 pending', cliCopy: 'copy', cliCopied: 'copied', cliDl: 'download', cliMirror: 'backup', subMirror: 'If it will not open, use the GitHub backup:',
       cliSumOk: 'every package carries an official SHA-256', cliSumPartial: 'packages carry an official SHA-256 (rest pending)', cliSecure: 'Check the SHA-256 before installing.',
       cliSecure: 'Check the SHA-256 before installing; do not substitute a same-named archive from an unknown source.',
       cAndroid: '. Tap + and import from clipboard.',

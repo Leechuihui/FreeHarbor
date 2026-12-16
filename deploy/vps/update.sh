@@ -10,6 +10,14 @@ mkdir -p "$BIN"
 export PATH="$BIN:$PATH"
 export REPO_OWNER="Leechuihui"
 export REPO_NAME="FreeHarbor"
+# install.sh 落的令牌：clients.mjs / kernel.mjs 走 api.github.com 必须认证，
+# 否则一轮就撞上 60 次/时的匿名配额，安装包镜像静默失败、沿用旧数据。
+if [ -r "$ROOT/.gh-token" ]; then
+  # shellcheck disable=SC1090
+  . "$ROOT/.gh-token"
+  export GITHUB_TOKEN
+fi
+
 # 保守默认：探测规模小、并发低，减少被上游当成扫描的概率
 PROBE_LIMIT="${PROBE_LIMIT:-300}"
 VERIFY_CONCURRENCY="${VERIFY_CONCURRENCY:-4}"
@@ -97,6 +105,10 @@ else
 fi
 
 retry 3 15 node tools/kernel.mjs || log "kernel index failed, keeping previous data/kernel.json"
+
+# 安装包镜像：版本没变时只发几个 API 请求就退出，不会真下载。
+# 失败软处理，沿用上一份 data/clients.json，别让一次抽风打没下载区。
+retry 2 20 node tools/clients.mjs || log "client mirror failed, keeping previous data/clients.json"
 
 node tools/stamp.mjs
 node tools/export.mjs
