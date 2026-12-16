@@ -45,7 +45,7 @@ fi
 # 保守默认：探测规模小、并发低，减少被上游当成扫描的概率
 PROBE_LIMIT="${PROBE_LIMIT:-300}"
 VERIFY_CONCURRENCY="${VERIFY_CONCURRENCY:-4}"
-NODE_LIMIT="${NODE_LIMIT:-20}"
+NODE_LIMIT="${NODE_LIMIT:-40}"
 
 
 # 上一轮万一没跑完，本轮直接跳过，记忆留给下一班
@@ -131,13 +131,21 @@ if [ "${NODE_LIMIT:-0}" -gt 0 ]; then
     const picked = [];
     const seen = new Set();
     const add = (n) => { const k = n.uri || n.raw || n.host + ":" + n.port; if (seen.has(k)) return; seen.add(k); picked.push(n); };
-    // 1) 新加坡保底：延迟最低的 sgMin 条
+    // 1) 新加坡保底：延迟最低的 sgMin 条（只保证入选，不保证排前）
     const sgPicked = [];
     for (const n of ok) { if (isSg(n)) { add(n); sgPicked.push(n); if (sgPicked.length >= sgMin) break; } }
     // 2) 其余用全球最快补齐到 limit
     for (const n of ok) { if (picked.length >= limit) break; add(n); }
-    fs.writeFileSync(p, JSON.stringify(picked.slice(0, limit), null, 2));
-    console.log("kept", picked.length, "verified nodes (limit", limit + ", sg", sgPicked.length + ")");
+    // 3) 最终统一按延迟升序：最快的永远排最前，SG 只靠入选保底、按真实延迟归位
+    const final = picked
+      .slice(0, limit)
+      .sort((a, b) => {
+        const la = a.latency === undefined || a.latency === null ? Infinity : a.latency;
+        const lb = b.latency === undefined || b.latency === null ? Infinity : b.latency;
+        return la - lb;
+      });
+    fs.writeFileSync(p, JSON.stringify(final, null, 2));
+    console.log("kept", final.length, "verified nodes (limit", limit + ", sg", sgPicked.length + ")");
   '
 fi
 
