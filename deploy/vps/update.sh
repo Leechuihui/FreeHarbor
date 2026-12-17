@@ -241,6 +241,11 @@ if [ -n "${DEPLOY_DIR:-}" ]; then
   mkdir -p "$DEPLOY_DIR"
   rsync -a --delete index.html "$DEPLOY_DIR"/
   rsync -a --delete assets qr sub clients "$DEPLOY_DIR"/
+  # 安装包备份（大文件）：有 data/downloads 就同步；不 --delete，避免误删手工补的包
+  if [ -d data/downloads ]; then
+    mkdir -p "$DEPLOY_DIR/downloads"
+    rsync -a data/downloads/ "$DEPLOY_DIR/downloads/"
+  fi
   log "site synced to $DEPLOY_DIR"
 fi
 

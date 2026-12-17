@@ -27,7 +27,7 @@ import { lookupCountries } from './geo.mjs';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OWNER = process.env.REPO_OWNER || 'Leechuihui';
 const REPO = process.env.REPO_NAME || 'FreeHarbor';
-const PAGES = process.env.PAGES_URL || 'https://leechuihui.github.io/FreeHarbor/';
+const PAGES = process.env.PAGES_URL || 'https://blog.bgcbuilding.com/freeharbor/';
 // 站点根（带斜杠）。订阅和二维码都走这里（安装包见下方 cliLinks）：
 // raw.githubusercontent.com 与 github.com/releases 在匿名访问被风控时整段 404，
 // 静态站由 VPS 自己发布，不经过 GitHub，所以它才是可靠的那一路。
@@ -44,12 +44,12 @@ const subLinks = (path) => ({
  * 安装包链接：主链走上游官方 release，本仓库 release 作备份。
  * 账号被风控时 github.com/<OWNER> 的 release 页和资产直链会整段 404，
  * 而上游仓库（2dust / clash-verge-rev）照常可匿名下载，所以主链必须给上游。
- * 站点目前不落安装包（VPS 只同步 index.html / assets / qr / sub / clients），
- * 所以这里不走 SITE。
+ * 安装包备份落在本站 downloads/（VPS 同步），主链仍指向上游官方 release。
  */
 const cliLinks = (name, origin) => ({
-  url: origin || `https://github.com/${OWNER}/${REPO}/releases/download/${process.env.CLIENTS_TAG || 'clients'}/${name}`,
-  mirror: `https://github.com/${OWNER}/${REPO}/releases/download/${process.env.CLIENTS_TAG || 'clients'}/${name}`,
+  // 主链仍走上游官方；备份改走本站 downloads/，避免本账号 GitHub 被封后备份也挂。
+  url: origin || `${SITE}downloads/${name}`,
+  mirror: `${SITE}downloads/${name}`,
 });
 const SUBS = {
   all: subLinks('sub/all.txt'),
