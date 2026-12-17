@@ -23,6 +23,10 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(join(ROOT, 'package.json'));
 const yaml = require('js-yaml');
 const run = promisify(execFile);
+// 站点地址必须与 export.mjs 同源推导，换域名（VPS 镜像 → GitHub Pages）时
+// 测试不该再硬编码旧域名。
+const SITE = (process.env.PAGES_URL || 'https://leechuihui.github.io/FreeHarbor/').replace(/\/*$/, '/');
+const SITE_RE = SITE.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 const work = await mkdtemp(join(tmpdir(), 'export-test-'));
 try {
@@ -173,7 +177,7 @@ try {
   check(html.includes('https://up.test/c.deb'), '安装包主链应指向上游官方地址');
   check((html.match(/class="cli-mirror"/g) || []).length === 4, '每个包都该有本仓库备份链接');
   // 订阅正文必须给站点地址，GitHub raw 只作为备份摆在旁边
-  check(html.includes('https://blog.bgcbuilding.com/freeharbor/sub/all.txt'), '订阅正文应指向站点');
+  check(html.includes(SITE + 'sub/all.txt'), '订阅正文应指向站点');
   check(html.includes('https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/all.txt'), '订阅应保留 GitHub 备份地址');
   // 首推档是 verified，明文地址必须排在 all 之前，否则首屏给出的是含死节点的那份
   check(
@@ -181,12 +185,12 @@ try {
     'verified 订阅地址应排在 all 之前'
   );
   // 页脚「订阅全文」走占位符，PAGES_URL 换域名时不能留硬编码
-  check(/<a href="https:\/\/blog\.bgcbuilding\.com\/freeharbor\/sub\/all\.txt" rel="nofollow">订阅全文<\/a>/.test(html), '页脚订阅全文应指向站点');
+  check(html.includes(`<a href="${SITE}sub/all.txt" rel="nofollow">订阅全文</a>`), '页脚订阅全文应指向站点');
   check(html.includes('68.5 MB'), '体积应按 MB 渲染');
   check(/cli-chip ok"><b>4<\/b> <span data-i18n="cliSumOk"/.test(html), '全部带校验值时覆盖率徽章应为成功态且计数为 4');
   check(readme.includes('Clash.Verge_2.5.10_amd64.deb'), 'README 缺少安装包直链');
   check(readme.includes('https://up.test/c.deb'), 'README 安装包主链应指向上游');
-  check(readmeZh.includes('https://blog.bgcbuilding.com/freeharbor/sub/verified.txt'), 'README 订阅应指向站点');
+  check(readmeZh.includes(SITE + 'sub/verified.txt'), 'README 订阅应指向站点');
   // 「推荐」档必须排最前，和页面首屏一致；排在最后等于把含死节点的那份当默认
   for (const [name, doc, head] of [
     ['README.md 中文段', readme, '### 一键订阅'],

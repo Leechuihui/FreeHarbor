@@ -85,7 +85,7 @@ need(
 // 以「仅 20 条 < 25」被闸门卡死，只能靠验证降级成 degraded 才走得通。
 need(at.gate < at.limit, '节点上限截断必须在质量闸门之后，否则闸门恒不通过');
 need(
-  text.includes('.sort((a, b) =>') && text.includes('la - lb'),
+  (text.includes('.sort((a, b) =>') || text.includes('.sort(byTcp)')) && text.includes('la - lb'),
   '截断后必须按延迟升序排序，否则慢速的保底节点会污染榜首'
 );
 need(at.gate < at.kernel, '内核索引必须在质量闸门之后，闸门不过就别白花请求');
