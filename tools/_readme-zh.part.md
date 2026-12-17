@@ -7,7 +7,7 @@
 
 <br>
 
-[![Live Site](https://img.shields.io/badge/LIVE-blog.bgcbuilding.com%2Ffreeharbor-1C2A23?style=flat-square&labelColor=B48C4F)](%%PAGES%%)
+[![Live Site](https://img.shields.io/badge/LIVE-leechuihui.github.io%2FFreeHarbor-1C2A23?style=flat-square&labelColor=B48C4F)](%%PAGES%%)
 [![Auto update](https://img.shields.io/badge/AUTO--UPDATE-every_3_hours-1C2A23?style=flat-square&labelColor=B48C4F)](#刷新节律)
 [![Egress verified](https://img.shields.io/badge/EGRESS-verified_by_xray-1C2A23?style=flat-square&labelColor=B48C4F)](#节点账簿)
 [![License](https://img.shields.io/badge/LICENSE-MIT-1C2A23?style=flat-square&labelColor=B48C4F)](LICENSE)
@@ -22,14 +22,14 @@
 
 ## 港口简志
 
-**FreeHarbor / The Free Port** —— 永久免费、自动更新的 VPN 节点订阅港。只做四件事：抓取公开免费节点、逐个真实拨号验证、按延迟排出一张干净的名单、生成订阅与二维码。整条流水线跑在一台自有 VPS 的 cron 上。
+**FreeHarbor / The Free Port** —— 永久免费、自动更新的 VPN 节点订阅港。只做四件事：抓取公开免费节点、逐个真实拨号验证、按延迟排出一张干净的名单、生成订阅与二维码。抓取与出网验证跑在自有 VPS；站点与订阅发布到 GitHub Pages，避免自建域名超时。
 
 <img src="assets/brand/triptych.svg" width="100%" alt="每三小时自动刷新 · 真实出网验证 · 中英双语">
 
 |  |  |
 |:--|:--|
-| **在线页面** | [blog.bgcbuilding.com/freeharbor](%%PAGES%%) |
-| **刷新节律** | 每 3 小时，由自有 VPS 的 cron 自动完成 |
+| **在线页面** | [leechuihui.github.io/FreeHarbor](%%PAGES%%) |
+| **刷新节律** | 每 3 小时，抓取验证在自有 VPS，站点发布到 GitHub Pages |
 | **出网验证** | 每个节点经 Xray-core 真实拨号后才上榜 |
 | **运行成本** | 一台自有 VPS + 公开源，无额外服务支出 |
 | **发布规模** | 每轮只保留延迟最低的 **40 条**已出网节点 |

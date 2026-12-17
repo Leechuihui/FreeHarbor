@@ -26,7 +26,7 @@ import { usernameOf } from './util.mjs';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OWNER = process.env.REPO_OWNER || 'Leechuihui';
 const REPO = process.env.REPO_NAME || 'FreeHarbor';
-const PAGES = process.env.PAGES_URL || 'https://blog.bgcbuilding.com/freeharbor/';
+const PAGES = process.env.PAGES_URL || 'https://leechuihui.github.io/FreeHarbor/';
 // 站点根（带斜杠）。订阅和二维码都走这里（安装包见下方 cliLinks）：
 // raw.githubusercontent.com 与 github.com/releases 在匿名访问被风控时整段 404，
 // 静态站由 VPS 自己发布，不经过 GitHub，所以它才是可靠的那一路。

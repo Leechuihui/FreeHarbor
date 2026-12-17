@@ -7,12 +7,12 @@
 
 <br>
 
-[![Live Site](https://img.shields.io/badge/LIVE-blog.bgcbuilding.com%2Ffreeharbor-1C2A23?style=flat-square&labelColor=B48C4F)](https://blog.bgcbuilding.com/freeharbor/)
+[![Live Site](https://img.shields.io/badge/LIVE-leechuihui.github.io%2FFreeHarbor-1C2A23?style=flat-square&labelColor=B48C4F)](https://leechuihui.github.io/FreeHarbor/)
 [![Auto update](https://img.shields.io/badge/AUTO--UPDATE-every_3_hours-1C2A23?style=flat-square&labelColor=B48C4F)](#刷新节律)
 [![Egress verified](https://img.shields.io/badge/EGRESS-verified_by_xray-1C2A23?style=flat-square&labelColor=B48C4F)](#节点账簿)
 [![License](https://img.shields.io/badge/LICENSE-MIT-1C2A23?style=flat-square&labelColor=B48C4F)](LICENSE)
 
-[English](README.md) &nbsp;·&nbsp; **简体中文** &nbsp;·&nbsp; [在线页面](https://blog.bgcbuilding.com/freeharbor/) &nbsp;·&nbsp; [已验证订阅](https://blog.bgcbuilding.com/freeharbor/sub/verified.txt)
+[English](README.md) &nbsp;·&nbsp; **简体中文** &nbsp;·&nbsp; [在线页面](https://leechuihui.github.io/FreeHarbor/) &nbsp;·&nbsp; [已验证订阅](https://leechuihui.github.io/FreeHarbor/sub/verified.txt)
 
 </div>
 
@@ -22,14 +22,14 @@
 
 ## 港口简志
 
-**FreeHarbor / The Free Port** —— 永久免费、自动更新的 VPN 节点订阅港。只做四件事：抓取公开免费节点、逐个真实拨号验证、按延迟排出一张干净的名单、生成订阅与二维码。整条流水线跑在一台自有 VPS 的 cron 上。
+**FreeHarbor / The Free Port** —— 永久免费、自动更新的 VPN 节点订阅港。只做四件事：抓取公开免费节点、逐个真实拨号验证、按延迟排出一张干净的名单、生成订阅与二维码。抓取与出网验证跑在自有 VPS；站点与订阅发布到 GitHub Pages，避免自建域名超时。
 
 <img src="assets/brand/triptych.svg" width="100%" alt="每三小时自动刷新 · 真实出网验证 · 中英双语">
 
 |  |  |
 |:--|:--|
-| **在线页面** | [blog.bgcbuilding.com/freeharbor](https://blog.bgcbuilding.com/freeharbor/) |
-| **刷新节律** | 每 3 小时，由自有 VPS 的 cron 自动完成 |
+| **在线页面** | [leechuihui.github.io/FreeHarbor](https://leechuihui.github.io/FreeHarbor/) |
+| **刷新节律** | 每 3 小时，抓取验证在自有 VPS，站点发布到 GitHub Pages |
 | **出网验证** | 每个节点经 Xray-core 真实拨号后才上榜 |
 | **运行成本** | 一台自有 VPS + 公开源，无额外服务支出 |
 | **发布规模** | 每轮只保留延迟最低的 **40 条**已出网节点 |
@@ -47,7 +47,7 @@
 **已验证出网 · 推荐**（不会有导入即失效的节点）
 
 ```
-https://blog.bgcbuilding.com/freeharbor/sub/verified.txt
+https://leechuihui.github.io/FreeHarbor/sub/verified.txt
 ```
 
 打不开就换 GitHub 备份： `https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/verified.txt`
@@ -55,7 +55,7 @@ https://blog.bgcbuilding.com/freeharbor/sub/verified.txt
 **全部节点 · 明文**
 
 ```
-https://blog.bgcbuilding.com/freeharbor/sub/all.txt
+https://leechuihui.github.io/FreeHarbor/sub/all.txt
 ```
 
 打不开就换 GitHub 备份： `https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/all.txt`
@@ -63,7 +63,7 @@ https://blog.bgcbuilding.com/freeharbor/sub/all.txt
 **全部节点 · Base64**（v2rayN / Shadowrocket 兼容更好）
 
 ```
-https://blog.bgcbuilding.com/freeharbor/sub/all.base64.txt
+https://leechuihui.github.io/FreeHarbor/sub/all.base64.txt
 ```
 
 打不开就换 GitHub 备份： `https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/all.base64.txt`
@@ -71,7 +71,7 @@ https://blog.bgcbuilding.com/freeharbor/sub/all.base64.txt
 **最快 40 条**
 
 ```
-https://blog.bgcbuilding.com/freeharbor/sub/best.txt
+https://leechuihui.github.io/FreeHarbor/sub/best.txt
 ```
 
 打不开就换 GitHub 备份： `https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/best.txt`
@@ -166,7 +166,7 @@ https://blog.bgcbuilding.com/freeharbor/sub/best.txt
 - 未验证（协议不支持 / 连不通 / 超出验证名额）：**0**
 - 最快延迟：**1 ms**
 - 协议分布：vless 18 · vmess 8 · trojan 1
-- 更新时间：2026-12-17 12:24:29 UTC
+- 更新时间：2026-12-17 12:29:34 UTC
 
 <img src="assets/brand/divider.svg" width="100%" alt="">
 
@@ -221,9 +221,9 @@ hysteria2 / tuic / ssr 无法用 xray 验证，Shadowsocks 则是 xray 26 起整
 
 ## 订阅更新（RSS）
 
-**已验证订阅：** https://blog.bgcbuilding.com/freeharbor/sub/verified.txt
+**已验证订阅：** https://leechuihui.github.io/FreeHarbor/sub/verified.txt
 
-[订阅源全文（含未验证）](https://blog.bgcbuilding.com/freeharbor/sub/all.txt) · [RSS feed](https://blog.bgcbuilding.com/freeharbor/sub/all.txt)
+[订阅源全文（含未验证）](https://leechuihui.github.io/FreeHarbor/sub/all.txt) · [RSS feed](https://leechuihui.github.io/FreeHarbor/sub/all.txt)
 
 <div align="center">
 
