@@ -25,7 +25,7 @@ const yaml = require('js-yaml');
 const run = promisify(execFile);
 // 站点地址必须与 export.mjs 同源推导，换域名（VPS 镜像 → GitHub Pages）时
 // 测试不该再硬编码旧域名。
-const SITE = (process.env.PAGES_URL || 'https://leechuihui.github.io/FreeHarbor/').replace(/\/*$/, '/');
+const SITE = (process.env.PAGES_URL || 'https://blog.bgcbuilding.com/freeharbor/').replace(/\/*$/, '/');
 const SITE_RE = SITE.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 const work = await mkdtemp(join(tmpdir(), 'export-test-'));
