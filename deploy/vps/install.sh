@@ -50,12 +50,12 @@ if [ -n "${GITHUB_TOKEN:-}" ]; then
 fi
 
 touch /var/log/freeharbor.log
-# cron 按宿主时区解释：本机是 UTC，所以 */3 落在 00/03/06/09/12/15/18/21 点，
+# cron 按宿主时区解释：本机是 UTC，所以 每小时 :17 触发（宿主时区 UTC），
 # 触发点是 03:17 UTC，没有 01:17 或 02:17。照 UTC+8 的钟点等会一直等空。
 # 覆盖值必须写进 cron 行本身：cron 不读 shell 配置，写在这里才会生效；
 # 重跑 install.sh 会整行重写，漏写就退回代码默认值（NODE_LIMIT=20 却按
 # GATE_MIN_OK=25 卡闸门，小规模探测轮必挂）。
-CRON_LINE="17 */3 * * * /usr/bin/flock -n $ROOT/.cron.lock env JITTER=1200 PROBE_LIMIT=300 VERIFY_CONCURRENCY=4 NODE_LIMIT=20 GATE_MIN_RATIO=0.05 GATE_MIN_OK=10 DEPLOY_DIR=/var/www/blog/freeharbor $ROOT/deploy/vps/update.sh >> /var/log/freeharbor.log 2>&1"
+CRON_LINE="17 * * * * /usr/bin/flock -n $ROOT/.cron.lock env JITTER=240 PROBE_LIMIT=800 VERIFY_CONCURRENCY=5 NODE_LIMIT=40 MAX_LATENCY_MS=30 VERIFY_TIMEOUT_MS=10000 SG_MIN=8 GATE_MIN_RATIO=0.05 GATE_MIN_OK=10 DEPLOY_DIR=/var/www/blog/freeharbor PAGES_URL=https://blog.bgcbuilding.com/freeharbor/ $ROOT/deploy/vps/update.sh >> /var/log/freeharbor.log 2>&1"
 ( crontab -l 2>/dev/null \
     | grep -v 'freeharbor/deploy/vps/update.sh' \
     | grep -v 'freeharbor/deploy/vps/test.sh' || true
