@@ -7,7 +7,7 @@ name: stale-watchdog
 # 看门狗一次都没被触发）。真正扛住的是 update 每小时敲两次 + 闸门。
 # 这里补的是「update 跑了但连续失败」那一类，和 :07/:37 错开。
 # 每小时检查一次线上数据的年龄，超过阈值就用 workflow_dispatch 立刻补一轮。
-# workflow_dispatch 不受 cron 丢火影响，所以这是「每 3 小时一定有新数据」的最后保障。
+# workflow_dispatch 不受 cron 丢火影响，所以这是「每 1 小时一定有新数据」的最后保障。
 #
 # 三级处置（按 data/published.json 的年龄）：
 #   < MAX_AGE     什么都不做

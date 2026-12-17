@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/hero-dark.svg">
-  <img src="assets/brand/hero-light.svg" width="100%" alt="FreeHarbor 自由港 —— 永久免费、每三小时自动刷新的已验证节点订阅">
+  <img src="assets/brand/hero-light.svg" width="100%" alt="FreeHarbor 自由港 —— 永久免费、每一小时自动刷新的已验证节点订阅">
 </picture>
 
 <br>
@@ -26,12 +26,12 @@
 
 **FreeHarbor / The Free Port** —— 永久免费、自动更新的 VPN 节点订阅港。只做四件事：抓取公开免费节点、逐个真实拨号验证、按延迟排出一张干净的名单、生成订阅与二维码。抓取与出网验证跑在自有 VPS；站点与订阅发布到 GitHub Pages，避免自建域名超时。
 
-<img src="assets/brand/triptych.svg" width="100%" alt="每三小时自动刷新 · 真实出网验证 · 中英双语">
+<img src="assets/brand/triptych.svg" width="100%" alt="每一小时自动刷新 · 真实出网验证 · 中英双语">
 
 |  |  |
 |:--|:--|
 | **在线页面** | [leechuihui.github.io/FreeHarbor](https://blog.bgcbuilding.com/freeharbor/) |
-| **刷新节律** | 每 3 小时，抓取验证在自有 VPS，站点发布到 GitHub Pages |
+| **刷新节律** | 每 1 小时，抓取验证在自有 VPS，站点发布到 GitHub Pages |
 | **出网验证** | 每个节点经 Xray-core 真实拨号后才上榜 |
 | **运行成本** | 一台自有 VPS + 公开源，无额外服务支出 |
 | **发布规模** | 每轮只保留延迟最低的 **40 条**已出网节点 |
@@ -166,7 +166,7 @@ If it is unreachable, use the GitHub backup: `https://raw.githubusercontent.com/
 - 未验证（协议不支持 / 连不通 / 超出验证名额）：**0**
 - 最快延迟：**2 ms**
 - 协议分布：vless 19 · vmess 12 · trojan 3
-- 更新时间：2026-12-17 15:45:22 UTC
+- 更新时间：2026-12-17 15:45:47 UTC
 
 <img src="assets/brand/divider.svg" width="100%" alt="">
 
@@ -238,7 +238,7 @@ hysteria2 / tuic / ssr 无法用 xray 验证，Shadowsocks 则是 xray 26 起整
 |  |  |
 |:--|:--|
 | **Live page** | [leechuihui.github.io/FreeHarbor](https://blog.bgcbuilding.com/freeharbor/) |
-| **Cadence** | every 3 hours, by cron on our own VPS |
+| **Cadence** | every 1 hour, by cron on our own VPS |
 | **Egress check** | every node is dialled through Xray-core before it may board |
 | **Cost** | one small VPS, public sources, no extra services |
 | **Pool** | only the **20** lowest-latency verified nodes are published |
@@ -373,7 +373,7 @@ Every node here was really dialled with this core. The version is pinned and nev
 - Unverified (unsupported protocol / unreachable / over the quota): **0**
 - Fastest latency: **2 ms**
 - By protocol: vless 19 · vmess 12 · trojan 3
-- Updated: 2026-12-17 15:45:22 UTC
+- Updated: 2026-12-17 15:45:47 UTC
 
 <img src="assets/brand/divider.svg" width="100%" alt="">
 

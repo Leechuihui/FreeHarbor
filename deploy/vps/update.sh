@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # FreeHarbor 刷新一轮：抓取 → 解析 → 探测 → 真实出网验证 → 质量闸 → 导出 → 推送。
-# 由 cron 每 3 小时调用（见 install.sh），flock 防止两轮重叠。
+# 由 cron 每 1 小时调用（见 install.sh），flock 防止两轮重叠。
 set -euo pipefail
 
 cd "$(dirname "$0")/../.."
