@@ -2,6 +2,16 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
+<script>
+/* GitHub Pages 仅作跳转入口，主站在 blog.bgcbuilding.com，降低账号风控影响 */
+(function(){
+  var h=location.hostname||'';
+  if(/github\.io$/i.test(h) || h==='leechuihui.github.io'){
+    location.replace('https://blog.bgcbuilding.com/freeharbor/'+location.search+location.hash);
+  }
+})();
+</script>
+
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FreeHarbor 自由港 · 永久免费 VPN 节点 | 1小时自动刷新·全网最低延迟</title>
 <meta name="description" content="FreeHarbor 自由港 — 永久免费的 VPN 节点订阅，每 1 小时自动刷新，扫码即连。全网最低延迟，已验证出网节点实时排序，零服务器成本。">
