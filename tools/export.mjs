@@ -22,6 +22,7 @@ import { fileURLToPath } from 'node:url';
 import QRCode from 'qrcode';
 import * as yaml from 'js-yaml';
 import { usernameOf } from './util.mjs';
+import { lookupCountries } from './geo.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OWNER = process.env.REPO_OWNER || 'Leechuihui';
@@ -103,16 +104,23 @@ if (!picked.length) {
   process.exit(1);
 }
 
-/** 重命名：协议-延迟ms-序号，并重建 URI 的 #fragment */
+/** 重命名：国家码-协议-延迟ms-序号，并重建 URI 的 #fragment */
 function rename(node, i) {
   // 未验证 / 连不通的节点没有 latency，别拼出 undefinedms
   const lat = node.latency === undefined ? '-' : `${node.latency}ms`;
-  const name = `${node.proto.toUpperCase()}-${lat}-${String(i + 1).padStart(3, '0')}`;
+  const cc = node.cc ? `${node.cc}-` : '';
+  const name = `${cc}${node.proto.toUpperCase()}-${lat}-${String(i + 1).padStart(3, '0')}`;
   const raw = node.raw.includes('#') ? node.raw.slice(0, node.raw.indexOf('#')) : node.raw;
   return { ...node, name, uri: `${raw}#${encodeURIComponent(name)}` };
 }
 
-const nodes = picked.map(rename);
+// 用拨号 IP 查国家；查不到就留空，页面显示「—」
+const geoMap = await lookupCountries(picked.map((n) => n.dial || n.host));
+const pickedGeo = picked.map((n) => {
+  const g = geoMap.get(n.dial || n.host);
+  return g ? { ...n, cc: g.cc, countryEn: g.en, countryZh: g.zh, flag: g.flag } : { ...n };
+});
+const nodes = pickedGeo.map(rename);
 
 for (const dir of ['sub', 'qr', 'clients']) {
   await rm(join(ROOT, dir), { recursive: true, force: true });
@@ -434,14 +442,19 @@ await writeFile(join(ROOT, 'clients', 'singbox.json'), JSON.stringify(singbox, n
 
 // ---------- 页面 ----------
 const rows = nodes.slice(0, QR_N).map(
-  (n, i) => `        <tr>
+  (n, i) => {
+    const geo = n.cc
+      ? `<span class="geo" data-flag="${n.flag || ''}" data-zh="${n.countryZh || n.cc}" data-en="${n.countryEn || n.cc}">${n.flag ? n.flag + ' ' : ''}${n.countryZh || n.cc}</span>`
+      : `<span class="geo dim">—</span>`;
+    return `        <tr>
           <td class="idx">${String(i + 1).padStart(3, '0')}</td>
           <td><span class="tag ${n.proto}">${n.proto}</span></td>
-          <td class="host">${n.host}:${n.port}</td>
+          <td class="host">${geo} <span class="ip">${n.host}:${n.port}</span></td>
           <td class="lat">${n.verified === 'ok' ? `${n.latency} ms` : '—'}</td>
           <td data-status="${n.verified === 'ok' ? 'ok' : 'skip'}"><span class="${n.verified === 'ok' ? 'ok' : 'skip'}">${n.verified === 'ok' ? '已出网' : '未验证'}</span></td>
           <td><button class="qr-btn" data-qr="qr/node-${String(i + 1).padStart(3, '0')}.png">二维码</button></td>
-        </tr>`
+        </tr>`;
+  }
 ).join('\n');
 
 // ---------- 内核下载区 ----------

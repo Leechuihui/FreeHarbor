@@ -171,6 +171,13 @@
   tbody tr:hover { background:#FBF6EA; }
   .idx { color:var(--dim); font-family:var(--mono); font-size:12px; }
   .host { font-family:var(--mono); font-size:12px; color:var(--ink2); }
+  .host .geo {
+    display:inline-block; min-width:4.5em; margin-right:8px;
+    font-family:var(--sans); font-size:12px; color:var(--ink); letter-spacing:0;
+    text-transform:none; white-space:nowrap;
+  }
+  .host .geo.dim { color:var(--dim); min-width:1.2em; }
+  .host .ip { color:var(--ink2); }
   .lat {
     font-family:var(--serif); font-size:14px; color:var(--brassDeep);
     font-variant-numeric:tabular-nums;
@@ -570,6 +577,11 @@
     });
     document.querySelectorAll('td[data-status]').forEach(function (td) {
       td.textContent = STATUS[td.getAttribute('data-status')][lang];
+    });
+    document.querySelectorAll('.geo[data-zh]').forEach(function (el) {
+      var flag = el.getAttribute('data-flag') || '';
+      var name = lang === 'en' ? (el.getAttribute('data-en') || '') : (el.getAttribute('data-zh') || '');
+      el.textContent = (flag ? flag + ' ' : '') + name;
     });
     document.querySelectorAll('.guide-img').forEach(function (img) {
       img.src = lang === 'en' ? img.dataset.en : img.dataset.zh;

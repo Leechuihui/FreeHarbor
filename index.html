@@ -171,6 +171,13 @@
   tbody tr:hover { background:#FBF6EA; }
   .idx { color:var(--dim); font-family:var(--mono); font-size:12px; }
   .host { font-family:var(--mono); font-size:12px; color:var(--ink2); }
+  .host .geo {
+    display:inline-block; min-width:4.5em; margin-right:8px;
+    font-family:var(--sans); font-size:12px; color:var(--ink); letter-spacing:0;
+    text-transform:none; white-space:nowrap;
+  }
+  .host .geo.dim { color:var(--dim); min-width:1.2em; }
+  .host .ip { color:var(--ink2); }
   .lat {
     font-family:var(--serif); font-size:14px; color:var(--brassDeep);
     font-variant-numeric:tabular-nums;
@@ -382,7 +389,7 @@
         <tr>
           <td class="idx">001</td>
           <td><span class="tag vmess">vmess</span></td>
-          <td class="host">84.17.41.2:18000</td>
+          <td class="host"><span class="geo" data-flag="🇺🇸" data-zh="美国" data-en="United States">🇺🇸 美国</span> <span class="ip">84.17.41.2:18000</span></td>
           <td class="lat">45 ms</td>
           <td data-status="ok"><span class="ok">已出网</span></td>
           <td><button class="qr-btn" data-qr="qr/node-001.png">二维码</button></td>
@@ -766,7 +773,7 @@
         <tr>
           <td class="idx">049</td>
           <td><span class="tag vmess">vmess</span></td>
-          <td class="host">178.93.212.116:1270</td>
+          <td class="host"><span class="geo" data-flag="🇨🇦" data-zh="加拿大" data-en="Canada">🇨🇦 加拿大</span> <span class="ip">178.93.212.116:1270</span></td>
           <td class="lat">269 ms</td>
           <td data-status="ok"><span class="ok">已出网</span></td>
           <td><button class="qr-btn" data-qr="qr/node-049.png">二维码</button></td>
@@ -1113,6 +1120,11 @@
     });
     document.querySelectorAll('td[data-status]').forEach(function (td) {
       td.textContent = STATUS[td.getAttribute('data-status')][lang];
+    });
+    document.querySelectorAll('.geo[data-zh]').forEach(function (el) {
+      var flag = el.getAttribute('data-flag') || '';
+      var name = lang === 'en' ? (el.getAttribute('data-en') || '') : (el.getAttribute('data-zh') || '');
+      el.textContent = (flag ? flag + ' ' : '') + name;
     });
     document.querySelectorAll('.guide-img').forEach(function (img) {
       img.src = lang === 'en' ? img.dataset.en : img.dataset.zh;
