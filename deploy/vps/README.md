@@ -7,7 +7,7 @@ every node through Xray) never happens on GitHub's runners.
 ## One-time setup
 
 ```bash
-# on the VPS; either a write-enabled deploy key, or a token:
+# on the refresh host; either a write-enabled deploy key, or a token:
 GITHUB_TOKEN=<token with repo scope> ROOT=/opt/freeharbor deploy/vps/install.sh
 ```
 

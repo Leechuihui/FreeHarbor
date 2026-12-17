@@ -14,10 +14,10 @@ export REPO_NAME="FreeHarbor"
 log() { printf '[freeharbor %s] %s\n' "$(date -u '+%F %T UTC')" "$*"; }
 # install.sh 落的令牌：clients.mjs / kernel.mjs 走 api.github.com 必须认证，
 # 否则一轮就撞上 60 次/时的匿名配额，安装包镜像静默失败、沿用旧数据。
-# 令牌可能还没落盘（install.sh 只在首次安装时跑，VPS 不会自动重跑它）：
+# 令牌可能还没落盘（install.sh 只在首次安装时跑，安装后不会自动重跑它）：
 # 那就自举一次补写。两条路，缺一不可：
 #   1) origin 里内嵌的凭据 https://<user>:<token>@github.com/...（install.sh 落的形式）
-#   2) git 的 credential helper（credential.helper=store）。VPS 上 origin 常被改成
+#   2) git 的 credential helper（credential.helper=store）。运行环境里 origin 常被改成
 #      不带凭据的裸 URL，只认第 1 条会永远取到空值、匿名撞 60/h 配额，
 #      客户端镜像于是每轮 401 静默失败（data/clients.json 停在旧时间）。
 if [ ! -r "$ROOT/.gh-token" ]; then

@@ -12,7 +12,7 @@ A cron job on our own VPS refreshes the project every three hours:
 - Logs: `/var/log/freeharbor.log`
 
 GitHub Actions no longer performs network egress. The repository only stores
-results; the pipeline that scrapes and dials nodes runs on the VPS.
+results; the pipeline that scrapes and dials nodes runs on the refresh host.
 
 ## Freshness Monitoring
 
