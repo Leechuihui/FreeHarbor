@@ -253,7 +253,7 @@ git add -A
 if git diff --cached --quiet; then
   log "no changes"
 else
-  git -c user.name='FreeHarbor VPS' -c user.email='freeharbor-vps@users.noreply.github.com' \
+  git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
     commit -q -m "chore: refresh nodes $(date -u '+%Y-%m-%d %H:%M UTC')"
   pushed=0
   for i in 1 2 3; do
@@ -278,7 +278,7 @@ if [ "$MODE" = verified ]; then
   if git diff --cached --quiet; then
     log "baseline unchanged"
   else
-    git -c user.name='FreeHarbor VPS' -c user.email='freeharbor-vps@users.noreply.github.com' \
+    git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
       commit -q -m "chore: record verified baseline $(date -u '+%Y-%m-%d %H:%M UTC')"
     git push -q origin HEAD:main || log "baseline push failed, data already live"
   fi

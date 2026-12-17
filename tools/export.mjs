@@ -30,7 +30,7 @@ const REPO = process.env.REPO_NAME || 'FreeHarbor';
 const PAGES = process.env.PAGES_URL || 'https://blog.bgcbuilding.com/freeharbor/';
 // 站点根（带斜杠）。订阅和二维码都走这里（安装包见下方 cliLinks）：
 // raw.githubusercontent.com 与 github.com/releases 在匿名访问被风控时整段 404，
-// 静态站由 VPS 自己发布，不经过 GitHub，所以它才是可靠的那一路。
+// 静态站由主站自动发布，不经过 GitHub，所以它才是可靠的那一路。
 const SITE = PAGES.replace(/\/*$/, '/');
 // raw 只留作兜底：GitHub 恢复匿名访问后仍能直接用这一行。
 const RAW = `https://raw.githubusercontent.com/${OWNER}/${REPO}/main/`;
@@ -44,7 +44,7 @@ const subLinks = (path) => ({
  * 安装包链接：主链走上游官方 release，本仓库 release 作备份。
  * 账号被风控时 github.com/<OWNER> 的 release 页和资产直链会整段 404，
  * 而上游仓库（2dust / clash-verge-rev）照常可匿名下载，所以主链必须给上游。
- * 安装包备份落在本站 downloads/（VPS 同步），主链仍指向上游官方 release。
+ * 安装包备份落在本站 downloads/（主站同步），主链仍指向上游官方 release。
  */
 const cliLinks = (name, origin) => ({
   // 主链仍走上游官方；备份改走本站 downloads/，避免本账号 GitHub 被封后备份也挂。
