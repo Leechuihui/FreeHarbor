@@ -119,25 +119,62 @@ fi
 # 必须排在质量闸门之后：闸门按 verified.json 的 ok 条数计，MIN_OK 默认 25，
 # 若先削到 20 条，非退化轮就会以「仅 20 条 < 25」被闸门直接卡死。
 if [ "${NODE_LIMIT:-0}" -gt 0 ]; then
-  NODE_LIMIT="$NODE_LIMIT" SG_MIN="${SG_MIN:-2}" SG_CACHE="data/sg-cache.json" SG_TTL_H="${SG_TTL_H:-24}" node -e '
+  # MAX_LATENCY_MS：按 TCP 探测延迟上限筛选（0=不限）。新加坡保底仍强制入选。
+  NODE_LIMIT="$NODE_LIMIT" SG_MIN="${SG_MIN:-2}" SG_CACHE="data/sg-cache.json" SG_TTL_H="${SG_TTL_H:-24}" MAX_LATENCY_MS="${MAX_LATENCY_MS:-0}" node -e '
     const fs = require("fs");
     const p = "data/verified.json";
     const list = JSON.parse(fs.readFileSync(p, "utf8"));
     const limit = +process.env.NODE_LIMIT;
     const sgMin = +process.env.SG_MIN;
+    const maxLat = +process.env.MAX_LATENCY_MS || 0;
     const pat = /(singapore|新加坡|sg-|-sg|_sg|\bsg\b|🇸🇬)/i;
     const isSg = (n) => pat.test(String(n.name || "")) || pat.test(String((n.raw || n.uri || "").slice(0, 200)));
-    const ok = list.filter((n) => n.verified === "ok"); // 已按延迟升序
     const keyOf = (n) => n.uri || n.raw || n.host + ":" + n.port;
+
+    // TCP 探测延迟表（data/checked.json）
+    let checked = [];
+    try { checked = JSON.parse(fs.readFileSync("data/checked.json", "utf8")); } catch { checked = []; }
+    const tcpMap = new Map();
+    for (const n of checked) {
+      const k = keyOf(n);
+      if (typeof n.latency === "number") tcpMap.set(k, n.latency);
+    }
+
+    const ok = list.filter((n) => n.verified === "ok").map((n) => {
+      const tcp = tcpMap.has(keyOf(n)) ? tcpMap.get(keyOf(n)) : null;
+      // 导出/排序用 TCP 延迟；保留 egressMs 备查
+      const out = { ...n, egressMs: n.latency, tcpLatency: tcp };
+      if (tcp !== null) out.latency = tcp;
+      return out;
+    });
+
+    const byTcp = (a, b) => {
+      const la = a.latency === undefined || a.latency === null ? Infinity : a.latency;
+      const lb = b.latency === undefined || b.latency === null ? Infinity : b.latency;
+      return la - lb;
+    };
+    ok.sort(byTcp);
+
+    const pool = maxLat > 0
+      ? ok.filter((n) => typeof n.tcpLatency === "number" && n.tcpLatency <= maxLat)
+      : ok;
+
     const picked = [];
     const seen = new Set();
     const add = (n) => { const k = keyOf(n); if (seen.has(k)) return false; seen.add(k); picked.push(n); return true; };
 
-    // 1) 新加坡保底：延迟最低的 sgMin 条（只保证入选，不保证排前）
+    // 1) 新加坡保底：优先 TCP<=maxLat 的 SG，不够再从全部已验证 SG 里补
     const sgPicked = [];
-    for (const n of ok) { if (isSg(n)) { if (add(n)) sgPicked.push(n); if (sgPicked.length >= sgMin) break; } }
+    const sgSources = [
+      ...ok.filter(isSg).filter((n) => maxLat <= 0 || (typeof n.tcpLatency === "number" && n.tcpLatency <= maxLat)),
+      ...ok.filter(isSg),
+    ];
+    for (const n of sgSources) {
+      if (sgPicked.length >= sgMin) break;
+      if (add(n)) sgPicked.push(n);
+    }
 
-    // 2) 当轮 SG 不足 sgMin：从持久缓存兜底（免费 SG 可用率<1%，某轮全挂很正常）
+    // 2) 当轮 SG 不足：缓存兜底
     const cachePath = process.env.SG_CACHE;
     const ttlMs = (+process.env.SG_TTL_H) * 3600 * 1000;
     let cache = [];
@@ -146,34 +183,28 @@ if [ "${NODE_LIMIT:-0}" -gt 0 ]; then
     if (sgPicked.length < sgMin && sgMin > 0) {
       for (const c of cache) {
         if (!isSg(c)) continue;
-        if (c.savedAt && now - c.savedAt > ttlMs) continue; // 过期淘汰，避免僵尸节点
+        if (c.savedAt && now - c.savedAt > ttlMs) continue;
         const n = { ...c, verified: "ok" }; delete n.savedAt;
+        if (typeof n.latency !== "number" && tcpMap.has(keyOf(n))) n.latency = tcpMap.get(keyOf(n));
         if (add(n)) sgPicked.push(n);
         if (sgPicked.length >= sgMin) break;
       }
     }
 
-    // 3) 其余用全球最快补齐到 limit
-    for (const n of ok) { if (picked.length >= limit) break; add(n); }
+    // 3) 其余用 TCP 合格池补齐
+    for (const n of pool) { if (picked.length >= limit) break; add(n); }
 
-    // 4) 最终统一按延迟升序：最快的永远排最前，SG 只靠入选保底、按真实延迟归位
-    const final = picked
-      .slice(0, limit)
-      .sort((a, b) => {
-        const la = a.latency === undefined || a.latency === null ? Infinity : a.latency;
-        const lb = b.latency === undefined || b.latency === null ? Infinity : b.latency;
-        return la - lb;
-      });
+    const final = picked.slice(0, limit).sort(byTcp);
     fs.writeFileSync(p, JSON.stringify(final, null, 2));
 
-    // 5) 刷新持久缓存：当轮验证通过的 SG 全部入缓存（带时间戳），其余未过期的保留
     const freshSg = ok.filter(isSg).map((n) => ({ ...n, savedAt: now }));
     const keepKeys = new Set(freshSg.map(keyOf));
     const kept = cache.filter((c) => !keepKeys.has(keyOf(c)) && (!c.savedAt || now - c.savedAt <= ttlMs));
     const newCache = [...freshSg, ...kept].slice(0, 30);
     try { fs.writeFileSync(cachePath, JSON.stringify(newCache, null, 2)); } catch (e) { console.error("SG 缓存写入失败:", e.message); }
 
-    console.log("kept", final.length, "verified nodes (limit", limit + ", sg", sgPicked.length + ", cache", newCache.length + ")");
+    const over = final.filter((n) => maxLat > 0 && typeof n.latency === "number" && n.latency > maxLat).length;
+    console.log("kept", final.length, "nodes (limit", limit + ", sg", sgPicked.length + ", tcpMax", maxLat || "off" + ", overMax", over + ", cache", newCache.length + ")");
   '
 fi
 
