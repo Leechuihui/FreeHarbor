@@ -127,7 +127,7 @@ if [ "${NODE_LIMIT:-0}" -gt 0 ]; then
     const limit = +process.env.NODE_LIMIT;
     const sgMin = +process.env.SG_MIN;
     const maxLat = +process.env.MAX_LATENCY_MS || 0;
-    const pat = /(singapore|新加坡|sg-|-sg|_sg|\bsg\b|🇸🇬)/i;
+    const pat = /(singapore|新加坡|sg-|-sg|_sg|\bsg\b|🇸🇬|proxyip\.sg|\.sg\.)/i;
     const isSg = (n) => pat.test(String(n.name || "")) || pat.test(String((n.raw || n.uri || "").slice(0, 200)));
     const keyOf = (n) => n.uri || n.raw || n.host + ":" + n.port;
 
