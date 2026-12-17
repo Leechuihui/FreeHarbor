@@ -162,11 +162,11 @@ If it is unreachable, use the GitHub backup: `https://raw.githubusercontent.com/
 
 ### 节点账簿
 
-- 已验证出网：**472**
+- 已验证出网：**29**
 - 未验证（协议不支持 / 连不通 / 超出验证名额）：**0**
-- 最快延迟：**69 ms**
-- 协议分布：vless 239 · vmess 223 · trojan 10
-- 更新时间：2026-12-17 16:19:02 UTC
+- 最快延迟：**1 ms**
+- 协议分布：vless 15 · vmess 12 · trojan 2
+- 更新时间：2026-12-17 16:21:37 UTC
 
 <img src="assets/brand/divider.svg" width="100%" alt="">
 
@@ -369,11 +369,11 @@ Every node here was really dialled with this core. The version is pinned and nev
 
 ### Current nodes
 
-- Verified online: **472**
+- Verified online: **29**
 - Unverified (unsupported protocol / unreachable / over the quota): **0**
-- Fastest latency: **69 ms**
-- By protocol: vless 239 · vmess 223 · trojan 10
-- Updated: 2026-12-17 16:19:02 UTC
+- Fastest latency: **1 ms**
+- By protocol: vless 15 · vmess 12 · trojan 2
+- Updated: 2026-12-17 16:21:37 UTC
 
 <img src="assets/brand/divider.svg" width="100%" alt="">
 
