@@ -4,9 +4,9 @@ This document describes the automated update rules for the FreeHarbor project.
 
 ## Update Schedule
 
-A cron job on our own VPS refreshes the project every three hours:
+A scheduled job refreshes the project every hour:
 
-- Runner: `deploy/vps/update.sh` on a single VPS, driven by cron
+- Runner: scheduled `deploy/vps/update.sh`
 - Schedule: `17 */3 * * *` (three-hourly, offset from the hour)
 - Concurrency: guarded by `flock`, so a slow round never overlaps the next
 - Logs: `/var/log/freeharbor.log`

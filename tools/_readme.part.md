@@ -24,16 +24,16 @@
 
 ### 港口简志
 
-**FreeHarbor / The Free Port** —— 永久免费、自动更新的 VPN 节点订阅港。只做四件事：抓取公开免费节点、逐个真实拨号验证、按延迟排出一张干净的名单、生成订阅与二维码。抓取与出网验证跑在自有 VPS；站点与订阅发布到 GitHub Pages，避免自建域名超时。
+**FreeHarbor / The Free Port** —— 永久免费、自动更新的 VPN 节点订阅港。只做四件事：抓取公开免费节点、逐个真实拨号验证、按延迟排出一张干净的名单、生成订阅与二维码。定时自动抓取并做真实出网验证；主站发布订阅与页面。
 
 <img src="assets/brand/triptych.svg" width="100%" alt="每一小时自动刷新 · 真实出网验证 · 中英双语">
 
 |  |  |
 |:--|:--|
 | **在线页面** | [leechuihui.github.io/FreeHarbor](%%PAGES%%) |
-| **刷新节律** | 每 1 小时，抓取验证在自有 VPS，站点发布到 GitHub Pages |
+| **刷新节律** | 每 1 小时自动刷新，主站持续发布 |
 | **出网验证** | 每个节点经 Xray-core 真实拨号后才上榜 |
-| **运行成本** | 一台自有 VPS + 公开源，无额外服务支出 |
+| **运行成本** | 公开源聚合，无额外服务支出 |
 | **发布规模** | 每轮只保留延迟最低的 **40 条**已出网节点 |
 
 > 页面顶部有一条新鲜度细线，按最近一次成功发布的时刻计算：绿色=新鲜，黄色=开始变旧，红色=该换客户端配置了。数据超过 8 小时没更新，细线会停在红色，提醒该更新接入配置了。
@@ -183,14 +183,14 @@ hysteria2 / tuic / ssr 无法用 xray 验证，Shadowsocks 则是 xray 26 起整
 
 ### The port
 
-**FreeHarbor / The Free Port** — a permanently free, auto-updating VPN node subscription harbour. It does four things: scrape public free nodes, dial each one for real, keep a clean list sorted by latency, and publish subscriptions plus QR codes. A cron job on our own VPS runs the whole thing every three hours.
+**FreeHarbor / The Free Port** — a permanently free, auto-updating VPN node subscription harbour. It does four things: scrape public free nodes, dial each one for real, keep a clean list sorted by latency, and publish subscriptions plus QR codes. A scheduled job refreshes the list automatically every hour.
 
 |  |  |
 |:--|:--|
 | **Live page** | [leechuihui.github.io/FreeHarbor](%%PAGES%%) |
-| **Cadence** | every 1 hour, by cron on our own VPS |
+| **Cadence** | every 1 hour, by scheduled refresh |
 | **Egress check** | every node is dialled through Xray-core before it may board |
-| **Cost** | one small VPS, public sources, no extra services |
+| **Cost** | public sources, no extra paid services |
 | **Pool** | only the **20** lowest-latency verified nodes are published |
 
 > The thin freshness bar at the top of the page follows the last successful publish: green = fresh, amber = ageing, red = time to re-import. If the data goes eight hours without an update, the freshness bar stays red to remind you to refresh your client config.

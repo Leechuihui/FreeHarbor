@@ -2,7 +2,7 @@
 /**
  * test-vps-order.mjs — 守住 deploy/vps/update.sh 里几步的相对顺序
  *
- * Actions 停用后，VPS 脚本是唯一的发布路径，这些顺序改错了同样静默：
+ * Actions 停用后，刷新脚本是主要发布路径，这些顺序改错了同样静默：
  *
  *   1. 令牌必须在调用 api.github.com 的步骤之前 source。晚一行就是匿名
  *      60 次/时，安装包镜像和内核索引会以 403 收场，然后被软处理吞掉。
@@ -63,7 +63,7 @@ const logUse = lines.findIndex((l) => /(^|[^\w-])log "/.test(l) && !l.startsWith
 need(logDef >= 0, 'update.sh 应有 log() 定义');
 need(logDef < logUse, 'log() 必须定义在第一次调用之前，否则 set -e 中断整轮');
 
-// 令牌文件可能还没落盘（install.sh 只在首次安装时跑，VPS 不会自动重跑它），
+// 令牌文件可能还没落盘（install.sh 只在首次安装时跑，之后不会自动重跑它），
 // 所以 update.sh 必须能从 origin 的 HTTPS 凭据里自举，否则升级上来的机器
 // 永远只有匿名配额。自举也必须发生在 source 之前。
 const tokens = lines.filter((l) => l.includes('.gh-token'));
@@ -74,7 +74,7 @@ need(
 );
 const bootstrapIdx = lines.findIndex((l) => l.includes('git remote get-url origin'));
 need(bootstrapIdx < at.token, '令牌自举必须在 source 之前');
-// 自举不能只认 origin 里内嵌的凭据：VPS 上 origin 常是裸 URL，
+// 自举不能只认 origin 里内嵌的凭据：运行环境里 origin 常是裸 URL，
 // 只认第 1 条会永远取空值 → 匿名撞 60/h 配额 → 客户端镜像每轮 401 静默失败。
 need(
   lines.some((l) => l.includes('git credential fill')),

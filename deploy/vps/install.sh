@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 在自有 VPS 上安装 FreeHarbor 的刷新管线（一次性执行）。
+# 安装 FreeHarbor 刷新管线（一次性执行）。
 # 前提：git / curl / unzip / node >= 22 / flock 已就绪；
 # 二选一：GITHUB_TOKEN=... 走 HTTPS，或事先配好可写 deploy key。
 set -euo pipefail
@@ -37,7 +37,7 @@ if [ ! -x .bin/xray ]; then
   chmod +x .bin/xray
 fi
 
-npm ci --no-audit --no-fund  # 含 devDeps：VPS 上要跑 npm test 替代 CI
+npm ci --no-audit --no-fund  # 含 devDeps：运行环境要跑 npm test 替代 CI
 chmod +x deploy/vps/update.sh deploy/vps/test.sh
 
 # cron 不继承当前 shell 的环境变量，令牌必须单独落盘给 update.sh 读：

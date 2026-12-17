@@ -23,7 +23,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(join(ROOT, 'package.json'));
 const yaml = require('js-yaml');
 const run = promisify(execFile);
-// 站点地址必须与 export.mjs 同源推导，换域名（VPS 镜像 → GitHub Pages）时
+// 站点地址必须与 export.mjs 同源推导，换域名（主站镜像 / Pages）时
 // 测试不该再硬编码旧域名。
 const SITE = (process.env.PAGES_URL || 'https://blog.bgcbuilding.com/freeharbor/').replace(/\/*$/, '/');
 const SITE_RE = SITE.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');

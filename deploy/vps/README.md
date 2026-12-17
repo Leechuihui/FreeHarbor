@@ -1,6 +1,6 @@
-# FreeHarbor on a VPS
+# FreeHarbor refresh runner
 
-The refresh pipeline runs on our own VPS instead of GitHub Actions, so the
+The refresh pipeline runs on a dedicated runner instead of GitHub Actions, so the
 repository only stores results. Network egress (fetching sources, dialling
 every node through Xray) never happens on GitHub's runners.
 
