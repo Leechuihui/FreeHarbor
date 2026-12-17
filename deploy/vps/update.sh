@@ -127,8 +127,17 @@ if [ "${NODE_LIMIT:-0}" -gt 0 ]; then
     const limit = +process.env.NODE_LIMIT;
     const sgMin = +process.env.SG_MIN;
     const maxLat = +process.env.MAX_LATENCY_MS || 0;
-    const pat = /(singapore|新加坡|sg-|-sg|_sg|\bsg\b|🇸🇬|proxyip\.sg|\.sg\.)/i;
-    const isSg = (n) => pat.test(String(n.name || "")) || pat.test(String((n.raw || n.uri || "").slice(0, 200)));
+    // 真新加坡：优先 IP 地理国家 SG；名字只认明确标记，避免 .sg SNI / 误伤
+    let geoCache = {};
+    try { geoCache = JSON.parse(fs.readFileSync("data/geo-cache.json", "utf8")); } catch { geoCache = {}; }
+    const namePat = /(singapore|新加坡|🇸🇬|(^|[\s#\-_.])sg[-_])/i;
+    const isSg = (n) => {
+      const host = String(n.dial || n.host || "");
+      const g = geoCache[host];
+      if (g && String(g.cc || "").toUpperCase() === "SG") return true;
+      const blob = String(n.name || "") + " " + String((n.raw || n.uri || "").slice(0, 200));
+      return namePat.test(blob);
+    };
     const keyOf = (n) => n.uri || n.raw || n.host + ":" + n.port;
 
     // TCP 探测延迟表（data/checked.json）

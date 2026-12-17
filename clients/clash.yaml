@@ -1,5 +1,5 @@
 # 由 tools/export.mjs 自动生成，勿手改
-# 节点数：27　更新：2026-12-17T15:33:40.427Z
+# 节点数：34　更新：2026-12-17T15:37:17.973Z
 # 订阅地址：https://blog.bgcbuilding.com/freeharbor/sub/all.txt
 # 镜像：https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/all.txt
 
@@ -320,7 +320,15 @@ proxies:
     sni: kargar001.pages.dev
     skipCertVerify: true
     udp: true
-  - name: SG-TROJAN-163ms-025
+  - name: SG-TROJAN-160ms-025
+    server: 45.135.228.80
+    port: 443
+    type: trojan
+    password: UX82473651
+    sni: faithful-lemming.otter826.click
+    skipCertVerify: true
+    udp: true
+  - name: SG-TROJAN-163ms-026
     server: 86.38.247.109
     port: 2087
     type: trojan
@@ -328,7 +336,7 @@ proxies:
     sni: ul-singapore1.09vpn.com
     skipCertVerify: true
     udp: true
-  - name: VLESS-199ms-026
+  - name: VLESS-199ms-027
     server: www.visa.com.sg
     port: 8443
     type: vless
@@ -342,7 +350,17 @@ proxies:
       headers:
         Host: ydyg0908.mynameiszt.eu.org
     udp: true
-  - name: CA-VLESS-335ms-027
+  - name: SG-VMESS-332ms-028
+    server: 158.178.239.36
+    port: 63360
+    type: vmess
+    uuid: 2dbf7b63-01d3-4e4c-b4e8-0aaf44d0afc4
+    alterId: 0
+    cipher: auto
+    tls: false
+    network: tcp
+    udp: true
+  - name: CA-VLESS-335ms-029
     server: 188.114.98.0
     port: 443
     type: vless
@@ -355,6 +373,60 @@ proxies:
       path: /proxyip=ProxyIP.SG.CMLiussss.Net
       headers:
         Host: whitecreeper.pages.dev
+    udp: true
+  - name: SG-VMESS-573ms-030
+    server: 149.88.23.202
+    port: 18000
+    type: vmess
+    uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+    alterId: 0
+    cipher: auto
+    tls: false
+    network: tcp
+    udp: true
+  - name: SG-VMESS-728ms-031
+    server: 178.83.114.114
+    port: 11371
+    type: vmess
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
+    tls: true
+    servername: xmfhlpy.com
+    network: tcp
+    udp: true
+  - name: SG-VMESS-730ms-032
+    server: 178.83.114.42
+    port: 11371
+    type: vmess
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
+    tls: true
+    servername: xmfhlpy.com
+    network: tcp
+    udp: true
+  - name: SG-VMESS-741ms-033
+    server: 178.83.114.107
+    port: 1270
+    type: vmess
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
+    tls: true
+    servername: xmfhlpy.com
+    network: tcp
+    udp: true
+  - name: SG-VMESS-746ms-034
+    server: 178.83.114.15
+    port: 11371
+    type: vmess
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
+    tls: true
+    servername: xmfhlpy.com
+    network: tcp
     udp: true
 proxy-groups:
   - name: 自动选择
@@ -387,9 +459,16 @@ proxy-groups:
       - VLESS-101ms-022
       - US-VLESS-112ms-023
       - TROJAN-134ms-024
-      - SG-TROJAN-163ms-025
-      - VLESS-199ms-026
-      - CA-VLESS-335ms-027
+      - SG-TROJAN-160ms-025
+      - SG-TROJAN-163ms-026
+      - VLESS-199ms-027
+      - SG-VMESS-332ms-028
+      - CA-VLESS-335ms-029
+      - SG-VMESS-573ms-030
+      - SG-VMESS-728ms-031
+      - SG-VMESS-730ms-032
+      - SG-VMESS-741ms-033
+      - SG-VMESS-746ms-034
   - name: 手动选择
     type: select
     proxies:
@@ -418,9 +497,16 @@ proxy-groups:
       - VLESS-101ms-022
       - US-VLESS-112ms-023
       - TROJAN-134ms-024
-      - SG-TROJAN-163ms-025
-      - VLESS-199ms-026
-      - CA-VLESS-335ms-027
+      - SG-TROJAN-160ms-025
+      - SG-TROJAN-163ms-026
+      - VLESS-199ms-027
+      - SG-VMESS-332ms-028
+      - CA-VLESS-335ms-029
+      - SG-VMESS-573ms-030
+      - SG-VMESS-728ms-031
+      - SG-VMESS-730ms-032
+      - SG-VMESS-741ms-033
+      - SG-VMESS-746ms-034
 rules:
   - GEOIP,CN,DIRECT
   - MATCH,自动选择
