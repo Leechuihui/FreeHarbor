@@ -29,7 +29,7 @@
 |  |  |
 |:--|:--|
 | **在线页面** | [leechuihui.github.io/FreeHarbor](https://leechuihui.github.io/FreeHarbor/) |
-| **刷新节律** | 每 3 小时，抓取验证在自有 VPS，站点发布到 GitHub Pages |
+| **刷新节律** | 每 1 小时，抓取验证在自有 VPS，站点发布到 GitHub Pages |
 | **出网验证** | 每个节点经 Xray-core 真实拨号后才上榜 |
 | **运行成本** | 一台自有 VPS + 公开源，无额外服务支出 |
 | **发布规模** | 每轮只保留延迟最低的 **40 条**已出网节点 |
@@ -162,11 +162,11 @@ https://leechuihui.github.io/FreeHarbor/sub/best.txt
 
 ## 节点账簿
 
-- 已验证出网：**447**
+- 已验证出网：**425**
 - 未验证（协议不支持 / 连不通 / 超出验证名额）：**0**
-- 最快延迟：**49 ms**
-- 协议分布：vmess 206 · vless 231 · trojan 10
-- 更新时间：2026-12-17 15:47:57 UTC
+- 最快延迟：**54 ms**
+- 协议分布：vmess 195 · vless 220 · trojan 10
+- 更新时间：2026-12-17 15:56:55 UTC
 
 <img src="assets/brand/divider.svg" width="100%" alt="">
 
