@@ -1,5 +1,5 @@
 # 由 tools/export.mjs 自动生成，勿手改
-# 节点数：40　更新：2026-12-22T00:21:39.219Z
+# 节点数：40　更新：2026-12-22T01:20:37.025Z
 # 订阅地址：https://blog.bgcbuilding.com/freeharbor/sub/all.txt
 # 镜像：https://raw.githubusercontent.com/Leechuihui/FreeHarbor/main/sub/all.txt
 
@@ -9,32 +9,87 @@ mode: rule
 log-level: info
 ipv6: false
 proxies:
-  - name: GB-VMESS-2ms-001
-    server: 87.83.1.6
-    port: 11371
-    type: vmess
-    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-    alterId: 0
-    cipher: auto
-    tls: true
-    servername: xmfhlpy.com
-    network: tcp
-    udp: true
-  - name: CA-VLESS-2ms-002
-    server: 188.114.97.6
+  - name: US-VLESS-0ms-001
+    server: 172.67.144.53
     port: 443
     type: vless
-    uuid: a8b1d666-d3ba-4b17-90c4-ba7514c74f78
+    uuid: bc591bd5-3fc9-9f3e-b194-939100000004
     tls: true
-    servername: xstack.mahanfixe.workers.dev
-    client-fingerprint: unsafe
+    servername: flow-turbo-727.deloy10120.workers.dev
+    client-fingerprint: chrome
     network: ws
     ws-opts:
-      path: /xiron
+      path: '%2Fsync'
       headers:
-        Host: xstack.mahanfixe.workers.dev
+        Host: flow-turbo-727.deloy10120.workers.dev
     udp: true
-  - name: US-VLESS-4ms-003
+  - name: US-VLESS-1ms-002
+    server: 104.16.250.204
+    port: 8443
+    type: vless
+    uuid: 51a0af77-a60c-4d9b-81a4-f50e1b38d90b
+    tls: true
+    servername: alphefedo7865.pages.dev
+    client-fingerprint: chrome
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: alphefedo7865.pages.dev
+    udp: true
+  - name: US-TROJAN-1ms-003
+    server: 104.18.42.98
+    port: 443
+    type: trojan
+    password: xhl549341
+    sni: tro.baiyi.cloudns.org
+    skipCertVerify: true
+    udp: true
+  - name: CA-VLESS-1ms-004
+    server: 188.114.96.9
+    port: 443
+    type: vless
+    uuid: 2e305ebe-f6e6-4689-b32f-cd04ab5ff541
+    tls: true
+    servername: IdB8ONMVbntuYT5t7t6cEJfw8vLrb.paGEs.DeV
+    client-fingerprint: chrome
+    network: ws
+    ws-opts:
+      path: /vl/9yvcoLdzdOXLUYfH7r5gwJhu1CHrj
+      headers:
+        Host: idb8onmvbntuyt5t7t6cejfw8vlrb.pages.dev
+    udp: true
+  - name: US-VLESS-1ms-005
+    server: 172.67.68.197
+    port: 443
+    type: vless
+    uuid: 13a35482-25e7-4939-831f-4fb3b70c493a
+    tls: true
+    servername: hhh-73a.pages.dev
+    client-fingerprint: chrome
+    network: ws
+    ws-opts:
+      path: /about/discuss/proxyip=proxyip.jp.cmliussss.net?ed=2560
+      headers:
+        Host: hhh-73a.pages.dev
+    udp: true
+  - name: US-TROJAN-1ms-006
+    server: 172.66.47.18
+    port: 443
+    type: trojan
+    password: e7TTceggMwUMg+aFN:F4
+    sni: APkD964o1oghlTghHt0L0Of.pAgeS.Dev
+    skipCertVerify: true
+    udp: true
+  - name: US-TROJAN-1ms-007
+    server: 104.18.43.174
+    port: 443
+    type: trojan
+    password: xhl549341
+    sni: tro.baiyi.cloudns.org
+    skipCertVerify: true
+    udp: true
+  - name: US-VLESS-1ms-008
     server: 104.16.156.110
     port: 8443
     type: vless
@@ -48,8 +103,36 @@ proxies:
       headers:
         Host: io2.nnnr.me
     udp: true
-  - name: IE-VMESS-9ms-004
-    server: 151.245.149.17
+  - name: US-VLESS-2ms-009
+    server: 172.67.163.209
+    port: 2087
+    type: vless
+    uuid: 51a0af77-a60c-4d9b-81a4-f50e1b38d90b
+    tls: true
+    servername: alphefedo7865.pages.dev
+    client-fingerprint: chrome
+    network: ws
+    ws-opts:
+      path: /
+      headers:
+        Host: alphefedo7865.pages.dev
+    udp: true
+  - name: US-VLESS-2ms-010
+    server: 104.19.49.72
+    port: 2096
+    type: vless
+    uuid: 53e5ac92-a903-4bdc-8218-251cd35491ac
+    tls: true
+    servername: sina-5sn.pages.dev
+    client-fingerprint: chrome
+    network: ws
+    ws-opts:
+      path: /htm
+      headers:
+        Host: sina-5sn.pages.dev
+    udp: true
+  - name: GB-VMESS-5ms-011
+    server: 158.173.134.208
     port: 1270
     type: vmess
     uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
@@ -59,30 +142,8 @@ proxies:
     servername: xmfhlpy.com
     network: tcp
     udp: true
-  - name: GB-VMESS-9ms-005
-    server: 87.82.61.78
-    port: 11371
-    type: vmess
-    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-    alterId: 0
-    cipher: auto
-    tls: true
-    servername: xmfhlpy.com
-    network: tcp
-    udp: true
-  - name: FR-VMESS-11ms-006
-    server: 87.85.245.8
-    port: 1270
-    type: vmess
-    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-    alterId: 0
-    cipher: auto
-    tls: true
-    servername: xmfhlpy.com
-    network: tcp
-    udp: true
-  - name: NL-VLESS-12ms-007
-    server: 95.155.131.133
+  - name: GB-VLESS-7ms-012
+    server: 87.82.61.115
     port: 52014
     type: vless
     uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
@@ -95,8 +156,8 @@ proxies:
     client-fingerprint: chrome
     network: tcp
     udp: true
-  - name: FR-VLESS-12ms-008
-    server: 178.92.58.43
+  - name: GB-VLESS-7ms-013
+    server: 87.82.61.25
     port: 52014
     type: vless
     uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
@@ -109,18 +170,7 @@ proxies:
     client-fingerprint: random
     network: tcp
     udp: true
-  - name: NL-VMESS-12ms-009
-    server: 147.90.31.8
-    port: 1270
-    type: vmess
-    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-    alterId: 0
-    cipher: auto
-    tls: true
-    servername: xmfhlpy.com
-    network: tcp
-    udp: true
-  - name: US-VLESS-13ms-010
+  - name: US-VLESS-8ms-014
     server: 104.24.90.95
     port: 443
     type: vless
@@ -134,21 +184,7 @@ proxies:
       headers:
         Host: msg-queue-a4158e-gw.rezamahandiz.workers.dev
     udp: true
-  - name: FR-VLESS-14ms-011
-    server: 178.92.58.7
-    port: 52014
-    type: vless
-    uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-    tls: true
-    servername: cloudflare.com
-    flow: xtls-rprx-vision
-    reality-opts:
-      public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-      short-id: d4b7e8c1a9f2b3e5
-    client-fingerprint: chrome
-    network: tcp
-    udp: true
-  - name: CA-VLESS-14ms-012
+  - name: CA-VLESS-8ms-015
     server: 188.114.97.6
     port: 443
     type: vless
@@ -162,8 +198,8 @@ proxies:
       headers:
         Host: dfsuporte.garena.com.ex33r.eu.cc
     udp: true
-  - name: GB-VMESS-15ms-013
-    server: 188.191.111.58
+  - name: GB-VMESS-8ms-016
+    server: 142.202.51.47
     port: 1270
     type: vmess
     uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
@@ -173,123 +209,21 @@ proxies:
     servername: xmfhlpy.com
     network: tcp
     udp: true
-  - name: BE-VMESS-15ms-014
-    server: 82.152.192.21
-    port: 11371
-    type: vmess
-    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-    alterId: 0
-    cipher: auto
-    tls: true
-    servername: xmfhlpy.com
-    network: tcp
-    udp: true
-  - name: FR-VMESS-16ms-015
-    server: 38.109.228.180
-    port: 1270
-    type: vmess
-    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-    alterId: 0
-    cipher: auto
-    tls: true
-    servername: xmfhlpy.com
-    network: tcp
-    udp: true
-  - name: DE-VMESS-18ms-016
-    server: 151.242.31.179
-    port: 1270
-    type: vmess
-    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-    alterId: 0
-    cipher: auto
-    tls: true
-    servername: xmfhlpy.com
-    network: tcp
-    udp: true
-  - name: DE-VMESS-18ms-017
-    server: 151.242.31.17
-    port: 1270
-    type: vmess
-    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-    alterId: 0
-    cipher: auto
-    tls: true
-    servername: xmfhlpy.com
-    network: tcp
-    udp: true
-  - name: SE-VLESS-19ms-018
-    server: 194.45.47.7
-    port: 52014
+  - name: FR-VLESS-10ms-017
+    server: 163.245.42.56
+    port: 443
     type: vless
-    uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+    uuid: b9bfa54d-bc44-4592-a6d6-89a9665d286f
     tls: true
-    servername: cloudflare.com
+    servername: mother-earth.fyi
     flow: xtls-rprx-vision
     reality-opts:
-      public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-      short-id: d4b7e8c1a9f2b3e5
+      public-key: SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc
+      short-id: ''
     client-fingerprint: chrome
     network: tcp
     udp: true
-  - name: DE-VMESS-19ms-019
-    server: 217.216.246.8
-    port: 1270
-    type: vmess
-    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-    alterId: 0
-    cipher: auto
-    tls: true
-    servername: xmfhlpy.com
-    network: tcp
-    udp: true
-  - name: GB-VMESS-19ms-020
-    server: 82.153.62.62
-    port: 1270
-    type: vmess
-    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-    alterId: 0
-    cipher: auto
-    tls: true
-    servername: xmfhlpy.com
-    network: tcp
-    udp: true
-  - name: DE-VMESS-19ms-021
-    server: 151.242.31.69
-    port: 11371
-    type: vmess
-    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-    alterId: 0
-    cipher: auto
-    tls: true
-    servername: xmfhlpy.com
-    network: tcp
-    udp: true
-  - name: DE-VMESS-19ms-022
-    server: 151.242.31.186
-    port: 11371
-    type: vmess
-    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-    alterId: 0
-    cipher: auto
-    tls: true
-    servername: xmfhlpy.com
-    network: tcp
-    udp: true
-  - name: GB-VLESS-19ms-023
-    server: 82.153.62.134
-    port: 52014
-    type: vless
-    uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-    tls: true
-    servername: cloudflare.com
-    flow: xtls-rprx-vision
-    reality-opts:
-      public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-      short-id: d4b7e8c1a9f2b3e5
-    client-fingerprint: random
-    network: tcp
-    udp: true
-  - name: US-VLESS-19ms-024
+  - name: US-VLESS-10ms-018
     server: 172.64.67.206
     port: 2083
     type: vless
@@ -303,95 +237,185 @@ proxies:
       headers:
         Host: io2.nnnr.me
     udp: true
-  - name: NL-VLESS-19ms-025
-    server: 79.182.70.190
-    port: 443
+  - name: NL-VLESS-11ms-019
+    server: 95.155.131.70
+    port: 52014
     type: vless
-    uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
+    uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
     tls: true
-    servername: fc82dfx.nl8.h1clayd.click
-    reality-opts:
-      public-key: dtO7khFLUkpFDQOtNzo4Th4hJKLoPSY2VtD_9k4Hgiw
-      short-id: 7b2b1a14a6e0630d
-    client-fingerprint: firefox
-    network: xhttp
-    udp: true
-  - name: DE-VMESS-20ms-026
-    server: 64.204.147.177
-    port: 11371
-    type: vmess
-    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-    alterId: 0
-    cipher: auto
-    tls: true
-    servername: xmfhlpy.com
-    network: tcp
-    udp: true
-  - name: GB-VMESS-20ms-027
-    server: 82.153.62.105
-    port: 11371
-    type: vmess
-    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-    alterId: 0
-    cipher: auto
-    tls: true
-    servername: xmfhlpy.com
-    network: tcp
-    udp: true
-  - name: GB-VMESS-20ms-028
-    server: 82.153.62.80
-    port: 1270
-    type: vmess
-    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-    alterId: 0
-    cipher: auto
-    tls: true
-    servername: xmfhlpy.com
-    network: tcp
-    udp: true
-  - name: GB-VMESS-20ms-029
-    server: 82.153.62.69
-    port: 11371
-    type: vmess
-    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-    alterId: 0
-    cipher: auto
-    tls: true
-    servername: xmfhlpy.com
-    network: tcp
-    udp: true
-  - name: DE-VMESS-20ms-030
-    server: 158.173.140.208
-    port: 1270
-    type: vmess
-    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-    alterId: 0
-    cipher: auto
-    tls: true
-    servername: xmfhlpy.com
-    network: tcp
-    udp: true
-  - name: GB-VLESS-21ms-031
-    server: 82.39.171.12
-    port: 443
-    type: vless
-    uuid: d65cc14c-f53f-4fe2-b262-97856601319c
-    tls: true
-    servername: yahoo.com
+    servername: cloudflare.com
     flow: xtls-rprx-vision
     reality-opts:
-      public-key: e2RLf57Li_-MDZGE9ss1BWPgP54mqRb5PfXhW2jcVVg
-      short-id: c39cc7310a
+      public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+      short-id: d4b7e8c1a9f2b3e5
+    client-fingerprint: random
+    network: tcp
+    udp: true
+  - name: NL-VLESS-12ms-020
+    server: 72.57.78.170
+    port: 443
+    type: vless
+    uuid: 30371d35-af2a-4ed4-a7c7-d45a03a37a4d
+    tls: true
+    servername: www.samsung.com
+    reality-opts:
+      public-key: AzPKg6bNSyxN9wWNYPbYKtxbh6z4OxyryhNoa_U-u2Y
+      short-id: fced7dc1d1f38b1e
+    client-fingerprint: chrome
+    network: xhttp
+    udp: true
+  - name: FR-VMESS-13ms-021
+    server: 178.93.91.17
+    port: 1270
+    type: vmess
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
+    tls: true
+    servername: xmfhlpy.com
+    network: tcp
+    udp: true
+  - name: FR-VLESS-13ms-022
+    server: 178.92.58.7
+    port: 52014
+    type: vless
+    uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+    tls: true
+    servername: cloudflare.com
+    flow: xtls-rprx-vision
+    reality-opts:
+      public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+      short-id: d4b7e8c1a9f2b3e5
     client-fingerprint: chrome
     network: tcp
     udp: true
-  - name: DE-TROJAN-24ms-032
-    server: 159.69.25.32
-    port: 2053
-    type: trojan
-    password: 790c6741-ea40-4af2-99e5-8eaf193d8acc
-    sni: wEb-50b051-Fd1a77.KInGneT7dMN.Biz.id
-    skipCertVerify: true
+  - name: NL-VMESS-13ms-023
+    server: 217.217.212.33
+    port: 11371
+    type: vmess
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
+    tls: true
+    servername: xmfhlpy.com
+    network: tcp
+    udp: true
+  - name: NL-VMESS-13ms-024
+    server: 147.90.31.8
+    port: 1270
+    type: vmess
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
+    tls: true
+    servername: xmfhlpy.com
+    network: tcp
+    udp: true
+  - name: NL-VMESS-13ms-025
+    server: 217.217.212.17
+    port: 1270
+    type: vmess
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
+    tls: true
+    servername: xmfhlpy.com
+    network: tcp
+    udp: true
+  - name: FR-VLESS-13ms-026
+    server: 79.127.169.139
+    port: 52014
+    type: vless
+    uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+    tls: true
+    servername: cloudflare.com
+    flow: xtls-rprx-vision
+    reality-opts:
+      public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+      short-id: d4b7e8c1a9f2b3e5
+    client-fingerprint: chrome
+    network: tcp
+    udp: true
+  - name: GB-VMESS-15ms-027
+    server: 188.191.111.58
+    port: 1270
+    type: vmess
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
+    tls: true
+    servername: xmfhlpy.com
+    network: tcp
+    udp: true
+  - name: BE-VLESS-15ms-028
+    server: 82.152.192.200
+    port: 52014
+    type: vless
+    uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+    tls: true
+    servername: cloudflare.com
+    flow: xtls-rprx-vision
+    reality-opts:
+      public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+      short-id: d4b7e8c1a9f2b3e5
+    client-fingerprint: chrome
+    network: tcp
+    udp: true
+  - name: BE-VLESS-15ms-029
+    server: 82.152.192.109
+    port: 52014
+    type: vless
+    uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+    tls: true
+    servername: cloudflare.com
+    flow: xtls-rprx-vision
+    reality-opts:
+      public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+      short-id: d4b7e8c1a9f2b3e5
+    client-fingerprint: firefox
+    network: tcp
+    udp: true
+  - name: BE-VLESS-15ms-030
+    server: 82.152.192.224
+    port: 52014
+    type: vless
+    uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+    tls: true
+    servername: cloudflare.com
+    flow: xtls-rprx-vision
+    reality-opts:
+      public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+      short-id: d4b7e8c1a9f2b3e5
+    client-fingerprint: firefox
+    network: tcp
+    udp: true
+  - name: FR-VLESS-16ms-031
+    server: 172.99.189.35
+    port: 52014
+    type: vless
+    uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+    tls: true
+    servername: cloudflare.com
+    flow: xtls-rprx-vision
+    reality-opts:
+      public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+      short-id: d4b7e8c1a9f2b3e5
+    client-fingerprint: random
+    network: tcp
+    udp: true
+  - name: DE-VLESS-18ms-032
+    server: 151.242.31.124
+    port: 52014
+    type: vless
+    uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+    tls: true
+    servername: cloudflare.com
+    flow: xtls-rprx-vision
+    reality-opts:
+      public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+      short-id: d4b7e8c1a9f2b3e5
+    client-fingerprint: random
+    network: tcp
     udp: true
   - name: SG-VLESS-159ms-033
     server: 178.83.114.115
@@ -407,16 +431,13 @@ proxies:
     client-fingerprint: chrome
     network: tcp
     udp: true
-  - name: SG-VMESS-159ms-034
-    server: 149.88.107.38
-    port: 1270
-    type: vmess
-    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-    alterId: 0
-    cipher: auto
-    tls: true
-    servername: xmfhlpy.com
-    network: tcp
+  - name: SG-TROJAN-160ms-034
+    server: 86.38.247.109
+    port: 2087
+    type: trojan
+    password: sshs8_6481354771
+    sni: ul-singapore1.09vpn.com
+    skipCertVerify: true
     udp: true
   - name: SG-TROJAN-160ms-035
     server: 45.135.228.80
@@ -438,6 +459,17 @@ proxies:
     network: tcp
     udp: true
   - name: SG-VMESS-161ms-037
+    server: 178.83.114.53
+    port: 1270
+    type: vmess
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
+    tls: true
+    servername: xmfhlpy.com
+    network: tcp
+    udp: true
+  - name: SG-VMESS-161ms-038
     server: 158.173.142.208
     port: 1270
     type: vmess
@@ -448,29 +480,18 @@ proxies:
     servername: xmfhlpy.com
     network: tcp
     udp: true
-  - name: SG-VLESS-161ms-038
-    server: 178.83.114.43
-    port: 52014
-    type: vless
-    uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  - name: SG-VMESS-168ms-039
+    server: 151.247.107.35
+    port: 1270
+    type: vmess
+    uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+    alterId: 0
+    cipher: auto
     tls: true
-    servername: cloudflare.com
-    flow: xtls-rprx-vision
-    reality-opts:
-      public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-      short-id: d4b7e8c1a9f2b3e5
-    client-fingerprint: random
+    servername: xmfhlpy.com
     network: tcp
     udp: true
-  - name: SG-TROJAN-169ms-039
-    server: 86.38.247.109
-    port: 2087
-    type: trojan
-    password: sshs8_6481354771
-    sni: ul-singapore1.09vpn.com
-    skipCertVerify: true
-    udp: true
-  - name: VLESS-1371ms-040
+  - name: VLESS-1533ms-040
     server: singapore.com
     port: 8443
     type: vless
@@ -491,90 +512,90 @@ proxy-groups:
     interval: 300
     tolerance: 50
     proxies:
-      - GB-VMESS-2ms-001
-      - CA-VLESS-2ms-002
-      - US-VLESS-4ms-003
-      - IE-VMESS-9ms-004
-      - GB-VMESS-9ms-005
-      - FR-VMESS-11ms-006
-      - NL-VLESS-12ms-007
-      - FR-VLESS-12ms-008
-      - NL-VMESS-12ms-009
-      - US-VLESS-13ms-010
-      - FR-VLESS-14ms-011
-      - CA-VLESS-14ms-012
-      - GB-VMESS-15ms-013
-      - BE-VMESS-15ms-014
-      - FR-VMESS-16ms-015
-      - DE-VMESS-18ms-016
-      - DE-VMESS-18ms-017
-      - SE-VLESS-19ms-018
-      - DE-VMESS-19ms-019
-      - GB-VMESS-19ms-020
-      - DE-VMESS-19ms-021
-      - DE-VMESS-19ms-022
-      - GB-VLESS-19ms-023
-      - US-VLESS-19ms-024
-      - NL-VLESS-19ms-025
-      - DE-VMESS-20ms-026
-      - GB-VMESS-20ms-027
-      - GB-VMESS-20ms-028
-      - GB-VMESS-20ms-029
-      - DE-VMESS-20ms-030
-      - GB-VLESS-21ms-031
-      - DE-TROJAN-24ms-032
+      - US-VLESS-0ms-001
+      - US-VLESS-1ms-002
+      - US-TROJAN-1ms-003
+      - CA-VLESS-1ms-004
+      - US-VLESS-1ms-005
+      - US-TROJAN-1ms-006
+      - US-TROJAN-1ms-007
+      - US-VLESS-1ms-008
+      - US-VLESS-2ms-009
+      - US-VLESS-2ms-010
+      - GB-VMESS-5ms-011
+      - GB-VLESS-7ms-012
+      - GB-VLESS-7ms-013
+      - US-VLESS-8ms-014
+      - CA-VLESS-8ms-015
+      - GB-VMESS-8ms-016
+      - FR-VLESS-10ms-017
+      - US-VLESS-10ms-018
+      - NL-VLESS-11ms-019
+      - NL-VLESS-12ms-020
+      - FR-VMESS-13ms-021
+      - FR-VLESS-13ms-022
+      - NL-VMESS-13ms-023
+      - NL-VMESS-13ms-024
+      - NL-VMESS-13ms-025
+      - FR-VLESS-13ms-026
+      - GB-VMESS-15ms-027
+      - BE-VLESS-15ms-028
+      - BE-VLESS-15ms-029
+      - BE-VLESS-15ms-030
+      - FR-VLESS-16ms-031
+      - DE-VLESS-18ms-032
       - SG-VLESS-159ms-033
-      - SG-VMESS-159ms-034
+      - SG-TROJAN-160ms-034
       - SG-TROJAN-160ms-035
       - SG-VMESS-160ms-036
       - SG-VMESS-161ms-037
-      - SG-VLESS-161ms-038
-      - SG-TROJAN-169ms-039
-      - VLESS-1371ms-040
+      - SG-VMESS-161ms-038
+      - SG-VMESS-168ms-039
+      - VLESS-1533ms-040
   - name: 手动选择
     type: select
     proxies:
       - 自动选择
-      - GB-VMESS-2ms-001
-      - CA-VLESS-2ms-002
-      - US-VLESS-4ms-003
-      - IE-VMESS-9ms-004
-      - GB-VMESS-9ms-005
-      - FR-VMESS-11ms-006
-      - NL-VLESS-12ms-007
-      - FR-VLESS-12ms-008
-      - NL-VMESS-12ms-009
-      - US-VLESS-13ms-010
-      - FR-VLESS-14ms-011
-      - CA-VLESS-14ms-012
-      - GB-VMESS-15ms-013
-      - BE-VMESS-15ms-014
-      - FR-VMESS-16ms-015
-      - DE-VMESS-18ms-016
-      - DE-VMESS-18ms-017
-      - SE-VLESS-19ms-018
-      - DE-VMESS-19ms-019
-      - GB-VMESS-19ms-020
-      - DE-VMESS-19ms-021
-      - DE-VMESS-19ms-022
-      - GB-VLESS-19ms-023
-      - US-VLESS-19ms-024
-      - NL-VLESS-19ms-025
-      - DE-VMESS-20ms-026
-      - GB-VMESS-20ms-027
-      - GB-VMESS-20ms-028
-      - GB-VMESS-20ms-029
-      - DE-VMESS-20ms-030
-      - GB-VLESS-21ms-031
-      - DE-TROJAN-24ms-032
+      - US-VLESS-0ms-001
+      - US-VLESS-1ms-002
+      - US-TROJAN-1ms-003
+      - CA-VLESS-1ms-004
+      - US-VLESS-1ms-005
+      - US-TROJAN-1ms-006
+      - US-TROJAN-1ms-007
+      - US-VLESS-1ms-008
+      - US-VLESS-2ms-009
+      - US-VLESS-2ms-010
+      - GB-VMESS-5ms-011
+      - GB-VLESS-7ms-012
+      - GB-VLESS-7ms-013
+      - US-VLESS-8ms-014
+      - CA-VLESS-8ms-015
+      - GB-VMESS-8ms-016
+      - FR-VLESS-10ms-017
+      - US-VLESS-10ms-018
+      - NL-VLESS-11ms-019
+      - NL-VLESS-12ms-020
+      - FR-VMESS-13ms-021
+      - FR-VLESS-13ms-022
+      - NL-VMESS-13ms-023
+      - NL-VMESS-13ms-024
+      - NL-VMESS-13ms-025
+      - FR-VLESS-13ms-026
+      - GB-VMESS-15ms-027
+      - BE-VLESS-15ms-028
+      - BE-VLESS-15ms-029
+      - BE-VLESS-15ms-030
+      - FR-VLESS-16ms-031
+      - DE-VLESS-18ms-032
       - SG-VLESS-159ms-033
-      - SG-VMESS-159ms-034
+      - SG-TROJAN-160ms-034
       - SG-TROJAN-160ms-035
       - SG-VMESS-160ms-036
       - SG-VMESS-161ms-037
-      - SG-VLESS-161ms-038
-      - SG-TROJAN-169ms-039
-      - VLESS-1371ms-040
+      - SG-VMESS-161ms-038
+      - SG-VMESS-168ms-039
+      - VLESS-1533ms-040
 rules:
   - GEOIP,CN,DIRECT
   - MATCH,自动选择
