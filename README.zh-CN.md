@@ -103,18 +103,6 @@ https://blog.bgcbuilding.com/freeharbor/sub/best.txt
 | 桌面 GUI | [Clash Verge Rev](https://github.com/clash-verge-rev/clash-verge-rev/releases/latest) | 导入 [clash.yaml](clients/clash.yaml) |
 | 全平台 CLI | [sing-box](https://github.com/SagerNet/sing-box/releases/latest) | 导入 [singbox.json](clients/singbox.json) |
 
-## 客户端安装包
-
-上游在国内经常拉不动，这里全部转存到本仓库的 release，官方原包不改名，全部带 SHA-256；本账号的 GitHub 被风控打不开时，主链直接给上游官方地址，旁边「备份」才走本仓库。
-
-| 客户端 | 平台 | 包 | SHA-256 |
-|---|---|---|---|
-| v2rayNG | android | [v2rayNG_2.3.15-fdroid_universal.apk](https://github.com/2dust/v2rayNG/releases/download/2.3.15/v2rayNG_2.3.15-fdroid_universal.apk) | `db42c51aa83f2bb31011adc6118fe9826ab3f395e502c928f00f553a993bbd80` |
-| v2rayN | windows | [v2rayN-windows-64.zip](https://github.com/2dust/v2rayN/releases/download/7.25.6/v2rayN-windows-64.zip) | `9b94718c2a214a246b04dec84b9a27f1f0ced8489c2dd25eb80a0fbb806bd13f` |
-| Clash Verge Rev | windows | [Clash.Verge_2.6.0_x64-setup.exe](https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.6.0/Clash.Verge_2.6.0_x64-setup.exe) | `11c0acb973993910d49c85a6f8d3039372f4c88ddb64417005afc056656e93c0` |
-| Clash Verge Rev | macos | [Clash.Verge_2.6.0_x64.dmg](https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.6.0/Clash.Verge_2.6.0_x64.dmg) | `bae56dc12ee370f5ed1871fe84dc9fba0a77b13edf75aaf367f0b9811baf57b5` |
-| Clash Verge Rev | macos | [Clash.Verge_2.6.0_aarch64.dmg](https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.6.0/Clash.Verge_2.6.0_aarch64.dmg) | `e0360833025103b036bd9b2f3480290f977046139e97f82926602da943c13bd4` |
-| Clash Verge Rev | linux | [Clash.Verge_2.6.0_amd64.deb](https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.6.0/Clash.Verge_2.6.0_amd64.deb) | `0b2f77abbb1fd0c4bbf9069b5caa537e43fc78511175da7fbfc6de6de3d46e6d` |
 
 
 ## 内核下载（Xray-core v26.11.9）
@@ -162,11 +150,11 @@ https://blog.bgcbuilding.com/freeharbor/sub/best.txt
 
 ## 节点账簿
 
-- 已验证出网：**1096**
+- 已验证出网：**40**
 - 未验证（协议不支持 / 连不通 / 超出验证名额）：**0**
-- 最快延迟：**47 ms**
-- 协议分布：vmess 557 · vless 522 · trojan 17
-- 更新时间：2026-12-24 04:19:14 UTC
+- 最快延迟：**1 ms**
+- 协议分布：vless 15 · vmess 23 · trojan 2
+- 更新时间：2026-12-24 05:23:03 UTC
 
 <img src="assets/brand/divider.svg" width="100%" alt="">
 
