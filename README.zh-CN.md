@@ -162,11 +162,11 @@ https://blog.bgcbuilding.com/freeharbor/sub/best.txt
 
 ## 节点账簿
 
-- 已验证出网：**40**
+- 已验证出网：**946**
 - 未验证（协议不支持 / 连不通 / 超出验证名额）：**0**
-- 最快延迟：**1 ms**
-- 协议分布：vless 17 · trojan 4 · vmess 19
-- 更新时间：2026-12-24 00:23:27 UTC
+- 最快延迟：**75 ms**
+- 协议分布：vmess 479 · vless 445 · trojan 22
+- 更新时间：2026-12-24 01:10:05 UTC
 
 <img src="assets/brand/divider.svg" width="100%" alt="">
 
