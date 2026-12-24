@@ -21,124 +21,51 @@
   "outbounds": [
     {
       "type": "vless",
-      "tag": "GB-VLESS-8ms-001",
-      "server": "38.114.120.78",
-      "server_port": 52014,
-      "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
-      "flow": "xtls-rprx-vision",
-      "tls": {
-        "enabled": true,
-        "server_name": "cloudflare.com",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "random"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s",
-          "short_id": "d4b7e8c1a9f2b3e5"
-        }
-      }
-    },
-    {
-      "type": "vmess",
-      "tag": "IE-VMESS-9ms-002",
-      "server": "151.245.149.8",
-      "server_port": 1270,
-      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
-      "security": "auto",
-      "alter_id": 0,
-      "tls": {
-        "enabled": true,
-        "server_name": "xmfhlpy.com",
-        "insecure": true
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "NL-VLESS-12ms-003",
-      "server": "95.155.131.88",
-      "server_port": 52014,
-      "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
-      "flow": "xtls-rprx-vision",
-      "tls": {
-        "enabled": true,
-        "server_name": "cloudflare.com",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s",
-          "short_id": "d4b7e8c1a9f2b3e5"
-        }
-      }
-    },
-    {
-      "type": "vmess",
-      "tag": "FR-VMESS-12ms-004",
-      "server": "46.105.222.156",
-      "server_port": 1270,
-      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
-      "security": "auto",
-      "alter_id": 0,
-      "tls": {
-        "enabled": true,
-        "server_name": "xmfhlpy.com",
-        "insecure": true
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "FR-VLESS-12ms-005",
-      "server": "87.85.245.7",
-      "server_port": 52014,
-      "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
-      "flow": "xtls-rprx-vision",
-      "tls": {
-        "enabled": true,
-        "server_name": "cloudflare.com",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s",
-          "short_id": "d4b7e8c1a9f2b3e5"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "FR-VLESS-12ms-006",
-      "server": "141.94.154.95",
+      "tag": "US-VLESS-1ms-001",
+      "server": "188.114.99.137",
       "server_port": 8443,
-      "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
-      "flow": "xtls-rprx-vision",
+      "uuid": "8344360f-0349-4784-a19f-33fd92e89389",
       "tls": {
         "enabled": true,
-        "server_name": "adfstat.yandex.ru",
+        "server_name": "sync.2ml.bid",
         "insecure": true,
         "utls": {
           "enabled": true,
-          "fingerprint": "random"
-        },
-        "reality": {
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "grpc",
+        "service_name": "v3-direct"
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "US-VLESS-1ms-002",
+      "server": "104.21.84.217",
+      "server_port": 443,
+      "uuid": "14288ba3-e8e7-4287-bd29-992eb1c40958",
+      "tls": {
+        "enabled": true,
+        "server_name": "ws.holograms.media",
+        "insecure": true,
+        "utls": {
           "enabled": true,
-          "public_key": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s",
-          "short_id": "d4b7e8c1a9f2b3e5"
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/ws",
+        "headers": {
+          "Host": "ws.holograms.media"
         }
       }
     },
     {
       "type": "vmess",
-      "tag": "NL-VMESS-13ms-007",
-      "server": "82.23.165.24",
+      "tag": "FR-VMESS-12ms-003",
+      "server": "178.92.58.24",
       "server_port": 11371,
       "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
       "security": "auto",
@@ -151,8 +78,8 @@
     },
     {
       "type": "vmess",
-      "tag": "FR-VMESS-13ms-008",
-      "server": "178.93.91.17",
+      "tag": "US-VMESS-12ms-004",
+      "server": "188.221.171.17",
       "server_port": 1270,
       "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
       "security": "auto",
@@ -165,8 +92,36 @@
     },
     {
       "type": "vmess",
-      "tag": "FR-VMESS-13ms-009",
-      "server": "91.134.54.237",
+      "tag": "FR-VMESS-12ms-005",
+      "server": "87.85.245.8",
+      "server_port": 1270,
+      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
+      "security": "auto",
+      "alter_id": 0,
+      "tls": {
+        "enabled": true,
+        "server_name": "xmfhlpy.com",
+        "insecure": true
+      }
+    },
+    {
+      "type": "vmess",
+      "tag": "NL-VMESS-13ms-006",
+      "server": "217.217.212.17",
+      "server_port": 1270,
+      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
+      "security": "auto",
+      "alter_id": 0,
+      "tls": {
+        "enabled": true,
+        "server_name": "xmfhlpy.com",
+        "insecure": true
+      }
+    },
+    {
+      "type": "vmess",
+      "tag": "FR-VMESS-13ms-007",
+      "server": "178.92.58.8",
       "server_port": 1270,
       "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
       "security": "auto",
@@ -179,29 +134,29 @@
     },
     {
       "type": "vless",
-      "tag": "IT-VLESS-15ms-010",
-      "server": "82.24.154.37",
-      "server_port": 443,
-      "uuid": "2fdf0aa3-2133-471b-a20e-c1abcf3fee74",
+      "tag": "BE-VLESS-14ms-008",
+      "server": "82.152.192.93",
+      "server_port": 52014,
+      "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
       "flow": "xtls-rprx-vision",
       "tls": {
         "enabled": true,
-        "server_name": "3635cct.nl20.h1clayd.shop",
+        "server_name": "cloudflare.com",
         "insecure": true,
         "utls": {
           "enabled": true,
-          "fingerprint": "firefox"
+          "fingerprint": "chrome"
         },
         "reality": {
           "enabled": true,
-          "public_key": "3NaCOBUb50z09hFJyI2X3RyW-FNEiC2PDxP8BssY-2c",
-          "short_id": "ba451acdec853fb8"
+          "public_key": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s",
+          "short_id": "d4b7e8c1a9f2b3e5"
         }
       }
     },
     {
       "type": "vmess",
-      "tag": "BE-VMESS-15ms-011",
+      "tag": "BE-VMESS-15ms-009",
       "server": "82.152.192.217",
       "server_port": 1270,
       "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
@@ -214,31 +169,9 @@
       }
     },
     {
-      "type": "vless",
-      "tag": "BE-VLESS-15ms-012",
-      "server": "82.152.192.109",
-      "server_port": 52014,
-      "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
-      "flow": "xtls-rprx-vision",
-      "tls": {
-        "enabled": true,
-        "server_name": "cloudflare.com",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s",
-          "short_id": "d4b7e8c1a9f2b3e5"
-        }
-      }
-    },
-    {
       "type": "vmess",
-      "tag": "BE-VMESS-15ms-013",
-      "server": "82.152.192.249",
+      "tag": "EG-VMESS-18ms-010",
+      "server": "87.83.235.8",
       "server_port": 1270,
       "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
       "security": "auto",
@@ -251,98 +184,7 @@
     },
     {
       "type": "vless",
-      "tag": "NL-VLESS-16ms-014",
-      "server": "195.206.235.200",
-      "server_port": 443,
-      "uuid": "cda0862a-0f87-4be9-8ed8-1d0c9e382839",
-      "tls": {
-        "enabled": true,
-        "server_name": "15b171g.nl7.h1clayd.click",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "zbz--PMjcIC4Ggr3j-ibDf0fzXRTj0lM_HzjPJyMkVE",
-          "short_id": "50a749f0eccb628c"
-        }
-      },
-      "transport": {
-        "type": "grpc",
-        "service_name": "5b79e8a94241"
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "FR-VLESS-16ms-015",
-      "server": "167.17.64.176",
-      "server_port": 52014,
-      "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
-      "flow": "xtls-rprx-vision",
-      "tls": {
-        "enabled": true,
-        "server_name": "cloudflare.com",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "edge"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s",
-          "short_id": "d4b7e8c1a9f2b3e5"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "EE-VLESS-17ms-016",
-      "server": "158.173.197.7",
-      "server_port": 52014,
-      "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
-      "flow": "xtls-rprx-vision",
-      "tls": {
-        "enabled": true,
-        "server_name": "cloudflare.com",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s",
-          "short_id": "d4b7e8c1a9f2b3e5"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "BE-VLESS-17ms-017",
-      "server": "82.152.192.117",
-      "server_port": 52014,
-      "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
-      "flow": "xtls-rprx-vision",
-      "tls": {
-        "enabled": true,
-        "server_name": "cloudflare.com",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s",
-          "short_id": "d4b7e8c1a9f2b3e5"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "TM-VLESS-18ms-018",
+      "tag": "TM-VLESS-18ms-011",
       "server": "212.60.154.16",
       "server_port": 52014,
       "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
@@ -364,35 +206,7 @@
     },
     {
       "type": "vmess",
-      "tag": "LV-VMESS-18ms-019",
-      "server": "87.82.206.17",
-      "server_port": 1270,
-      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
-      "security": "auto",
-      "alter_id": 0,
-      "tls": {
-        "enabled": true,
-        "server_name": "xmfhlpy.com",
-        "insecure": true
-      }
-    },
-    {
-      "type": "vmess",
-      "tag": "EG-VMESS-18ms-020",
-      "server": "87.83.235.17",
-      "server_port": 1270,
-      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
-      "security": "auto",
-      "alter_id": 0,
-      "tls": {
-        "enabled": true,
-        "server_name": "xmfhlpy.com",
-        "insecure": true
-      }
-    },
-    {
-      "type": "vmess",
-      "tag": "DE-VMESS-19ms-021",
+      "tag": "DE-VMESS-18ms-012",
       "server": "151.242.31.60",
       "server_port": 11371,
       "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
@@ -406,8 +220,8 @@
     },
     {
       "type": "vmess",
-      "tag": "GB-VMESS-19ms-022",
-      "server": "82.153.62.105",
+      "tag": "DE-VMESS-18ms-013",
+      "server": "64.204.147.96",
       "server_port": 11371,
       "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
       "security": "auto",
@@ -420,8 +234,58 @@
     },
     {
       "type": "vless",
-      "tag": "GB-VLESS-19ms-023",
-      "server": "82.153.62.152",
+      "tag": "DE-VLESS-19ms-014",
+      "server": "64.204.147.151",
+      "server_port": 52014,
+      "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "cloudflare.com",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s",
+          "short_id": "d4b7e8c1a9f2b3e5"
+        }
+      }
+    },
+    {
+      "type": "vmess",
+      "tag": "DE-VMESS-19ms-015",
+      "server": "151.242.31.150",
+      "server_port": 11371,
+      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
+      "security": "auto",
+      "alter_id": 0,
+      "tls": {
+        "enabled": true,
+        "server_name": "xmfhlpy.com",
+        "insecure": true
+      }
+    },
+    {
+      "type": "vmess",
+      "tag": "GB-VMESS-19ms-016",
+      "server": "82.153.62.42",
+      "server_port": 11371,
+      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
+      "security": "auto",
+      "alter_id": 0,
+      "tls": {
+        "enabled": true,
+        "server_name": "xmfhlpy.com",
+        "insecure": true
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "GB-VLESS-19ms-017",
+      "server": "82.153.62.134",
       "server_port": 52014,
       "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
       "flow": "xtls-rprx-vision",
@@ -442,22 +306,8 @@
     },
     {
       "type": "vmess",
-      "tag": "DE-VMESS-19ms-024",
-      "server": "64.204.147.213",
-      "server_port": 11371,
-      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
-      "security": "auto",
-      "alter_id": 0,
-      "tls": {
-        "enabled": true,
-        "server_name": "xmfhlpy.com",
-        "insecure": true
-      }
-    },
-    {
-      "type": "vmess",
-      "tag": "DE-VMESS-20ms-025",
-      "server": "151.242.31.17",
+      "tag": "DE-VMESS-19ms-018",
+      "server": "64.204.147.143",
       "server_port": 1270,
       "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
       "security": "auto",
@@ -470,8 +320,8 @@
     },
     {
       "type": "vmess",
-      "tag": "DE-VMESS-20ms-026",
-      "server": "64.204.147.33",
+      "tag": "GB-VMESS-20ms-019",
+      "server": "82.153.62.133",
       "server_port": 11371,
       "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
       "security": "auto",
@@ -484,8 +334,22 @@
     },
     {
       "type": "vmess",
-      "tag": "DE-VMESS-21ms-027",
-      "server": "217.216.246.8",
+      "tag": "GB-VMESS-20ms-020",
+      "server": "82.153.62.135",
+      "server_port": 1270,
+      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
+      "security": "auto",
+      "alter_id": 0,
+      "tls": {
+        "enabled": true,
+        "server_name": "xmfhlpy.com",
+        "insecure": true
+      }
+    },
+    {
+      "type": "vmess",
+      "tag": "DE-VMESS-21ms-021",
+      "server": "158.173.140.8",
       "server_port": 1270,
       "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
       "security": "auto",
@@ -498,7 +362,7 @@
     },
     {
       "type": "vless",
-      "tag": "DE-VLESS-21ms-028",
+      "tag": "DE-VLESS-22ms-022",
       "server": "170.62.194.104",
       "server_port": 443,
       "uuid": "e9a26cdb-9557-4575-971b-49ce16f905ac",
@@ -520,28 +384,7 @@
     },
     {
       "type": "vless",
-      "tag": "DE-VLESS-23ms-029",
-      "server": "91.107.158.146",
-      "server_port": 35619,
-      "uuid": "5ccdd217-64b3-4db0-a469-670d591b5318",
-      "tls": {
-        "enabled": true,
-        "server_name": "play.google.com",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "RmJBzxmE3hK4FHfXFVAs78hICID8axKhC8o0nN1nUng",
-          "short_id": "1b"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "VLESS-25ms-030",
+      "tag": "VLESS-25ms-023",
       "server": "leviko-lu9294.shopingggg.ir",
       "server_port": 52014,
       "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
@@ -563,8 +406,30 @@
     },
     {
       "type": "vless",
-      "tag": "GB-VLESS-29ms-031",
-      "server": "82.153.233.61",
+      "tag": "CH-VLESS-26ms-024",
+      "server": "178.83.209.124",
+      "server_port": 52014,
+      "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "cloudflare.com",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "random"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s",
+          "short_id": "d4b7e8c1a9f2b3e5"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "ES-VLESS-27ms-025",
+      "server": "80.174.120.16",
       "server_port": 52014,
       "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
       "flow": "xtls-rprx-vision",
@@ -584,8 +449,88 @@
       }
     },
     {
+      "type": "vmess",
+      "tag": "CH-VMESS-29ms-026",
+      "server": "178.94.213.8",
+      "server_port": 1270,
+      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
+      "security": "auto",
+      "alter_id": 0,
+      "tls": {
+        "enabled": true,
+        "server_name": "xmfhlpy.com",
+        "insecure": true
+      }
+    },
+    {
+      "type": "vmess",
+      "tag": "IT-VMESS-29ms-027",
+      "server": "202.50.253.51",
+      "server_port": 11371,
+      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
+      "security": "auto",
+      "alter_id": 0,
+      "tls": {
+        "enabled": true,
+        "server_name": "xmfhlpy.com",
+        "insecure": true
+      }
+    },
+    {
+      "type": "vmess",
+      "tag": "IT-VMESS-29ms-028",
+      "server": "202.50.253.141",
+      "server_port": 11371,
+      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
+      "security": "auto",
+      "alter_id": 0,
+      "tls": {
+        "enabled": true,
+        "server_name": "xmfhlpy.com",
+        "insecure": true
+      }
+    },
+    {
       "type": "vless",
-      "tag": "ES-VLESS-29ms-032",
+      "tag": "NL-VLESS-29ms-029",
+      "server": "48.102.167.68",
+      "server_port": 443,
+      "uuid": "9f6cb107-93db-4b1a-baf8-8b557d9f0921",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.asus.com",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "JU4raPtQVSMnDE7qcak9XI4Eo4DHOfqtT8Gef43uQV8",
+          "short_id": "b79e34c67850ba15"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "DE-VLESS-29ms-030",
+      "server": "94.103.168.62",
+      "server_port": 2087,
+      "uuid": "92a188aa-2e86-4557-bd30-b2079a70f824",
+      "tls": {
+        "enabled": true,
+        "server_name": "r4rer3.iddns.ir",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "ES-VLESS-30ms-031",
       "server": "151.247.78.61",
       "server_port": 52014,
       "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
@@ -607,9 +552,23 @@
     },
     {
       "type": "vmess",
-      "tag": "SG-VMESS-159ms-033",
+      "tag": "SG-VMESS-159ms-032",
       "server": "178.83.114.24",
       "server_port": 11371,
+      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
+      "security": "auto",
+      "alter_id": 0,
+      "tls": {
+        "enabled": true,
+        "server_name": "xmfhlpy.com",
+        "insecure": true
+      }
+    },
+    {
+      "type": "vmess",
+      "tag": "SG-VMESS-160ms-033",
+      "server": "178.83.114.62",
+      "server_port": 1270,
       "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
       "security": "auto",
       "alter_id": 0,
@@ -648,22 +607,8 @@
       }
     },
     {
-      "type": "vmess",
-      "tag": "SG-VMESS-161ms-036",
-      "server": "178.83.114.8",
-      "server_port": 1270,
-      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
-      "security": "auto",
-      "alter_id": 0,
-      "tls": {
-        "enabled": true,
-        "server_name": "xmfhlpy.com",
-        "insecure": true
-      }
-    },
-    {
       "type": "trojan",
-      "tag": "SG-TROJAN-166ms-037",
+      "tag": "SG-TROJAN-166ms-036",
       "server": "45.135.228.80",
       "server_port": 443,
       "password": "UX82473651",
@@ -675,7 +620,7 @@
     },
     {
       "type": "vmess",
-      "tag": "SG-VMESS-167ms-038",
+      "tag": "SG-VMESS-167ms-037",
       "server": "178.83.114.26",
       "server_port": 1270,
       "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
@@ -689,7 +634,7 @@
     },
     {
       "type": "vless",
-      "tag": "SG-VLESS-191ms-039",
+      "tag": "SG-VLESS-191ms-038",
       "server": "50.7.21.192",
       "server_port": 443,
       "uuid": "507138da-7e9c-45e5-b72c-2afacab290a5",
@@ -711,7 +656,7 @@
     },
     {
       "type": "vless",
-      "tag": "SG-VLESS-241ms-040",
+      "tag": "SG-VLESS-241ms-039",
       "server": "163.128.98.245",
       "server_port": 443,
       "uuid": "999ccd5a-7f5d-4cd2-8686-176bb0dc507b",
@@ -737,7 +682,7 @@
     }
   ],
   "route": {
-    "final": "GB-VLESS-8ms-001",
+    "final": "US-VLESS-1ms-001",
     "auto_detect_interface": true
   }
 }
